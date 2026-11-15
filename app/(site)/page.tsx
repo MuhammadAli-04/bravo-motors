@@ -1,0 +1,166 @@
+import Link from "next/link";
+import { getListing, repo } from "@/lib/data";
+import { displayPrice, isForSale, isJustLanded } from "@/lib/status";
+import { sortCars, type CarLite } from "@/lib/filters";
+import { siteConfig } from "@/site.config";
+import { HeroStage } from "@/components/home/HeroStage";
+import { SearchCard, RegInput } from "@/components/home/SearchCard";
+import { BodyTiles, PriceDrops, SectionHead, SoldRow } from "@/components/home/Sections";
+import { FinanceTeaser } from "@/components/home/Interactive";
+import { typicalPrice } from "@/lib/finance";
+import { Visit } from "@/components/home/Visit";
+import { LeadForm } from "@/components/site/LeadForm";
+import { IconAward, IconClipboard, IconShield, IconStar, IconSwap } from "@/components/ui/icons";
+
+const BODY_TILES: { key: string; label: string; href: string; test: (c: CarLite) => boolean; pick?: string }[] = [
+  { key: "suv", label: "SUV", href: "/cars?body=suv", test: (c) => c.body === "suv", pick: "Skoda" },
+  { key: "hatchback", label: "Hatchback", href: "/cars?body=hatchback", test: (c) => c.body === "hatchback", pick: "Kia" },
+  { key: "electric", label: "Electric", href: "/cars?fuel=electric", test: (c) => c.fuel === "electric", pick: "Tesla" },
+  { key: "hybrid", label: "Hybrid", href: "/cars?fuel=hybrid,plug_in_hybrid", test: (c) => c.fuel === "hybrid" || c.fuel === "plug_in_hybrid", pick: "Nissan" },
+  { key: "7", label: "7 seats", href: "/cars?c=7-seaters", test: (c) => c.seats >= 7, pick: "Mercedes-Benz" },
+  { key: "pickup", label: "Pickup & 4x4", href: "/cars?c=4x4", test: (c) => c.body === "pickup" || c.drivetrain === "4x4", pick: "Ford" },
+  { key: "saloon", label: "Saloon", href: "/cars?body=saloon", test: (c) => c.body === "saloon" },
+  { key: "estate", label: "Estate", href: "/cars?body=estate", test: (c) => c.body === "estate" },
+];
+const QUICK = [
+  { label: "Automatic", href: "/cars?c=automatic" },
+  { label: `Under ${new Intl.NumberFormat("en-GB", { style: "currency", currency: siteConfig.currency, maximumFractionDigits: 0 }).format(siteConfig.stock.underPrice)}`, href: "/cars?c=under" },
+  { label: "Electric & hybrid", href: "/cars?c=electric-hybrid" },
+  { label: "7 seats", href: "/cars?c=7-seaters" },
+  { label: "Reduced", href: "/cars?c=price-drops" },
+];
+const TRUST_ICONS = { history: IconShield, inspected: IconClipboard, partex: IconSwap, warranty: IconAward } as const;
+const DAY = 86_400_000;
+
+export default async function Home() {
+  const [{ cars, archived }, settings] = await Promise.all([getListing(), repo.getSettings()]);
+  const now = Date.now();
+  const forSale = cars.filter(isForSale);
+  const hero = forSale.find((c) => c.featured && c.status === "available" && c.images.length) ?? forSale[0];
+  const newest = sortCars(forSale.filter((c) => c.id !== hero.id && isJustLanded(c, now) && c.images.length), "newest");
+  const rail: CarLite[] = [hero, ...newest].slice(0, 8);
+  const drops = sortCars(forSale.filter((c) => displayPrice(c, now).kind && c.status === "available"), "reduced").slice(0, 3);
+  const sold = [...archived].sort((a, b) => (b.sold_at ?? "").localeCompare(a.sold_at ?? "")).slice(0, 6);
+  const reducedWeek = forSale.filter((c) => c.price_reduced_at && now - new Date(c.price_reduced_at).getTime() < 7 * DAY).length
+    + forSale.filter((c) => !c.price_reduced_at && displayPrice(c, now).kind === "discount" && c.discount_starts_at && now - new Date(c.discount_starts_at).getTime() < 7 * DAY).length;
+  const soldMonth = archived.filter((c) => c.sold_at && now - new Date(c.sold_at).getTime() < 30 * DAY).length;
+
+  const tiles = BODY_TILES.map((t) => {
+    const match = forSale.filter(t.test).filter((c) => c.images.length);
+    const pick = match.find((c) => c.make === t.pick) ?? match[0];
+    return { label: t.label, href: t.href, count: forSale.filter(t.test).length, image: pick?.images[0] ?? null };
+  }).filter((t) => t.count > 0).slice(0, 6);
+
+  const live = [
+    `${forSale.length} in stock`,
+    reducedWeek ? `${reducedWeek} reduced this week` : null,
+    soldMonth ? `${soldMonth} sold this month` : null,
+  ].filter(Boolean).join(" · ");
+
+  return (
+    <>
+      <HeroStage
+        hero={hero}
+        cars={rail}
+        total={forSale.length}
+        headline={<>{forSale.length} cars. Every price on show.</>}
+        sub={`An independent used car dealer in ${settings.dealer.city}. Real photos, full prices and an honest condition report on every car.`}
+        search={<SearchCard />}
+        below={
+          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+            <ul className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0" aria-label="Quick searches">
+              {QUICK.map((q) => <li key={q.href} className="shrink-0"><Link href={q.href} className="pill min-h-9 bg-bg">{q.label}</Link></li>)}
+            </ul>
+            <p className="num hidden shrink-0 text-[0.875rem] font-medium text-ink-2 lg:block">{live}</p>
+          </div>
+        }
+      />
+
+      {settings.trust.length > 0 && (
+        <section aria-label="Why buy here" className="wrap mt-10 md:mt-14">
+          <ul className="grid gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2 lg:grid-cols-4">
+            {settings.trust.map((t) => {
+              const Icon = TRUST_ICONS[t.key as keyof typeof TRUST_ICONS] ?? IconShield;
+              return (
+                <li key={t.key} className="flex gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><Icon size={20} /></span>
+                  <div><p className="font-semibold">{t.label}</p><p className="mt-0.5 text-[0.875rem] leading-snug text-ink-2">{t.detail}</p></div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="body-h" className="wrap mt-16 md:mt-24">
+        <SectionHead id="body-h" title="Shop by body type" href="/cars" linkLabel="All used cars" />
+        <div className="mt-6"><BodyTiles tiles={tiles} /></div>
+      </section>
+
+      {drops.length > 0 && (
+        <section aria-labelledby="drops-h" className="wrap mt-16 md:mt-24">
+          <SectionHead id="drops-h" title="Price drops" note="Every reduction is real and dated. The old price is the one it was advertised at." href="/cars?c=price-drops" linkLabel="All reduced cars" />
+          <div className="mt-6"><PriceDrops cars={drops} /></div>
+        </section>
+      )}
+
+      <section aria-label="Finance and selling" className="mt-16 bg-surface py-14 md:mt-24 md:py-20">
+        <div className="wrap grid gap-5 lg:grid-cols-2">
+          <div className="rounded-[20px] bg-bg p-5 md:p-7">
+            <h2 className="heading-sm text-[1.625rem]">What would it cost a month?</h2>
+            <p className="mt-1 text-ink-2">Move the sliders. An estimate, not a quote.</p>
+            <div className="mt-6"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
+          </div>
+          <div className="rounded-[20px] bg-bg p-5 md:p-7">
+            <h2 className="heading-sm text-[1.625rem]">What&apos;s your car worth?</h2>
+            <p className="mt-1 text-ink-2">Send the registration and mileage. We reply with a figure, usually the same day. You don&apos;t have to buy from us.</p>
+            <LeadForm kind="part_exchange" submitLabel="Get a valuation" full done="Thanks. We'll call or WhatsApp you with a figure, usually the same day." className="mt-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="text-[0.875rem] font-medium">Registration</span><RegInput large /></label>
+                <label className="flex flex-col gap-1.5"><span className="text-[0.875rem] font-medium">Mileage</span><input name="meta.mileage" required inputMode="numeric" className="field num" placeholder="42,000" /></label>
+                <label className="flex flex-col gap-1.5"><span className="text-[0.875rem] font-medium">Mobile</span><input name="phone" type="tel" required autoComplete="tel" className="field" /></label>
+                <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="text-[0.875rem] font-medium">Name</span><input name="name" required autoComplete="name" className="field" /></label>
+              </div>
+            </LeadForm>
+          </div>
+        </div>
+      </section>
+
+      {sold.length > 0 && (
+        <section aria-labelledby="sold-h" className="wrap mt-16 md:mt-24">
+          <SectionHead id="sold-h" title="Recently sold" note="We keep sold cars up so you can see what we sell, and what it went for." href="/sold" linkLabel="All sold cars" />
+          <div className="mt-6"><SoldRow cars={sold} /></div>
+        </section>
+      )}
+
+      <section aria-labelledby="rev-h" className="wrap mt-16 md:mt-24">
+            <h2 id="rev-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Reviews</h2>
+            {settings.reviews.length ? (
+              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+                {settings.reviews.slice(0, 3).map((r) => (
+                  <li key={r.id} className="rounded-2xl border border-line p-5">
+                    <p className="flex gap-0.5 text-[#f2a900]" aria-label={`${r.rating} out of 5`}>{Array.from({ length: r.rating }, (_, k) => <IconStar key={k} size={16} fill="currentColor" />)}</p>
+                    <blockquote className="mt-2 text-[0.9375rem]">{r.body}</blockquote>
+                    <p className="mt-3 text-[0.8125rem] text-muted">{r.author} · {r.source} · {r.date}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-surface p-5">
+                <div>
+                  <p className="font-semibold">No reviews added yet.</p>
+                  <p className="mt-1 text-[0.9375rem] text-ink-2">We only show real reviews, each with its source and date. The owner adds them in Admin, Settings.</p>
+                </div>
+              </div>
+            )}
+      </section>
+
+      <section id="visit" aria-labelledby="visit-h" className="wrap mt-16 scroll-mt-24 pb-20 md:mt-24 md:pb-28">
+        <h2 id="visit-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Visit us</h2>
+        <div className="mt-5"><Visit dealer={settings.dealer} /></div>
+      </section>
+    </>
+  );
+}
+
+export const metadata = { title: { absolute: `${siteConfig.name}: used cars in ${siteConfig.dealer.city}, every price on show` } };
