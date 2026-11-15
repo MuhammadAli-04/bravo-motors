@@ -16,7 +16,7 @@ function F({ label, name, children, error, hint, wide }: { label: string; name: 
       <label htmlFor={`c-${name}`} className="text-[0.875rem] font-medium">{label}</label>
       {children}
       {hint && <p className="text-[0.8125rem] text-ink-2">{hint}</p>}
-      {error && <p className="text-[0.8125rem] font-medium text-danger">{error}</p>}
+      {error && <p className="text-[0.8125rem] font-medium text-alert">{error}</p>}
     </div>
   );
 }
@@ -92,21 +92,21 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
       <input type="hidden" name="images" value={JSON.stringify(images)} />
 
       {restored && !car && (
-        <p className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-3 py-2 text-[0.875rem]">
+        <p className="mb-4 flex items-center justify-between gap-3 border border-day-line bg-white px-3 py-2 text-[0.875rem]">
           Restored your unsaved draft.
           <button type="button" className="font-semibold underline" onClick={() => { localStorage.removeItem(DRAFT_KEY); location.reload(); }}>Start fresh</button>
         </p>
       )}
-      {state && "ok" in state && state.ok && car && <p role="status" className="mb-4 flex items-center gap-2 border border-ok bg-white px-3 py-2 text-[0.9375rem] font-medium text-success"><IconCheck size={18} /> Saved. The site is updated.</p>}
-      {state && "error" in state && <p role="alert" className="mb-4 border border-danger bg-white px-3 py-2 text-[0.9375rem] text-danger">{state.error}</p>}
+      {state && "ok" in state && state.ok && car && <p role="status" className="mb-4 flex items-center gap-2 border border-ok bg-white px-3 py-2 text-[0.9375rem] font-medium text-ok"><IconCheck size={18} /> Saved. The site is updated.</p>}
+      {state && "error" in state && <p role="alert" className="mb-4 border border-alert bg-white px-3 py-2 text-[0.9375rem] text-alert">{state.error}</p>}
 
-      <ol className="-mx-4 flex gap-1 overflow-x-auto border-b border-line px-4 no-scrollbar" aria-label="Steps">
+      <ol className="-mx-4 flex gap-1 overflow-x-auto border-b border-day-line px-4 no-scrollbar" aria-label="Steps">
         {STEPS.map((s, i) => (
           <li key={s} className="shrink-0">
             <button type="button" onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined}
               className={`relative h-12 px-3 text-[0.9375rem] font-semibold ${step === i ? "text-ink" : "text-ink-2"}`}>
               <span className="num me-1.5 text-[0.75rem] opacity-60">{i + 1}</span>{s}
-              {step === i && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-brand" />}
+              {step === i && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-ink" />}
             </button>
           </li>
         ))}
@@ -117,7 +117,7 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
           <F label="Registration" name="reg" error={errs.reg} hint="Lookup fills make, model, year and engine once a data provider is connected.">
             <div className="flex gap-2">
               <input id="c-reg" name="reg" defaultValue={v("reg")} className="field uppercase" autoCapitalize="characters" placeholder="AB12 CDE" />
-              <button type="button" className="btn btn-secondary shrink-0" onClick={() => setLookup("Registration lookup isn't connected in this demo. Add VEHICLE_LOOKUP_API_KEY and a provider in lib/lookup.ts.")}>Look up</button>
+              <button type="button" className="btn-line shrink-0" onClick={() => setLookup("Registration lookup isn't connected in this demo. Add VEHICLE_LOOKUP_API_KEY and a provider in lib/lookup.ts.")}>Look up</button>
             </div>
             {lookup && <p className="text-[0.8125rem] text-ink-2">{lookup}</p>}
           </F>
@@ -156,16 +156,16 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
           <fieldset className="sm:col-span-2">
             <legend className="text-[0.875rem] font-medium">Badges</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
-              <label className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-white px-3"><input type="checkbox" name="featured" defaultChecked={car?.featured} className="check" /> Featured on home page</label>
-              <label className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-white px-3"><input type="checkbox" name="pinned_new" defaultChecked={car?.pinned_new} className="check" /> Keep “New in” badge</label>
-              <label className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-white px-3"><input type="checkbox" name="vat_qualifying" defaultChecked={car?.vat_qualifying} className="check" /> VAT qualifying</label>
+              <label className="flex min-h-12 items-center gap-3 border border-day-line bg-white px-3"><input type="checkbox" name="featured" defaultChecked={car?.featured} className="check" /> Featured on home page</label>
+              <label className="flex min-h-12 items-center gap-3 border border-day-line bg-white px-3"><input type="checkbox" name="pinned_new" defaultChecked={car?.pinned_new} className="check" /> Keep “New in” badge</label>
+              <label className="flex min-h-12 items-center gap-3 border border-day-line bg-white px-3"><input type="checkbox" name="vat_qualifying" defaultChecked={car?.vat_qualifying} className="check" /> VAT qualifying</label>
             </div>
           </fieldset>
           <fieldset className="sm:col-span-2">
             <legend className="text-[0.875rem] font-medium">Tags</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {tags.map((t) => (
-                <label key={t.slug} className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-3 text-[0.9375rem]">
+                <label key={t.slug} className="flex h-10 items-center gap-2 border border-day-line bg-white px-3 text-[0.9375rem]">
                   <input type="checkbox" name="tags" value={t.slug} defaultChecked={car?.tags.includes(t.slug)} className="check" /> {t.label}
                 </label>
               ))}
@@ -175,7 +175,7 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
         </div>
 
         <div className={step === 3 ? "" : "hidden"}>
-          <label className={`flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line-strong bg-white p-6 text-center hover:border-ink-2 ${uploading ? "opacity-60" : ""}`}
+          <label className={`flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-day-line bg-white p-6 text-center hover:border-ink-2 ${uploading ? "opacity-60" : ""}`}
             onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFiles(e.dataTransfer.files); }}>
             <IconPlus size={26} />
             <span className="font-semibold">{uploading ? "Uploading and resizing…" : "Add photos"}</span>
@@ -185,17 +185,17 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((im, i) => (
               <li key={im.id} draggable onDragStart={() => (drag.current = i)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag.current != null) move(drag.current, i); drag.current = null; }}
-                className="rounded-xl border border-line bg-white p-2">
-                <div className="relative aspect-[3/2] cursor-grab overflow-hidden bg-surface">
+                className="border border-day-line bg-white p-2">
+                <div className="relative aspect-[3/2] cursor-grab overflow-hidden bg-day-2">
                   <Image src={im.url} alt="" fill sizes="300px" className="object-cover" />
-                  {i === 0 && <span className="absolute start-1.5 top-1.5 rounded-full bg-brand px-2 py-0.5 text-[0.6875rem] font-semibold text-white">Cover</span>}
+                  {i === 0 && <span className="absolute start-1.5 top-1.5 rounded-[2px] bg-ink px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase text-day">Cover</span>}
                 </div>
                 <input value={im.alt} onChange={(e) => setImages((x) => x.map((y, k) => (k === i ? { ...y, alt: e.target.value } : y)))} placeholder="Describe the photo (for screen readers)" aria-label={`Alt text for photo ${i + 1}`} className="field mt-2 min-h-10 py-1.5 text-[0.875rem]" />
                 <div className="mt-2 flex gap-1">
-                  <button type="button" className="btn btn-secondary h-9 min-h-9 px-2" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label="Move earlier"><IconArrowLeft size={16} /></button>
-                  <button type="button" className="btn btn-secondary h-9 min-h-9 px-2" onClick={() => move(i, i + 1)} disabled={i === images.length - 1} aria-label="Move later"><IconArrow size={16} /></button>
-                  {i > 0 && <button type="button" className="btn btn-secondary h-9 min-h-9 px-2 text-[0.8125rem]" onClick={() => move(i, 0)}>Set as cover</button>}
-                  <button type="button" className="ms-auto grid h-9 w-9 place-items-center text-danger" onClick={() => setImages((x) => x.filter((_, k) => k !== i))} aria-label="Remove photo"><IconClose size={16} /></button>
+                  <button type="button" className="btn-line h-9 min-h-9 px-2" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label="Move earlier"><IconArrowLeft size={16} /></button>
+                  <button type="button" className="btn-line h-9 min-h-9 px-2" onClick={() => move(i, i + 1)} disabled={i === images.length - 1} aria-label="Move later"><IconArrow size={16} /></button>
+                  {i > 0 && <button type="button" className="btn-line h-9 min-h-9 px-2 text-[0.8125rem]" onClick={() => move(i, 0)}>Set as cover</button>}
+                  <button type="button" className="ms-auto grid h-9 w-9 place-items-center text-alert" onClick={() => setImages((x) => x.filter((_, k) => k !== i))} aria-label="Remove photo"><IconClose size={16} /></button>
                 </div>
               </li>
             ))}
@@ -211,18 +211,18 @@ export function CarForm({ car, tags }: { car: Car | null; tags: Tag[] }) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-16 z-20 flex gap-2 border-t border-line bg-bg/97 px-4 py-2.5 backdrop-blur-md md:static md:mt-8 md:border-0 md:bg-transparent md:p-0">
-        {step > 0 && <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => s - 1)}><IconArrowLeft size={18} /> Back</button>}
-        {step < STEPS.length - 1 && <button type="button" className="btn btn-secondary" onClick={() => setStep((s) => s + 1)}>Next <IconArrow size={18} /></button>}
-        <button className="btn btn-primary ms-auto h-12 min-w-32" disabled={saving || uploading}>{saving ? "Saving…" : car ? "Save changes" : "Add car"}</button>
+      <div className="fixed inset-x-0 bottom-16 z-20 flex gap-2 border-t border-day-line bg-day/97 px-4 py-2.5 backdrop-blur-md md:static md:mt-8 md:border-0 md:bg-transparent md:p-0">
+        {step > 0 && <button type="button" className="btn-line" onClick={() => setStep((s) => s - 1)}><IconArrowLeft size={18} /> Back</button>}
+        {step < STEPS.length - 1 && <button type="button" className="btn-line" onClick={() => setStep((s) => s + 1)}>Next <IconArrow size={18} /></button>}
+        <button className="btn-ink ms-auto h-12 min-w-32" disabled={saving || uploading}>{saving ? "Saving…" : car ? "Save changes" : "Add car"}</button>
       </div>
 
       {car && (
-        <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-6">
-          <Link href={`/cars/${car.slug}`} target="_blank" className="btn btn-secondary">View on site</Link>
-          <Link href={`/api/social/${car.id}`} target="_blank" className="btn btn-secondary">Social post image</Link>
-          <Link href={`/api/social/${car.id}?kind=sold`} target="_blank" className="btn btn-secondary">“Just sold” image</Link>
-          <button type="button" className="btn btn-secondary ms-auto text-danger" onClick={() => { if (confirm("Delete this car? This can't be undone.")) void deleteCar(car.id); }}>Delete car</button>
+        <div className="mt-12 flex flex-wrap gap-3 border-t border-day-line pt-6">
+          <Link href={`/cars/${car.slug}`} target="_blank" className="btn-line">View on site</Link>
+          <Link href={`/api/social/${car.id}`} target="_blank" className="btn-line">Social post image</Link>
+          <Link href={`/api/social/${car.id}?kind=sold`} target="_blank" className="btn-line">“Just sold” image</Link>
+          <button type="button" className="btn-line ms-auto text-alert" onClick={() => { if (confirm("Delete this car? This can't be undone.")) void deleteCar(car.id); }}>Delete car</button>
         </div>
       )}
       <datalist id="makes">{["Audi", "BMW", "Ford", "Honda", "Hyundai", "Jaguar", "Kia", "Land Rover", "Mercedes-Benz", "MG", "MINI", "Nissan", "Porsche", "Skoda", "Tesla", "Toyota", "Vauxhall", "Volkswagen", "Volvo"].map((m) => <option key={m} value={m} />)}</datalist>

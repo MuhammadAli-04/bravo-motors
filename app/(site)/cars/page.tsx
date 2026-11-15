@@ -22,16 +22,10 @@ export default async function CarsPage() {
 
 function InventorySkeleton() {
   return (
-    <div className="wrap pt-10" aria-busy="true" aria-label="Loading stock">
-      <div className="skeleton h-12 w-56" />
-      <div className="mt-6 flex gap-2">{Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton h-10 w-28 rounded-full" />)}</div>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3 lg:ms-[18.5rem]">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="overflow-hidden rounded-[14px] border border-line">
-            <div className="skeleton aspect-[4/3] rounded-none" />
-            <div className="space-y-2.5 p-4"><div className="skeleton h-5 w-2/3" /><div className="skeleton h-4 w-1/2" /><div className="skeleton h-7 w-1/3" /></div>
-          </div>
-        ))}
+    <div className="mx-auto max-w-[90rem] px-4 pt-28 sm:px-6 lg:px-10" aria-busy="true" aria-label="Loading stock">
+      <div className="skeleton h-14 w-64" />
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 6 }, (_, i) => <div key={i}><div className="skeleton aspect-[3/2]" /><div className="skeleton mt-3 h-5 w-2/3" /><div className="skeleton mt-2 h-4 w-1/2" /></div>)}
       </div>
     </div>
   );

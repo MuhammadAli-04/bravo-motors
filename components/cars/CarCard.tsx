@@ -1,169 +1,165 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition, useRef, useState, type UIEvent } from "react";
-import { carTitle, formatNumber } from "@/lib/format";
+import { useRef, type PointerEvent } from "react";
+import { carTitle, formatDistance, specLine } from "@/lib/format";
 import { badgesFor } from "@/lib/status";
 import { LABELS } from "@/lib/types";
 import type { CarLite } from "@/lib/filters";
 import { useCompare, useHydrated, useSaved } from "@/lib/client/store";
-import { Badge, SoldBand } from "@/components/ui/brand";
-import { IconCamera, IconChevronLeft, IconChevronRight, IconHeart } from "@/components/ui/icons";
+import { Badge, PlateNo, SoldRibbon } from "@/components/ui/brand";
+import { IconHeart } from "@/components/ui/icons";
 import { Price } from "./Price";
-import { siteConfig } from "@/site.config";
+import { openEnquiry } from "@/components/site/events";
 
-export type CardVariant = "grid" | "list" | "scroller";
+export type CardVariant = "grid" | "list" | "sheet" | "scroller";
 
-const TAG_LABELS: Record<string, string> = {
-  "one-owner": "One owner", "full-service-history": "Full service history", "low-mileage": "Low mileage",
-  "warranty-included": "Warranty included", "ulez": "ULEZ compliant", "hot-deal": "Hot deal",
-};
-
-/** The car's photos, swipeable inside the card. Each slide is a link to the car. */
-function PhotoSwiper({ car, sizes, priority, aspect = "aspect-[4/3]", rounded = "rounded-t-[13px]" }: { car: CarLite; sizes: string; priority?: boolean; aspect?: string; rounded?: string }) {
-  const imgs = car.images.length ? car.images : [];
-  const [i, setI] = useState(0);
-  const track = useRef<HTMLDivElement>(null);
-  const href = `/cars/${car.slug}`;
-  const onScroll = (e: UIEvent<HTMLDivElement>) => {
-    const el = e.currentTarget;
-    setI(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
+function Photo({ car, sizes, priority, tilt }: { car: CarLite; sizes: string; priority?: boolean; tilt?: boolean }) {
+  const [a, b] = car.images;
+  const ref = useRef<HTMLDivElement>(null);
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!tilt || e.pointerType !== "mouse" || !ref.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = ref.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    ref.current.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
   };
-  const go = (d: number) => {
-    const el = track.current;
-    if (!el) return;
-    const next = Math.max(0, Math.min(imgs.length - 1, i + d));
-    el.scrollTo({ left: next * el.clientWidth * (document.dir === "rtl" ? -1 : 1), behavior: "smooth" });
-  };
-  const sold = car.status === "sold";
+  const reset = () => ref.current && (ref.current.style.transform = "");
   return (
-    <div data-photo className={`group/photo relative ${aspect} overflow-hidden bg-surface ${rounded} ${sold ? "is-sold" : ""}`}>
-      <ViewTransition name={`car-${car.id}`} share="morph" default="none">
-        <div ref={track} onScroll={onScroll} className="no-scrollbar absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
-          {imgs.map((im, k) => (
-            <Link key={im.id} href={href} tabIndex={-1} aria-hidden={k !== i} className="relative h-full w-full shrink-0 snap-start" draggable={false}>
-              <Image src={im.url} alt={k === 0 ? im.alt : ""} fill sizes={sizes} priority={priority && k === 0} quality={75}
-                className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover/card:scale-[1.025]" style={{ objectPosition: (im as { focus?: string }).focus ?? "50% 55%" }} draggable={false} />
-            </Link>
-          ))}
-        </div>
-      </ViewTransition>
-      {sold && <SoldBand />}
-      {imgs.length > 1 && (
-        <>
-          <button type="button" onClick={() => go(-1)} disabled={i === 0} tabIndex={-1} aria-label="Previous photo"
-            className="absolute start-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink opacity-0 shadow-[var(--shadow-lift)] transition-opacity group-hover/photo:opacity-100 disabled:!opacity-0 [@media(pointer:fine)]:grid">
-            <IconChevronLeft size={18} />
-          </button>
-          <button type="button" onClick={() => go(1)} disabled={i === imgs.length - 1} tabIndex={-1} aria-label="Next photo"
-            className="absolute end-2 top-1/2 z-20 hidden size-8 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink opacity-0 shadow-[var(--shadow-lift)] transition-opacity group-hover/photo:opacity-100 disabled:!opacity-0 [@media(pointer:fine)]:grid">
-            <IconChevronRight size={18} />
-          </button>
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-2.5 z-10 flex justify-center gap-1.5">
-            {imgs.map((_, k) => <span key={k} className={`h-1.5 rounded-full bg-white shadow-[0_0_2px_rgb(0_0_0/0.4)] transition-all duration-300 ${k === i ? "w-4 opacity-100" : "w-1.5 opacity-70"}`} />)}
-          </div>
-        </>
+    <div
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      className={`relative aspect-[3/2] overflow-hidden bg-ground-2 transition-transform duration-500 ease-[var(--ease-out-expo)] ${car.status === "sold" ? "is-sold" : ""}`}
+    >
+      {a && (
+        <Image src={a.url} alt={a.alt} fill sizes={sizes} priority={priority} quality={75}
+          className="object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
       )}
-      {car.status === "coming_soon" && imgs.length < 4 && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2.5 pt-8 text-[0.8125rem] font-medium text-white">More photos coming</p>
+      {b && (
+        <Image src={b.url} alt="" fill sizes={sizes} quality={75}
+          className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      )}
+      {car.status === "sold" && <SoldRibbon />}
+      {car.status === "coming_soon" && (
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ground/90 to-transparent px-3 pb-2 pt-8 text-xs text-paper-2">
+          Being prepared. Full photographs to follow.
+        </div>
       )}
     </div>
   );
 }
 
-function SaveButton({ car, className = "" }: { car: CarLite; className?: string }) {
+function Actions({ car, compact }: { car: CarLite; compact?: boolean }) {
   const hydrated = useHydrated();
   const saved = useSaved();
-  const on = hydrated && saved.has(car.id);
-  return (
-    <button type="button" onClick={() => saved.toggle(car.id)} aria-pressed={on} aria-label={on ? `Remove ${carTitle(car)} from saved` : `Save ${carTitle(car)}`}
-      className={`grid size-9 place-items-center rounded-full bg-white/95 shadow-[0_1px_3px_rgb(14_17_22/0.18)] transition-transform hover:scale-105 active:scale-95 ${on ? "text-danger" : "text-ink"} ${className}`}>
-      <IconHeart filled={on} size={18} />
-    </button>
-  );
-}
-
-function CompareToggle({ car }: { car: CarLite }) {
-  const hydrated = useHydrated();
   const compare = useCompare();
-  const on = hydrated && compare.has(car.id);
-  if (car.status === "sold") return null;
+  const isSaved = hydrated && saved.has(car.id);
+  const inCompare = hydrated && compare.has(car.id);
+  const sold = car.status === "sold";
   return (
-    <label className={`relative z-10 -ms-1 inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-1 text-[0.8125rem] font-medium text-ink-2 hover:text-ink ${!on && compare.full ? "opacity-50" : ""}`}>
-      <input type="checkbox" className="check size-[1.125rem]" checked={on} disabled={!on && compare.full} onChange={() => compare.toggle(car.id)} aria-label={`Compare ${carTitle(car)}`} />
-      Compare
-    </label>
+    <div className="relative z-10 flex items-center gap-1">
+      <button
+        type="button"
+        onClick={() => saved.toggle(car.id)}
+        aria-pressed={isSaved}
+        aria-label={isSaved ? `Remove ${carTitle(car)} from saved` : `Save ${carTitle(car)}`}
+        className={`grid size-10 place-items-center rounded-[2px] transition-colors hover:bg-ground-3 ${isSaved ? "text-accent" : "text-paper-2"}`}
+      >
+        <IconHeart filled={isSaved} size={19} />
+      </button>
+      {!sold && (
+        <label className={`flex h-10 cursor-pointer items-center gap-2 rounded-[2px] px-2 text-[0.8125rem] text-paper-2 hover:bg-ground-3 ${!inCompare && compare.full ? "opacity-50" : ""}`}>
+          <input type="checkbox" className="check" checked={inCompare} disabled={!inCompare && compare.full}
+            onChange={() => compare.toggle(car.id)} aria-label={`Compare ${carTitle(car)}`} />
+          {!compact && "Compare"}
+        </label>
+      )}
+      {!sold && (
+        <button type="button" onClick={() => openEnquiry(car)}
+          className="ms-auto h-10 rounded-[2px] px-2.5 text-[0.8125rem] font-semibold text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-accent">
+          Enquire
+        </button>
+      )}
+    </div>
   );
 }
-
-function Facts({ car }: { car: CarLite }) {
-  const facts = [String(car.year), `${formatNumber(car.mileage)} ${siteConfig.distanceUnit === "miles" ? "miles" : "km"}`, LABELS.fuel[car.fuel], LABELS.transmission[car.transmission]];
-  return (
-    <ul className="num flex flex-wrap gap-1.5 text-[0.8125rem] text-ink-2">
-      {facts.map((f) => <li key={f} className="rounded-md bg-surface px-2 py-1 leading-none">{f}</li>)}
-    </ul>
-  );
-}
-
-const extraTags = (car: CarLite) => car.tags.map((t) => TAG_LABELS[t]).filter(Boolean).slice(0, 2);
 
 export function CarCard({ car, variant = "grid", priority = false, now }: { car: CarLite; variant?: CardVariant; priority?: boolean; now?: number }) {
   const badges = badgesFor(car, { now });
   const href = `/cars/${car.slug}`;
-  const tags = extraTags(car);
-  const photos = car.images.length;
+  const facts = [String(car.year), formatDistance(car.mileage), LABELS.fuel[car.fuel], LABELS.transmission[car.transmission]];
+
+  if (variant === "sheet") {
+    return (
+      <article className={`group relative grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 border-b rule py-2.5 sm:grid-cols-[7rem_1fr_auto_auto] sm:gap-5 ${car.status === "sold" ? "opacity-70" : ""}`} data-cursor="View">
+        <div className={`relative aspect-[3/2] overflow-hidden bg-ground-2 ${car.status === "sold" ? "is-sold" : ""}`}>
+          {car.images[0] && <Image src={car.images[0].url} alt={car.images[0].alt} fill sizes="112px" className="object-cover" />}
+        </div>
+        <div className="min-w-0">
+          <h3 className="truncate font-semibold">
+            <Link href={href} className="after:absolute after:inset-0">{carTitle(car)} <span className="font-normal text-muted">{car.variant}</span></Link>
+          </h3>
+          <p className="num mt-0.5 truncate text-[0.8125rem] text-muted">{facts.join("  ·  ")}</p>
+        </div>
+        <div className="hidden gap-1 sm:flex">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
+        <div className="text-end"><Price car={car} size="sm" showMonthly={false} now={now} /></div>
+      </article>
+    );
+  }
 
   if (variant === "list") {
     return (
-      <article className="card card-hover group/card relative grid overflow-hidden sm:grid-cols-[minmax(0,19rem)_1fr]">
-        <div className="relative z-10">
-          <PhotoSwiper car={car} sizes="(min-width: 640px) 304px, 100vw" priority={priority} rounded="" aspect="aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-[14rem]" />
-          <div className="absolute start-3 top-3 z-10 flex gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
-          <SaveButton car={car} className="absolute end-3 top-3 z-20" />
+      <article className="group relative grid gap-4 border-b rule py-5 sm:grid-cols-[minmax(0,20rem)_1fr] md:gap-7" data-cursor="View">
+        <div className="relative">
+          <Photo car={car} sizes="(min-width: 640px) 320px, 100vw" priority={priority} />
+          <div className="absolute start-2 top-2 flex gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
         </div>
-        <div className="flex min-w-0 flex-col gap-3 p-4 md:p-5">
-          <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="flex min-w-0 flex-col">
+          <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h3 className="heading-sm text-[1.25rem]">
-                <Link href={href} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none focus-visible:after:rounded-[14px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-brand">{car.make} {car.model}</Link>
+              <PlateNo n={car.stock_no} />
+              <h3 className="display-narrow mt-2.5 text-xl md:text-2xl">
+                <Link href={href} className="after:absolute after:inset-0">{carTitle(car)}</Link>
               </h3>
-              <p className="mt-1 text-[0.9375rem] text-ink-2">{car.variant}</p>
+              <p className="mt-1 text-[0.9375rem] text-paper-2">{specLine(car)}</p>
             </div>
-            <Price car={car} size="lg" now={now} align="end" />
+            <Price car={car} size="md" now={now} />
           </div>
-          <Facts car={car} />
-          {tags.length > 0 && <p className="text-[0.8125rem] text-muted">{tags.join(" · ")}</p>}
-          <div className="mt-auto flex items-center justify-between border-t border-line pt-3">
-            <CompareToggle car={car} />
-            <span className="num inline-flex items-center gap-1.5 text-[0.8125rem] text-muted"><IconCamera size={16} /> {photos} photos</span>
-          </div>
+          <dl className="num mt-4 grid grid-cols-2 border-t rule sm:grid-cols-4">
+            {[["Year", car.year], ["Mileage", formatDistance(car.mileage)], ["Fuel", LABELS.fuel[car.fuel]], ["Gearbox", LABELS.transmission[car.transmission]]].map(([k, v]) => (
+              <div key={k} className="border-b rule py-2 pe-3 sm:border-b-0"><dt className="spec-label">{k}</dt><dd className="mt-0.5 text-[0.9375rem]">{v}</dd></div>
+            ))}
+          </dl>
+          <div className="mt-auto pt-3"><Actions car={car} /></div>
         </div>
       </article>
     );
   }
 
   return (
-    <article className={`card card-hover group/card relative flex flex-col ${variant === "scroller" ? "w-[80vw] max-w-[22rem] shrink-0 sm:w-[21rem]" : "h-full"}`}>
-      <div className="relative z-10">
-        <PhotoSwiper car={car} priority={priority}
-          sizes={variant === "scroller" ? "(min-width: 640px) 336px, 80vw" : "(min-width: 1280px) 400px, (min-width: 640px) 45vw, 100vw"} />
-        <div className="absolute start-3 top-3 z-10 flex gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
-        <SaveButton car={car} className="absolute end-3 top-3 z-20" />
+    <article className={`group relative flex flex-col ${variant === "scroller" ? "w-[78vw] max-w-[26rem] shrink-0 sm:w-[24rem]" : ""}`} data-cursor="View">
+      <div className="relative">
+        <Photo car={car} sizes={variant === "scroller" ? "(min-width: 640px) 416px, 78vw" : "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"} priority={priority} tilt={variant === "scroller"} />
+        <div className="absolute start-2.5 top-2.5 flex gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="heading-sm text-[1.125rem]">
-          <Link href={href} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none focus-visible:after:rounded-[14px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-brand">
-            {car.make} {car.model}
-          </Link>
-        </h3>
-        <p className="mt-0.5 truncate text-[0.875rem] text-ink-2">{car.variant}</p>
-        <div className="mt-3"><Facts car={car} /></div>
-        <div className="mt-4 flex flex-1 items-end justify-between gap-3">
-          <Price car={car} size="md" now={now} />
-          {variant !== "scroller" && <CompareToggle car={car} />}
-        </div>
-        {variant !== "scroller" && tags.length > 0 && <p className="mt-3 border-t border-line pt-3 text-[0.8125rem] text-muted">{tags.join(" · ")}</p>}
+      <div className="flex items-center justify-between gap-3 border-b rule py-2.5">
+        <PlateNo n={car.stock_no} />
+        <Price car={car} size="md" showMonthly={false} now={now} />
       </div>
+      <h3 className="display-narrow mt-3 text-[1.1875rem] leading-tight">
+        <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent">
+          {carTitle(car)}
+        </Link>
+      </h3>
+      <p className="mt-1 truncate text-[0.875rem] text-paper-2">{specLine(car)}</p>
+      <p className="num mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[0.8125rem] text-muted">
+        {facts.map((f, i) => (
+          <span key={i} className={i ? "border-s rule ps-3" : ""}>{f}</span>
+        ))}
+      </p>
+      <div className="mt-3 border-t rule pt-1"><Actions car={car} compact={variant === "scroller"} /></div>
     </article>
   );
 }

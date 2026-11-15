@@ -100,7 +100,7 @@ export function badgesFor(c: C, opts: { max?: number; newDays?: number; now?: nu
   const dp = displayPrice(c, now);
   if (dp.kind === "discount") out.push({ kind: "discounted", label: "Reduced" });
   else if (dp.kind === "drop") out.push({ kind: "price_drop", label: "Price drop" });
-  if (c.status !== "coming_soon" && isNewArrival(c, newDays, now)) out.push({ kind: "new", label: "New in" });
+  if (isNewArrival(c, newDays, now)) out.push({ kind: "new", label: "New in" });
   return out.slice(0, max);
 }
 

@@ -7,22 +7,20 @@ related_targets: []
 
 # Surface brief: landing page (app/(site)/page.tsx)
 
-Scope: public landing page, and by inheritance the public catalogue (/cars, /cars/[slug]) and secondary pages. Mode: Persuade. Admin (/admin) is Operate and inherits the system, calmer and denser.
+Scope: public landing page, and by inheritance the public catalogue (/cars, /cars/[slug]). Mode: Persuade. Admin (/admin) is Operate and inherits the system in its daylight variant.
 
-Audience: UK used-car buyers, mostly on a phone, who use Auto Trader weekly. Job: find a car in this dealer's stock and make contact. Action: search stock, then Call / WhatsApp / Enquire. Proof: real stock counts, real photos, visible sold cars, dated price drops, honest condition notes. Constraints: no invented reviews, statistics or urgency; reduced-motion fallback for every sequence; Template A's look must not appear.
-
-Quality bar (user-confirmed): online car retailers (carwow, Motorpoint), premium approved-used sites (BMW / Porsche approved used), and the earlier dealer list (Stoneacre, Glyn Hopkin, Star Cars London, Direct Cars, Allen Briggs, Redline).
+Audience: UK used-car buyers, mostly on a phone. Job: find a car in this dealer's stock and make contact. Action: search stock, then Call / WhatsApp / Enquire. Proof: real stock counts, visible sold cars, real price history. Constraints: no invented reviews, statistics or urgency; reduced-motion fallback for every sequence.
 
 ## Direction contract
 
-THESIS: The category standard played straight at a higher craft level: a bright, photo-led UK dealer site where the car photo is one continuous physical object across hero, stock rail, card and detail page. It refuses the dark showroom, gimmicks, glass, gradients and the free-theme scaffold.
+THESIS: Bravo Motors' stock is a catalogue of numbered specimens shown in a showroom at night; each car is lit by its own light and carries a plate. It refuses the dealer template: white page, blue buttons, slogan carousel, grid of soft-shadow cards.
 
-OWN-WORLD: White page and cool light-grey alternate sections, near-black ink, one brand colour (Bravo blue #1A47D6) for actions, links, focus and New in; status colours only for meaning (green saving/available, amber reserved, red reduced, black SOLD band). Schibsted Grotesk heavy for headings, Geist for UI with tabular numerals. Flat cards with 1px lines that lift on hover, 14/10px radii, Lucide icons at 1.75 stroke.
+OWN-WORLD: Warm graphite ground, hairline rules, off-white plate-paper text. One accent, UK rear-number-plate yellow, spent only on price, saving, and the primary action (buttons are rear plates: yellow, black heavy lettering, tight corners). Each car carries a white front-plate tag with its Plate number. Archivo Expanded heavy for display; Public Sans with tabular numerals for UI. Sold cars go greyscale under a diagonal ribbon. Admin is the same catalogue in daylight: paper ground, ink text.
 
-STORY: This is one Birmingham dealer's real stock, priced in full. The visitor searches, watches a real car park into the stock rail, opens a car, reads its condition honestly, then calls or WhatsApps.
+STORY: This is one dealer's real stock. It is believable because sold cars, price drops and counts come from the database. The visitor searches, opens a car, and calls or sends a WhatsApp.
 
-FIRST VIEWPORT: Full-bleed daylight photo of the featured car; headline bottom-left ("20 cars. Every price on show." plus one-line subhead); white search card overlapping the photo's bottom edge with Buy / Sell tabs, Make, Model, Max price, Body and a primary button carrying the live count; quick pills and one line of live numbers beneath. Sticky white header with nav, search, saved and the phone number.
+FIRST VIEWPORT: Full-bleed car in darkness, pinned. Wordmark and nav on one top rule. Three-line display headline bottom-left. Search dock (Buy / Sell tabs, make, model, body, fuel, max price, yellow plate button with live count) on the bottom edge. Scroll switches the headlights on, moves the car toward the viewer, reveals the headline line by line and draws a road line.
 
-FORM: seed: none (pinned) — the user took the standing exit: "Polished standard dealer site — a clean white site at the level of the big UK dealer groups", then pinned the brief "a bright, photo-led, very polished UK dealer website ... the familiar standard, done better than the big dealer groups do it". Signature interaction: "one car, one continuous object" (hero photo scroll-scrubs into the first slot of the Just arrived rail; card photo morphs into the detail gallery via ViewTransition; filter reflow). Motion grammar: exponential ease-out, 150–250ms UI, no bounce, no scroll-jacking outside the hero.
+FORM: seed: none (pinned) — "Recommended: 'The dark room' (cars lit against darkness, like a showroom at night) combined with 'The specimen catalogue' (each car presented like a museum specimen: plate number, spec line, hairline rules). Use 'The pinned poster' for the hero scroll." and "Pinned hero, 'The headlights' sequence (scroll-scrubbed)". Signature interaction: the headlights scrub. Motion grammar: things come into the light (dark to exposed, slight approach), exponential ease-out, never bounce.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

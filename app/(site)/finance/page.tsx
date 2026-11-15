@@ -11,7 +11,7 @@ export default async function Finance({ searchParams }: Props) {
   return (
     <div className={pageWrap}>
       <PageHead title="Finance calculator" intro="Set the price, deposit, term and rate. Every figure here is an estimate. A lender gives the real one after a credit check." />
-      <div className="mt-8 rounded-[20px] border border-line p-5 md:p-7"><FinanceCalculator price={price} initial={{ price, deposit: n(sp.deposit), term: n(sp.term) }} representative={settings.finance.representativeExample} /></div>
+      <div className="mt-10"><FinanceCalculator price={price} initial={{ price, deposit: n(sp.deposit), term: n(sp.term) }} representative={settings.finance.representativeExample} /></div>
     </div>
   );
 }

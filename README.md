@@ -1,8 +1,8 @@
-# Bravo Motors: Template B "Daylight"
+# Bravo Motors: demo site
 
-The second design template for Bravo Motors, an independent UK used-car dealer. It is a bright, photo-led dealer site built to the polish of the online car retailers and approved-used sites. Template A (the dark "showroom at night" build) is the other option for the client.
+A stock website for an independent UK used car dealer. Buyers browse in a dark, showroom-at-night catalogue. The owner manages stock from his phone.
 
-Both templates are the same product: same data, routes, statuses, admin and lead forms. Only the visual layer is different.
+This is the **demo build**: it runs with no database on 24 seeded cars, so every state is visible straight away (sold, reserved, reduced, scheduled discount, price drop, coming soon, featured).
 
 ## Run it
 
@@ -11,70 +11,52 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-- Admin: http://localhost:3000/admin with any email and the passcode `bravo-demo`.
-- Demo changes are saved to `.data/store.json`. Delete that file (and restart) to reset to the seed.
-- For the smoothest scroll effects in a client demo, run the production build: `npm run build && npm start`.
+Admin: http://localhost:3000/admin, any email, passcode `bravo-demo`.
 
-## The "wow": one car, one continuous object
-
-- **Hero to stock (home page).** The hero photo is a real car in stock. Scroll, and it shrinks and parks in the first slot of the "Just arrived" row (`components/home/HeroStage.tsx`, GSAP ScrollTrigger, loaded only on `/`).
-- **Card to detail.** Tapping a car card morphs its photo into the detail gallery (React `<ViewTransition>`, no config needed on Next 16.4). Browsers without View Transitions simply navigate.
-- **Filtering.** Cards reflow into place and the counts roll to their new numbers (Motion).
-- With "reduce motion" switched on, or on very short screens, the hero is a plain photo with the row below, and transitions become quick fades.
-
-A screen recording of both moments is in `exports/09-signature-motion.mp4`.
+Demo data changes are saved to `.data/store.json`. Delete that file to reset to the seed.
 
 ## What's where
 
 | Page | What it does |
 |---|---|
-| `/` | Hero with search card (Buy / Sell, live match count), Just arrived row, trust row, shop by body type (real photos), price drops, finance calculator and valuation form, recently sold, reviews, visit us |
-| `/cars` | Quick collections, filters (sidebar on desktop, bottom sheet on phones), filters kept in the URL, sort, grid / list, swipeable card photos, compare tray, "Help me choose" quiz, "Continue your last search", empty state with Notify me |
-| `/cars/[slug]` | Photo mosaic and full-screen viewer, sticky price panel, in-page tabs (Overview, Spec, Features, History & checks, Condition, Finance), condition report with pinned marks, test-drive slot picker, part exchange, similar cars, sold behaviour |
-| `/sell`, `/finance`, `/sold`, `/saved`, `/compare` | Valuation, full calculator, sold cars, saved list with share link, side-by-side comparison |
-| `/admin` | Stock list with an Available / Reserved / Sold control on every car, Featured and Reduce 5% toggles, Undo toast, add/edit form, leads, insights, activity, CSV import/export |
+| `/` | Pinned "headlights" scroll sequence, search dock (Buy / Sell), stock counter, Just landed scroller, featured cars, body types, price drops, Find my car quiz, finance teaser, part exchange, recently sold, reviews, visit us |
+| `/cars` | Filters in the URL (shareable), quick collections, 6 sorts, grid / list / contact sheet, load more with scroll restore, "Continue your last search", empty state with Notify me |
+| `/cars/[slug]` | Gallery with swipe, keys and full screen; sticky price panel; spec plate; price history; finance calculator; test-drive slot picker; part exchange; similar cars; sold behaviour; Vehicle/Offer JSON-LD; auto OG image |
+| `/saved`, `/compare` | Saved cars (with a share link) and a 3-car comparison |
+| `/sold`, `/sell`, `/finance` | Sold archive, valuation form, full calculator |
+| `/admin` | Stock with one-tap Sold / Reserved / Featured / −5%, bulk actions, Undo; 5-step add/edit form with photo manager; leads inbox; insights; activity log; CSV import/export; social post images |
+
+Global: ⌘K / Ctrl+K command palette, "View" cursor on cards (desktop), sticky mobile Call / WhatsApp / Enquire bar, compare drawer.
 
 ## How the owner marks cars
 
-On a phone, open **/admin**. Every car row has:
+On a phone, open **/admin**. Each car has four buttons:
 
-- **Available / Reserved / Sold**: one tap. Sold cars get a black SOLD band and a greyscale photo, stay in the listing for 30 days, then move to Recently sold. Reserve and Test drive switch off on their page.
-- **Featured**: the featured car is the hero photo on the home page and the first car in "Just arrived".
-- **Reduce 5%**: applies a discount (old price struck through, "Save £X"). Tap again to remove it.
+- **Sold**: one tap. The car turns greyscale with a SOLD ribbon, stays in the listing for 30 days, then moves to Recently sold. Reserve and Test drive switch off on its page.
+- **Reserved**: shows an amber RESERVED badge.
+- **Featured**: puts it in "On the plinth" on the home page.
+- **−5%**: applies a 5% discount (old price struck through, "Save £X"). Tap again to remove it.
 
-"New in" shows automatically for 14 days after a car is added. Lowering the price in the edit form marks it **Reduced** and records the price history. Every change shows an **Undo** toast and is written to **Activity**.
+The **New in** badge appears automatically for 14 days after a car is added (tick "Keep New in badge" to pin it). Lowering the price in the edit form sets **Price drop** automatically and records the price history. Fill in **Was price** plus optional start and end dates for a **scheduled discount** that switches itself on and off.
+
+Every change shows an **Undo** toast and is written to **Activity**.
 
 ## Change the branding (about 5 minutes)
 
-1. **Brand colour**: `--color-brand`, `--color-brand-hover` and `--color-brand-soft` at the top of `app/globals.css`.
-2. **Fonts**: replace `app/fonts/schibsted-grotesk-var.woff2` (headings) and `app/fonts/geist-var.woff2` (UI). Share images use `lib/og-fonts/`.
-3. **Logo**: `Wordmark` in `components/ui/brand.tsx`.
-4. **Name, phone, address, hours, currency, units**: `site.config.ts` (or Admin, Settings for the dealer details).
+1. **Colours**: edit the `@theme` block at the top of `app/globals.css` (`--color-ground`, `--color-paper`, `--color-accent`, and so on).
+2. **Fonts**: replace `app/fonts/archivo-var.woff2` (display) and `app/fonts/public-sans-var.woff2` (text).
+3. **Name, currency, units, locale, hours, phone**: `site.config.ts`. Currency can be `GBP`, `PKR` or `USD`; units `miles` or `km`; set `dir: "rtl"` for Urdu.
+4. **Wordmark**: `components/ui/brand.tsx`.
 
 ## Photos
 
-The demo uses real photos under the Unsplash licence (mostly Autotrader UK's own account), credited on `/credits` and stored in `public/stock/<car>/`. They show cars of the same make and model, not the dealer's actual stock, and every page says so. Readable number plates were blurred.
-
-Honest gap: same-car photo sets were scarce, so two cars have 5 photos, most have 2 or 3, and a few have 1. To replace them, upload real photos per car in **Admin → car → Photos** (resized and converted to WebP automatically). In the seed data (`seed/photo-credits.json`) each photo carries a crop focus (`focus`, e.g. `"50% 60%"`) so cars sit at the same size across the grid.
-
-Condition notes (the pinned marks on the detail page) live in each car's `condition` field. The demo notes are labelled as demo.
-
-## Switching between Template A and Template B for the demo
-
-They are separate projects, so run both side by side:
+The demo uses **studio stand-in illustrations** drawn by `scripts/render-standins.mjs`, labelled as stand-ins on every page. To pull openly licensed photos (CC0 / CC BY / CC BY-SA) from Wikimedia Commons with credits:
 
 ```bash
-# Template A
-cd bravo-motors && npm run dev -- -p 3000
-# Template B
-cd bravo-motors-daylight && npm run dev -- -p 3001
+npm run photos:fetch
 ```
 
-Then open http://localhost:3000 and http://localhost:3001 in two tabs. To host both, deploy each folder as its own Vercel project.
-
-## Client exports
-
-`exports/` holds PNGs of the key screens (home, hero, inventory, filter sheet, detail, sold car, sell, admin on a phone) at desktop and phone sizes, plus the motion recording.
+Real stock photos are uploaded in Admin → car → Photos. They are resized and converted to WebP automatically.
 
 ## Environment variables
 
@@ -82,10 +64,12 @@ See `.env.example`. The demo needs none. `ADMIN_PASSCODE` and `ADMIN_SESSION_SEC
 
 ## Going live (next phase)
 
-- `supabase/migrations/` holds the schema, RLS policies and storage bucket. Swap `lib/data/index.ts` to a Supabase repo implementing `lib/data/repo.ts`. Add `condition` (jsonb) and `keys` (int) columns for the new detail-page fields.
+- `supabase/migrations/` holds the full schema, RLS policies (public reads published cars only, staff write) and storage bucket. Swap `lib/data/index.ts` to a Supabase repo implementing `lib/data/repo.ts`.
 - Replace the passcode login in `lib/auth.ts` with Supabase magic links.
-- Replace the placeholder dealer details, trust claims (including "Warranty available"), the finance representative example and the legal pages.
+- Feature flags in `.env`: `NEXT_PUBLIC_FLAG_RESERVE_STRIPE`, `NEXT_PUBLIC_FLAG_AI_FINDER`, `NEXT_PUBLIC_FLAG_DELIVERY`.
+- Replace the placeholder dealer details, the finance representative example and the legal pages.
+- On Vercel, demo writes go to `/tmp` and reset on cold starts. Use Supabase for anything real.
 
 ## Honesty rules built in
 
-No fake urgency and no invented reviews (the section stays empty until real ones are added with source and date). Counts come from the stock list. Sold cars stay visible, and price drops show their dated history.
+No fake urgency, no invented reviews (the section stays empty until real ones are added with source and date), and counters read from the stock list only. Sold cars stay visible.

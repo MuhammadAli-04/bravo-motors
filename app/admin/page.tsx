@@ -16,18 +16,18 @@ export default async function AdminHome() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="heading text-3xl md:text-4xl">Stock</h1>
+        <h1 className="display text-3xl md:text-4xl">Stock</h1>
         {newLeads > 0 && <Link href="/admin/leads" className="text-[0.9375rem] font-semibold underline underline-offset-4">{newLeads} new lead{newLeads > 1 ? "s" : ""} waiting</Link>}
       </div>
       <p className="mt-1 text-ink-2">Tap a button to change a car. The public site updates straight away.</p>
       <div className="mt-5"><StockTable rows={rows} /></div>
-      <details className="mt-10 border-t border-line pt-4">
+      <details className="mt-10 border-t border-day-line pt-4">
         <summary className="cursor-pointer font-semibold">Import or export a spreadsheet</summary>
         <div className="mt-4 grid gap-6 md:grid-cols-2">
           <CsvImport />
           <div>
             <p className="text-[0.9375rem] text-ink-2">Download every car as a CSV you can open in Excel or Google Sheets.</p>
-            <a href="/api/admin/export" className="btn btn-secondary mt-3">Download stock.csv</a>
+            <a href="/api/admin/export" className="btn-line mt-3">Download stock.csv</a>
           </div>
         </div>
       </details>

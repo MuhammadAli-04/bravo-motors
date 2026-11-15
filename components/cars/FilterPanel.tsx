@@ -4,27 +4,23 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { matches, type CarLite, type Facets, type Filters } from "@/lib/filters";
 import { BODIES, DRIVETRAINS, FUELS, LABELS, TRANSMISSIONS } from "@/lib/types";
 import { siteConfig } from "@/site.config";
-import { monthlyEstimate } from "@/lib/finance";
-
-/** Highest whole-£500 price whose estimate fits the monthly budget. */
-const priceForMonthly = (m: number) => { let p = 2000; while (monthlyEstimate(p + 500) <= m && p < 100000) p += 500; return p; };
 import { IconChevron } from "@/components/ui/icons";
 
 type Set = (f: Filters) => void;
 
 const SWATCH: Record<string, string> = {
-  black: "#1e1f22", white: "#f4f4f2", grey: "#6b6e72", silver: "#b4b8bd", blue: "#2c4f86", red: "#a3242a", green: "#2f6a48", orange: "#d06a22", yellow: "#e2b21b", brown: "#6b4a2f",
+  black: "#1e1f22", white: "#e6e3dc", grey: "#6b6e72", silver: "#b4b8bd", blue: "#2c4f86", red: "#a3242a", green: "#2f5a40", orange: "#d06a22",
 };
 
 function Group({ title, children, open: initial = true, count }: { title: string; children: ReactNode; open?: boolean; count?: number }) {
   const [open, setOpen] = useState(initial);
   const id = `grp-${title.replace(/\W/g, "")}`;
   return (
-    <div className="border-b border-line last:border-b-0">
+    <div className="border-b border-line">
       <h3>
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="flex min-h-12 w-full items-center justify-between py-3 text-start text-[0.9375rem] font-semibold">
-          <span>{title}{count ? <span className="num ms-2 inline-grid min-w-5 place-items-center rounded-full bg-brand px-1.5 text-[0.6875rem] leading-5 text-white">{count}</span> : null}</span>
-          <IconChevron size={18} className={`text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between py-3.5 text-start font-semibold">
+          <span>{title}{count ? <span className="num ms-2 rounded-[2px] bg-accent px-1.5 text-[0.6875rem] text-accent-ink">{count}</span> : null}</span>
+          <IconChevron size={18} className={`text-muted transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
       </h3>
       <div id={id} hidden={!open} className="pb-4">{children}</div>
@@ -35,9 +31,9 @@ function Group({ title, children, open: initial = true, count }: { title: string
 function Check({ label, count, checked, onChange, swatch }: { label: string; count: number; checked: boolean; onChange: () => void; swatch?: string }) {
   const disabled = count === 0 && !checked;
   return (
-    <label className={`flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-1.5 text-[0.9375rem] hover:bg-surface ${disabled ? "cursor-default opacity-45" : ""}`}>
+    <label className={`flex min-h-10 cursor-pointer items-center gap-3 rounded-[2px] px-1 text-[0.9375rem] hover:bg-ground-2 ${disabled ? "cursor-default opacity-45" : ""}`}>
       <input type="checkbox" className="check" checked={checked} onChange={onChange} disabled={disabled} />
-      {swatch && <span aria-hidden className="size-4 rounded-full ring-1 ring-black/15" style={{ background: swatch }} />}
+      {swatch && <span aria-hidden className="size-4 rounded-full ring-1 ring-paper/25" style={{ background: swatch }} />}
       <span className="flex-1">{label}</span>
       <span className="num text-[0.8125rem] text-muted">{count}</span>
     </label>
@@ -51,8 +47,9 @@ function Pills<T extends string | number>({ options, value, onToggle, label, cou
         const on = value.includes(o.v);
         const disabled = counts[i] === 0 && !on;
         return (
-          <button key={String(o.v)} type="button" aria-pressed={on} disabled={disabled} onClick={() => onToggle(o.v)} className="pill num px-3.5">
-            {o.l} <span className={on ? "text-white/60" : "text-muted"}>{counts[i]}</span>
+          <button key={String(o.v)} type="button" aria-pressed={on} disabled={disabled} onClick={() => onToggle(o.v)}
+            className={`num h-10 rounded-[2px] border px-3 text-[0.875rem] font-medium transition-colors ${on ? "border-paper bg-paper text-ground" : "border-line text-paper-2 hover:border-paper-2"} disabled:opacity-40`}>
+            {o.l} <span className={on ? "text-ground/60" : "text-muted"}>{counts[i]}</span>
           </button>
         );
       })}
@@ -61,18 +58,18 @@ function Pills<T extends string | number>({ options, value, onToggle, label, cou
 }
 
 function Range({ label, value, onChange, steps, fmt, unitAny = "Any" }: { label: string; value: [number | null, number | null]; onChange: (v: [number | null, number | null]) => void; steps: number[]; fmt: (n: number) => string; unitAny?: string }) {
-  const sel = "field h-11 min-h-11 py-0 text-[0.9375rem]";
+  const sel = "field h-11 min-h-11 py-0 text-[0.875rem]";
   return (
     <div className="grid grid-cols-2 gap-2">
       <label className="flex flex-col gap-1">
-        <span className="text-[0.8125rem] text-muted">From</span>
+        <span className="text-[0.75rem] text-muted">{label} from</span>
         <select className={sel} value={value[0] ?? ""} onChange={(e) => onChange([e.target.value ? Number(e.target.value) : null, value[1]])}>
           <option value="">{unitAny}</option>
           {steps.filter((s) => value[1] == null || s <= value[1]).map((s) => <option key={s} value={s}>{fmt(s)}</option>)}
         </select>
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-[0.8125rem] text-muted">To</span>
+        <span className="text-[0.75rem] text-muted">to</span>
         <select className={sel} value={value[1] ?? ""} onChange={(e) => onChange([value[0], e.target.value ? Number(e.target.value) : null])}>
           <option value="">{unitAny}</option>
           {steps.filter((s) => value[0] == null || s >= value[0]).map((s) => <option key={s} value={s}>{fmt(s)}</option>)}
@@ -94,33 +91,32 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
   };
   const selectedMakes = facets.makes.filter((m) => f.make.includes(m.value));
   const [py0, py1] = facets.yearBounds;
-  const monthlyMode = [150, 200, 250, 300, 400, 500].some((m) => priceForMonthly(m) === f.price[1]);
   const priceSteps = [...span(2000, 10000, 1000), ...span(12000, 30000, 2000), ...span(35000, 60000, 5000)];
 
   return (
-    <div className="text-ink">
+    <div className="text-paper">
       <div className="pb-4">
         <label htmlFor="kw" className="sr-only">Keyword</label>
-        <input id="kw" type="search" defaultValue={f.q} placeholder="Keyword, e.g. heated seats" className="field field-fill"
+        <input id="kw" type="search" defaultValue={f.q} placeholder="Keyword, e.g. M Sport, towbar" className="field"
           onKeyDown={(e) => e.key === "Enter" && set({ ...f, q: e.currentTarget.value })}
           onBlur={(e) => e.currentTarget.value !== f.q && set({ ...f, q: e.currentTarget.value })} />
       </div>
 
-      <label className="flex min-h-12 cursor-pointer items-center justify-between border-y border-line py-2 text-[0.9375rem] font-semibold">
+      <label className="flex min-h-12 cursor-pointer items-center justify-between border-y border-line py-2 font-semibold">
         VAT qualifying only
         <input type="checkbox" role="switch" className="peer sr-only" checked={f.vat} onChange={() => set({ ...f, vat: !f.vat })} />
-        <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-surface-2 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-[0_1px_2px_rgb(14_17_22/0.3)] after:transition-transform peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand rtl:peer-checked:after:-translate-x-5" />
+        <span aria-hidden className="relative h-6 w-11 rounded-full bg-ground-3 ring-1 ring-line transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-paper-2 after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-checked:after:bg-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent rtl:peer-checked:after:-translate-x-5" />
       </label>
 
       <Group title="Make and model" count={f.make.length + f.model.length}>
-        <div className="max-h-72 overflow-y-auto pe-1">
+        <div className="max-h-72 overflow-y-auto pe-1" data-lenis-prevent>
           {facets.makes.map((m) => (
             <Check key={m.value} label={m.label} count={countWith({ make: [m.value], model: [] })} checked={f.make.includes(m.value)} onChange={() => toggle("make", m.value)} />
           ))}
         </div>
         {selectedMakes.length > 0 && (
-          <div className="mt-3 border-t border-line pt-3">
-            <p className="label mb-1.5">Model</p>
+          <div className="mt-3 border-t border-line-soft pt-3">
+            <p className="spec-label mb-1.5">Model</p>
             {selectedMakes.flatMap((mk) => mk.models.map((md) => (
               <Check key={md.value} label={selectedMakes.length > 1 ? `${mk.label} ${md.label}` : md.label} count={countWith({ model: [md.value] })} checked={f.model.includes(md.value)} onChange={() => toggle("model", md.value)} />
             )))}
@@ -130,17 +126,6 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
 
       <Group title="Price" count={f.price.some((x) => x != null) ? 1 : 0}>
         <Range label="Price" value={f.price} onChange={(v) => set({ ...f, price: v })} steps={priceSteps} fmt={formatMoney} />
-      </Group>
-
-      <Group title="Monthly budget" count={f.price[1] != null && monthlyMode ? 1 : 0} open={false}>
-        <p className="mb-2 text-[0.8125rem] text-muted">Sets a price cap from a {siteConfig.finance.defaultDepositPct}% deposit over {siteConfig.finance.defaultTermMonths} months at {siteConfig.finance.defaultApr}% APR.</p>
-        <div role="group" aria-label="Monthly budget" className="flex flex-wrap gap-1.5">
-          {[150, 200, 250, 300, 400, 500].map((m) => {
-            const cap = priceForMonthly(m);
-            const on = f.price[1] === cap;
-            return <button key={m} type="button" aria-pressed={on} className="pill num px-3.5" onClick={() => set({ ...f, price: [null, on ? null : cap] })}>£{m}/mo</button>;
-          })}
-        </div>
       </Group>
 
       <Group title="Body type" count={f.body.length}>

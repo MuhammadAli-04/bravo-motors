@@ -70,7 +70,7 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
     <dialog
       ref={ref}
       aria-label="Search stock and pages"
-      className="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-[20px] bg-bg p-0 text-ink shadow-[var(--shadow-overlay)] backdrop:bg-ink/40"
+      className="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-[3px] border border-line bg-ground-2 p-0 text-paper shadow-[0_24px_80px_rgb(0_0_0/0.6)] backdrop:bg-ground/70 backdrop:backdrop-blur-sm"
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
@@ -84,37 +84,37 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
             if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
             if (e.key === "Enter" && results[active]) go(results[active].href);
           }}
-          placeholder="Make, model, ref or page"
+          placeholder="Make, model, plate number or page"
           className="h-14 flex-1 bg-transparent text-[1.0625rem] outline-none placeholder:text-muted"
           role="combobox"
           aria-expanded="true"
           aria-controls="palette-list"
           aria-activedescendant={results[active] ? `pal-${results[active].key}` : undefined}
         />
-        <kbd className="rounded-md bg-surface px-1.5 py-0.5 text-[0.6875rem] font-semibold text-muted">Esc</kbd>
+        <kbd className="rounded-[2px] bg-ground-3 px-1.5 py-0.5 text-[0.6875rem] font-semibold text-muted">Esc</kbd>
       </div>
-      <ul id="palette-list" role="listbox" className="max-h-[60vh] overflow-y-auto p-1.5">
+      <ul id="palette-list" role="listbox" className="max-h-[60vh] overflow-y-auto p-1.5" data-lenis-prevent>
         {results.length === 0 && <li className="px-3 py-8 text-center text-muted">Nothing matches “{q}”. Try a make, like “BMW”.</li>}
         {results.map((r, i) => (
           <li key={r.key} id={`pal-${r.key}`} role="option" aria-selected={i === active}>
             <button type="button" onClick={() => go(r.href)} onMouseMove={() => setActive(i)}
-              className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-start ${i === active ? "bg-surface" : ""}`}>
+              className={`flex w-full items-center gap-3 rounded-[2px] px-2.5 py-2 text-start ${i === active ? "bg-ground-3" : ""}`}>
               {r.type === "car" ? (
                 <>
-                  <span className={`relative h-10 w-14 shrink-0 overflow-hidden rounded-md bg-surface ${r.car.status === "sold" ? "is-sold" : ""}`}>
+                  <span className={`relative h-10 w-15 shrink-0 overflow-hidden bg-ground ${r.car.status === "sold" ? "is-sold" : ""}`}>
                     {r.car.image && <Image src={r.car.image} alt="" fill sizes="60px" className="object-cover" />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{r.car.title}</span>
-                    <span className="num block truncate text-[0.8125rem] text-muted">Ref {plateNo(r.car.stock_no)} · {r.car.variant}</span>
+                    <span className="num block truncate text-[0.8125rem] text-muted">Plate {plateNo(r.car.stock_no)} · {r.car.variant}</span>
                   </span>
-                  <span className={`num text-[0.9375rem] font-semibold ${r.car.status === "sold" ? "text-muted" : "text-ink"}`}>
+                  <span className={`num text-[0.9375rem] font-semibold ${r.car.status === "sold" ? "text-muted" : "text-accent"}`}>
                     {r.car.status === "sold" ? "Sold" : formatMoney(r.car.price)}
                   </span>
                 </>
               ) : (
                 <>
-                  <span className="grid h-10 w-14 shrink-0 place-items-center rounded-md bg-surface text-muted"><IconArrow size={18} /></span>
+                  <span className="grid h-10 w-15 shrink-0 place-items-center text-muted"><IconArrow size={18} /></span>
                   <span className="flex-1 font-medium">{r.label}</span>
                 </>
               )}

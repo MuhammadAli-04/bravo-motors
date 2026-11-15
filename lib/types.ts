@@ -28,8 +28,6 @@ export interface CarImage {
   width: number;
   height: number;
   position: number;
-  /** CSS object-position for the crop, e.g. "50% 60%". Optional. */
-  focus?: string;
   /** Photo credit, required for openly licensed seed photos. */
   credit?: { author: string; license: string; source: string } | null;
 }
@@ -95,10 +93,6 @@ export interface Car {
   /** Tag slugs: owner-created extras such as "one-owner". */
   tags: string[];
   price_history: PricePoint[];
-  /** Honest condition report: marks pinned on a photo (x/y in % of that photo). Optional. */
-  condition?: { image: number; x: number; y: number; area: string; note: string }[];
-  /** Number of keys supplied. Optional. */
-  keys?: number | null;
 }
 
 export interface Tag {

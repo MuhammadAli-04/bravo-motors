@@ -5,16 +5,17 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { calcFinance } from "@/lib/finance";
 import { formatMoney } from "@/lib/format";
 import { EMPTY_FILTERS, filtersToQuery, matches, type Filters } from "@/lib/filters";
+
 import { siteConfig } from "@/site.config";
 import { useAllCars } from "@/components/site/SiteData";
 import { IconArrow, IconArrowLeft, IconCheck } from "@/components/ui/icons";
 
 /* ── Animated number: eases toward its target ── */
-export function useTween(target: number, ms = 450) {
+export function useTween(target: number, ms = 500) {
   const [v, setV] = useState(target);
   const from = useRef(target);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { from.current = target; setV(target); return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setV(target);
     const start = performance.now(), a = from.current;
     let raf = 0;
     const step = (t: number) => {
@@ -31,42 +32,21 @@ export function useTween(target: number, ms = 450) {
   return v;
 }
 
-/** A count that rolls to its new number. */
-export function RollingCount({ value }: { value: number }) {
-  const v = useTween(value, 380);
-  return <span className="num">{Math.round(v)}</span>;
-}
-
 export function Slider({ label, value, min, max, step, onChange, format }: { label: string; value: number; min: number; max: number; step: number; onChange: (n: number) => void; format: (n: number) => string }) {
   const id = `sl-${label.replace(/\W/g, "")}`;
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[0.9375rem] font-medium text-ink-2">{label}</label>
-        <span className="num text-[1rem] font-semibold">{format(value)}</span>
+      <div className="flex items-baseline justify-between">
+        <label htmlFor={id} className="text-[0.9375rem] font-medium text-paper-2">{label}</label>
+        <span className="num font-semibold">{format(value)}</span>
       </div>
-      <input id={id} type="range" className="range mt-1.5" min={min} max={max} step={step} value={value} aria-valuetext={format(value)}
+      <input id={id} type="range" className="range mt-1" min={min} max={max} step={step} value={value} aria-valuetext={format(value)}
         style={{ ["--fill" as string]: `${((value - min) / (max - min)) * 100}%` }} onChange={(e) => onChange(Number(e.target.value))} />
     </div>
   );
 }
 
-export function TermPicker({ term, setTerm, id = "term" }: { term: number; setTerm: (t: number) => void; id?: string }) {
-  return (
-    <div>
-      <p id={`${id}-label`} className="text-[0.9375rem] font-medium text-ink-2">Term</p>
-      <div role="radiogroup" aria-labelledby={`${id}-label`} className="segmented mt-2">
-        {siteConfig.finance.terms.filter((t) => t >= 24).map((t) => (
-          <button key={t} type="button" role="radio" aria-checked={term === t} onClick={() => setTerm(t)} className="num">
-            {t}<span className="ms-0.5 text-[0.75rem] font-medium opacity-70">mo</span><span className="sr-only"> months</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ── Monthly payment calculator (home page panel) ── */
+/* ── Finance teaser ── */
 export function FinanceTeaser({ typical }: { typical: number }) {
   const [price, setPrice] = useState(typical);
   const [deposit, setDeposit] = useState(Math.round((typical * 0.1) / 100) * 100);
@@ -74,28 +54,40 @@ export function FinanceTeaser({ typical }: { typical: number }) {
   const r = calcFinance({ price, deposit: Math.min(deposit, price), termMonths: term, apr: siteConfig.finance.defaultApr });
   const monthly = useTween(r.monthly);
   return (
-    <div className="flex h-full flex-col">
-      <div className="space-y-5">
+    <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div className="space-y-6">
         <Slider label="Car price" value={price} min={3000} max={50000} step={250} onChange={(v) => { setPrice(v); if (deposit > v) setDeposit(v); }} format={formatMoney} />
         <Slider label="Deposit" value={Math.min(deposit, price)} min={0} max={Math.round(price * 0.5)} step={100} onChange={setDeposit} format={formatMoney} />
-        <TermPicker term={term} setTerm={setTerm} id="home-term" />
+        <div>
+          <p className="text-[0.9375rem] font-medium text-paper-2" id="term-label">Term</p>
+          <div role="radiogroup" aria-labelledby="term-label" className="mt-2 grid grid-cols-5 border border-line">
+            {siteConfig.finance.terms.map((t) => (
+              <button key={t} role="radio" aria-checked={term === t} onClick={() => setTerm(t)}
+                className={`num h-11 border-line text-[0.9375rem] font-semibold transition-colors [&:not(:first-child)]:border-s ${term === t ? "bg-paper text-ground" : "text-paper-2 hover:bg-ground-2"}`}>
+                {t}<span className="sr-only"> months</span><span aria-hidden className="ms-0.5 text-[0.75rem] font-normal opacity-70">mo</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="mt-6 rounded-2xl bg-surface p-5">
-        <p className="text-[0.9375rem] text-ink-2">Estimated monthly payment</p>
-        <p className="heading num mt-1 text-[clamp(2.5rem,5vw,3.25rem)] tracking-[-0.03em]" aria-live="polite">{formatMoney(monthly)}<span className="ms-1 text-[1rem] font-semibold tracking-normal text-muted">/mo</span></p>
-        <p className="num mt-2 text-[0.8125rem] text-ink-2">
-          {term} payments · {formatMoney(r.borrowed)} borrowed · {siteConfig.finance.defaultApr}% APR representative · {formatMoney(r.totalPayable)} total
-        </p>
-      </div>
-      <div className="mt-auto pt-5">
-        <Link href={`/finance?price=${price}&deposit=${deposit}&term=${term}`} className="link inline-flex items-center gap-1.5 text-[0.9375rem]">Open the full calculator <IconArrow size={17} /></Link>
-        <p className="mt-3 text-[0.75rem] leading-relaxed text-muted">{siteConfig.finance.disclaimer}</p>
+      <div className="flex flex-col justify-between border-t border-line pt-6 lg:border-s lg:border-t-0 lg:ps-12 lg:pt-0">
+        <div>
+          <p className="text-paper-2">Estimated monthly payment</p>
+          <p className="display num mt-2 text-[clamp(3.25rem,8vw,5.5rem)] text-accent" aria-live="polite">{formatMoney(monthly)}</p>
+          <p className="num mt-3 text-[0.9375rem] text-paper-2">
+            {term} payments · {formatMoney(r.borrowed)} borrowed · {siteConfig.finance.defaultApr}% APR representative · total {formatMoney(r.totalPayable)}
+          </p>
+        </div>
+        <div className="mt-8">
+          <Link href={`/finance?price=${price}&deposit=${deposit}&term=${term}`} className="btn-line">Open the full calculator <IconArrow size={18} /></Link>
+          <p className="mt-4 max-w-md text-[0.75rem] text-muted">{siteConfig.finance.disclaimer}</p>
+        </div>
       </div>
     </div>
   );
 }
 
-/* ── Help me choose: four questions, then a filtered results page ── */
+/* ── Find my car: four questions, then a filtered results page ── */
 type Answer = { budget?: number | null; use?: string; fuel?: string; size?: string };
 const STEPS = [
   { key: "budget", q: "What's your budget?", options: [["Under £10,000", 10000], ["Up to £15,000", 15000], ["Up to £20,000", 20000], ["Up to £30,000", 30000], ["No limit", null]] as [string, number | null][] },
@@ -112,13 +104,13 @@ function answersToFilters(a: Answer): Filters {
   if (a.size === "small") f.body = ["hatchback", "convertible"];
   if (a.size === "medium") f.body = ["hatchback", "saloon", "estate", "suv", "coupe"];
   if (a.size === "large") f.body = ["suv", "mpv", "estate", "pickup"];
-  if (a.use === "work") f.body = ["pickup", "suv", "estate", "mpv"];
+  if (a.use === "work") f.body = ["pickup", "suv", "estate"];
   if (a.use === "family" && a.size !== "small") f.body = f.body.filter((b) => b !== "coupe");
   if (a.use === "motorway" && !a.fuel) f.fuel = ["diesel", "hybrid", "plug_in_hybrid", "electric"];
   return f;
 }
 
-export function Matcher({ onDone }: { onDone?: () => void }) {
+export function Matcher() {
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Answer>({});
   const all = useAllCars();
@@ -131,39 +123,40 @@ export function Matcher({ onDone }: { onDone?: () => void }) {
   const choose = (v: unknown) => { setA((x) => ({ ...x, [s.key]: v })); setStep((n) => n + 1); };
 
   return (
-    <div>
-      <ol className="flex gap-1.5" aria-label="Progress">
+    <div className="grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-16">
+      <ol className="num flex gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-line" aria-label="Progress">
         {STEPS.map((x, i) => (
-          <li key={x.key} className={`h-1.5 flex-1 rounded-full transition-colors ${i < step ? "bg-brand" : i === step ? "bg-ink" : "bg-surface-2"}`} aria-current={i === step ? "step" : undefined}>
-            <span className="sr-only">{x.q}{i < step ? " (answered)" : ""}</span>
+          <li key={x.key} className={`flex-1 border-t-2 pt-2 text-[0.8125rem] lg:flex lg:items-center lg:justify-between lg:border-b lg:border-t-0 lg:border-line lg:py-3 ${i < step ? "border-accent text-paper" : i === step ? "border-paper text-paper" : "border-line text-muted"}`} aria-current={i === step ? "step" : undefined}>
+            <span className="hidden lg:inline">{x.q}</span>
+            <span className="lg:hidden">{i + 1}</span>
+            {i < step && <IconCheck size={16} className="hidden text-accent lg:block" />}
           </li>
         ))}
       </ol>
-      <div className="mt-6 min-h-[19rem]">
+      <div className="min-h-[18rem]">
         {!done ? (
           <fieldset key={step}>
-            <legend className="heading-sm text-[1.5rem]">{s.q}</legend>
-            <div className="mt-5 grid gap-2">
+            <legend className="display text-[clamp(1.75rem,3.6vw,2.75rem)]">{s.q}</legend>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
               {s.options.map(([label, v]) => (
                 <button key={label} type="button" onClick={() => choose(v)}
-                  className="flex min-h-14 items-center justify-between rounded-xl border border-line-strong px-4 text-start text-[1rem] font-medium transition-colors hover:border-ink hover:bg-surface">
+                  className="flex min-h-14 items-center justify-between border border-line px-4 text-start text-[1rem] font-medium transition-colors hover:border-paper-2 hover:bg-ground-2">
                   {label} <IconArrow size={18} className="text-muted" />
                 </button>
               ))}
             </div>
-            <div className="mt-5 flex items-center justify-between gap-4 text-[0.875rem] text-ink-2">
-              {step > 0 ? <button type="button" onClick={() => setStep((n) => n - 1)} className="btn btn-ghost btn-sm -ms-3"><IconArrowLeft size={16} /> Back</button> : <span />}
+            <div className="mt-5 flex items-center gap-4 text-[0.875rem] text-muted">
+              {step > 0 && <button type="button" onClick={() => setStep((n) => n - 1)} className="inline-flex items-center gap-1.5 hover:text-paper"><IconArrowLeft size={16} /> Back</button>}
               <span className="num">{count} car{count === 1 ? "" : "s"} still match</span>
             </div>
           </fieldset>
         ) : (
           <div>
-            <span className="grid size-12 place-items-center rounded-full bg-success-soft text-success"><IconCheck size={24} /></span>
-            <p className="heading-sm mt-4 text-[1.5rem]"><span className="num">{count}</span> car{count === 1 ? "" : "s"} fit what you told us.</p>
-            <p className="mt-2 text-ink-2">{count ? "See them side by side, or start again with different answers." : "Nothing in stock fits all four right now. Loosen one answer, or ask us to tell you when a match arrives."}</p>
+            <p className="display text-[clamp(1.75rem,3.6vw,2.75rem)]"><span className="num text-accent">{count}</span> car{count === 1 ? "" : "s"} fit what you told us.</p>
+            <p className="mt-3 max-w-lg text-paper-2">{count ? "Open the list to compare them side by side, or start again with different answers." : "Nothing in stock fits all four right now. Loosen one answer, or ask us to tell you when a match arrives."}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <button type="button" className="btn btn-primary" onClick={() => { router.push(`/cars${filtersToQuery(f)}`); onDone?.(); }}>{count ? `Show ${count} car${count === 1 ? "" : "s"}` : "See the closest cars"} <IconArrow size={18} /></button>
-              <button type="button" className="btn btn-secondary" onClick={() => { setA({}); setStep(0); }}>Start again</button>
+              <button type="button" className="btn-plate" onClick={() => router.push(`/cars${filtersToQuery(f)}`)}>{count ? "See my matches" : "See the closest cars"} <IconArrow size={18} /></button>
+              <button type="button" className="btn-line" onClick={() => { setA({}); setStep(0); }}>Start again</button>
             </div>
           </div>
         )}
@@ -171,3 +164,4 @@ export function Matcher({ onDone }: { onDone?: () => void }) {
     </div>
   );
 }
+

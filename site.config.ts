@@ -97,7 +97,6 @@ export const siteConfig = {
     { key: "history", label: "History checked", detail: "Every car is checked for finance, write-off and mileage records before it goes on sale." },
     { key: "inspected", label: "Inspected before sale", detail: "A written inspection sheet comes with the car." },
     { key: "partex", label: "Part exchange welcome", detail: "Send your registration and mileage for a valuation." },
-    { key: "warranty", label: "Warranty available", detail: "Three months included, with longer cover if you want it. Placeholder: edit in Settings." },
   ],
 
   social: { instagram: "", facebook: "" },

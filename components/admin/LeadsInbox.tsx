@@ -20,7 +20,7 @@ export function LeadsInbox({ leads }: { leads: Lead[] }) {
       <div role="tablist" className="flex gap-1.5">
         {(["new", "contacted", "closed", "all"] as const).map((t) => (
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-            aria-pressed={tab === t} className="pill num min-h-9 px-3.5 capitalize">
+            className={`num h-9 rounded-[2px] border px-3 text-[0.875rem] font-medium capitalize ${tab === t ? "border-ink bg-ink text-day" : "border-day-line text-ink-2"}`}>
             {t} <span className="opacity-60">{t === "all" ? opt.length : opt.filter((l) => l.status === t).length}</span>
           </button>
         ))}
@@ -31,9 +31,9 @@ export function LeadsInbox({ leads }: { leads: Lead[] }) {
           const reply = `Hi ${first}, it's Bravo Motors${l.car_title ? ` about the ${l.car_title}` : ""}. `;
           const m = l.meta as Record<string, string | number | boolean>;
           return (
-            <li key={l.id} className={`rounded-2xl border bg-white p-4 ${l.status === "new" ? "border-brand/40 shadow-[0_0_0_3px_var(--color-brand-soft)]" : "border-line"}`}>
+            <li key={l.id} className={`border bg-white p-4 ${l.status === "new" ? "border-ink" : "border-day-line"}`}>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="rounded-lg bg-surface px-1.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-[0.06em]">{KIND[l.kind]}</span>
+                <span className="rounded-[2px] bg-day-2 px-1.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-[0.06em]">{KIND[l.kind]}</span>
                 <span className="font-semibold">{l.name ?? "No name"}</span>
                 <span className="num ms-auto text-[0.8125rem] text-ink-2">{relativeDays(l.created_at)}</span>
               </div>
@@ -43,9 +43,9 @@ export function LeadsInbox({ leads }: { leads: Lead[] }) {
                 {[m.slot && `Slot: ${m.slot}`, m.registration && `Reg: ${m.registration}`, m.mileage && `Mileage: ${m.mileage}`, m.replyBy && `Prefers ${m.replyBy}`, m.label && `Search: ${m.label}`, l.phone, l.email].filter(Boolean).join(" · ")}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                {l.phone && <a href={whatsappLink(l.phone.replace(/^0/, "44"), reply)} target="_blank" rel="noopener" onClick={() => l.status === "new" && set(l.id, "contacted")} className="btn btn-primary h-10 min-h-10 text-[0.875rem]"><IconWhatsApp size={17} /> WhatsApp</a>}
-                {l.phone && <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="btn btn-secondary h-10 min-h-10 text-[0.875rem]"><IconPhone size={17} /> Call</a>}
-                {l.email && <a href={`mailto:${l.email}?subject=${encodeURIComponent(l.car_title ?? "Bravo Motors")}&body=${encodeURIComponent(reply)}`} onClick={() => l.status === "new" && set(l.id, "contacted")} className="btn btn-secondary h-10 min-h-10 text-[0.875rem]"><IconMail size={17} /> Email</a>}
+                {l.phone && <a href={whatsappLink(l.phone.replace(/^0/, "44"), reply)} target="_blank" rel="noopener" onClick={() => l.status === "new" && set(l.id, "contacted")} className="btn-ink h-10 min-h-10 text-[0.875rem]"><IconWhatsApp size={17} /> WhatsApp</a>}
+                {l.phone && <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="btn-line h-10 min-h-10 text-[0.875rem]"><IconPhone size={17} /> Call</a>}
+                {l.email && <a href={`mailto:${l.email}?subject=${encodeURIComponent(l.car_title ?? "Bravo Motors")}&body=${encodeURIComponent(reply)}`} onClick={() => l.status === "new" && set(l.id, "contacted")} className="btn-line h-10 min-h-10 text-[0.875rem]"><IconMail size={17} /> Email</a>}
                 <label className="ms-auto flex items-center gap-2 text-[0.8125rem] text-ink-2">
                   Status
                   <select value={l.status} onChange={(e) => set(l.id, e.target.value as LeadStatus)} className="field h-10 min-h-10 w-auto py-0 text-[0.875rem] capitalize">

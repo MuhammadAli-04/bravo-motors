@@ -7,6 +7,7 @@ import { CommandPalette, type PaletteCar } from "@/components/site/CommandPalett
 import { EnquiryDialog } from "@/components/site/EnquiryDialog";
 import { CompareDrawer } from "@/components/site/CompareDrawer";
 import { SiteData } from "@/components/site/SiteData";
+import { Cursor, SmoothScroll } from "@/components/site/Ambient";
 import { carTitle } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import { LABELS } from "@/lib/types";
@@ -20,18 +21,18 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   }));
   return (
     <SiteData cars={all}>
-      <div className="flex min-h-dvh flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-3 focus:py-2 focus:text-white">
-          Skip to content
-        </a>
-        <Header stockCount={cars.filter((c) => c.status !== "sold").length} phone={settings.dealer.phone} />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer settings={settings} />
-      </div>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink">
+        Skip to content
+      </a>
+      <Header stockCount={cars.filter((c) => c.status !== "sold").length} />
+      <main id="main">{children}</main>
+      <Footer settings={settings} />
       <MobileBar phone={settings.dealer.phone} whatsapp={settings.dealer.whatsapp} />
       <CompareDrawer />
       <CommandPalette cars={palette} />
       <EnquiryDialog />
+      <SmoothScroll />
+      <Cursor />
     </SiteData>
   );
 }

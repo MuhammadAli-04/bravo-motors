@@ -35,20 +35,20 @@ export function EnquiryDialog() {
     <dialog
       ref={ref}
       aria-labelledby="enq-title"
-      className="sheet m-0 ms-auto h-dvh max-h-none w-full max-w-[30rem] rounded-s-[20px] bg-bg p-0 text-ink shadow-[var(--shadow-overlay)] backdrop:bg-ink/40 max-sm:mt-auto max-sm:h-auto max-sm:max-h-[92dvh] max-sm:rounded-none max-sm:rounded-t-[20px]"
+      className="m-0 ms-auto h-dvh max-h-none w-full max-w-[30rem] border-s border-line bg-ground p-0 text-paper backdrop:bg-ground/70 backdrop:backdrop-blur-[2px] max-sm:mt-auto max-sm:h-auto max-sm:max-h-[92dvh] max-sm:border-s-0 max-sm:border-t"
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
-      <div className="flex h-full flex-col">
+      <div className="flex h-full flex-col" data-lenis-prevent>
         <div className="flex items-start justify-between gap-4 border-b border-line p-5">
           <div>
-            <h2 id="enq-title" className="heading-sm text-[1.5rem]">{title}</h2>
+            <h2 id="enq-title" className="display-narrow text-2xl">{title}</h2>
             {car && (
-              <p className="num mt-1.5 text-[0.9375rem] text-ink-2">
-                {carTitle(car)} {car.variant} <span className="text-muted">· Ref {plateNo(car.stock_no)}</span>
+              <p className="num mt-1.5 text-[0.9375rem] text-paper-2">
+                {carTitle(car)} {car.variant} <span className="text-muted">· Plate {plateNo(car.stock_no)}</span>
               </p>
             )}
           </div>
-          <button type="button" onClick={() => ref.current?.close()} className="btn btn-icon -me-2 -mt-1 shrink-0 bg-surface" aria-label="Close">
+          <button type="button" onClick={() => ref.current?.close()} className="-m-2 grid size-11 shrink-0 place-items-center" aria-label="Close">
             <IconClose />
           </button>
         </div>
@@ -68,15 +68,15 @@ export function EnquiryDialog() {
                 defaultValue={kind === "enquiry" && car ? `Is the ${car.year} ${car.make} ${car.model} still available?` : ""}
               />
               <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">
-                <legend className="mb-2 text-[0.875rem] font-medium text-ink-2">Reply by</legend>
+                <legend className="mb-2 text-[0.875rem] font-medium text-paper-2">Reply by</legend>
                 {["WhatsApp", "Phone call", "Email"].map((v, i) => (
-                  <label key={v} className="flex min-h-10 items-center gap-2"><input type="radio" name="meta.replyBy" value={v} defaultChecked={i === 0} className="check" />{v}</label>
+                  <label key={v} className="flex items-center gap-2"><input type="radio" name="meta.replyBy" value={v} defaultChecked={i === 0} className="check rounded-full" />{v}</label>
                 ))}
               </fieldset>
             </div>
           </LeadForm>
           {kind === "reserve" && (
-            <p className="mt-6 rounded-xl bg-surface p-3.5 text-[0.8125rem] text-ink-2">
+            <p className="mt-6 border-t border-line pt-4 text-[0.8125rem] text-muted">
               Online deposits are switched off in this demo. We take a refundable holding deposit by phone and hold the car for 48 hours.
             </p>
           )}

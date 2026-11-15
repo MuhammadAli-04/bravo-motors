@@ -6,12 +6,11 @@ import { carTitle, formatDistance, formatMoney, plateNo, specLine } from "@/lib/
 import { badgesFor, displayPrice } from "@/lib/status";
 import { LABELS, type Car } from "@/lib/types";
 
-/** Template B daylight palette. ground = page, paper = ink text, accent = brand blue. */
-const C = { ground: "#ffffff", paper: "#0e1116", paper2: "#454c57", muted: "#5f6876", accent: "#1a47d6", ink: "#ffffff", line: "#e1e4e8", danger: "#c42020", success: "#11804a" };
+const C = { ground: "#13110f", paper: "#eee8dc", paper2: "#c9c1b4", muted: "#a29a8d", accent: "#f4c430", ink: "#15120c", line: "#3a352f" };
 
 async function fonts() {
   const f = (n: string) => readFile(path.join(process.cwd(), "lib/og-fonts", n));
-  const [d, s6, s4] = await Promise.all([f("schibsted-800.woff"), f("geist-600.ttf"), f("geist-400.ttf")]);
+  const [d, s6, s4] = await Promise.all([f("archivo-x-800.ttf"), f("publicsans-600.ttf"), f("publicsans-400.ttf")]);
   return [
     { name: "Display", data: d, weight: 800 as const, style: "normal" as const },
     { name: "Text", data: s6, weight: 600 as const, style: "normal" as const },
@@ -30,8 +29,8 @@ async function photo(url: string | undefined, w: number, h: number, grey = false
 
 function Plate({ n, big = false }: { n: number; big?: boolean }) {
   return (
-    <div style={{ display: "flex", background: "rgba(255,255,255,0.94)", color: C.paper, padding: big ? "8px 16px" : "5px 12px", borderRadius: 999, fontFamily: "Text", fontWeight: 600, fontSize: big ? 24 : 18 }}>
-      Ref {plateNo(n)}
+    <div style={{ display: "flex", background: C.paper, color: C.ground, padding: big ? "8px 14px" : "5px 10px", borderRadius: 3, fontFamily: "Text", fontWeight: 600, fontSize: big ? 26 : 20, letterSpacing: 1.5 }}>
+      <span style={{ opacity: 0.6, marginRight: 8 }}>PLATE</span>{plateNo(n)}
     </div>
   );
 }
@@ -47,12 +46,12 @@ export async function carOgImage(car: Car) {
       <div style={{ display: "flex", width: "100%", height: "100%", background: C.ground, color: C.paper, fontFamily: "Text" }}>
         <div style={{ display: "flex", position: "relative", width: 760, height: 630 }}>
           {src && <img src={src} width={760} height={630} alt="" style={{ objectFit: "cover" }} />}
-          {sold && <div style={{ position: "absolute", left: 0, top: 270, width: 760, display: "flex", justifyContent: "center", background: "rgba(14,17,22,0.9)", color: "#ffffff", fontFamily: "Display", fontSize: 54, letterSpacing: 18, padding: "10px 0" }}>SOLD</div>}
+          {sold && <div style={{ position: "absolute", left: -80, top: 270, width: 920, display: "flex", justifyContent: "center", background: C.paper, color: C.ground, fontFamily: "Display", fontSize: 64, letterSpacing: 14, padding: "8px 0", transform: "rotate(-12deg)" }}>SOLD</div>}
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "44px 40px", borderLeft: `1px solid ${C.line}` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <Plate n={car.stock_no} />
-            {b && <div style={{ display: "flex", background: b.kind === "reserved" ? "#fef3c7" : b.kind === "sold" ? C.paper : b.kind === "new" ? C.accent : C.danger, color: b.kind === "reserved" ? "#b45309" : "#ffffff", padding: "5px 14px", borderRadius: 999, fontSize: 18, fontWeight: 600 }}>{b.kind === "price_drop" ? "Reduced" : b.label}</div>}
+            {b && <div style={{ display: "flex", background: b.kind === "reserved" ? "transparent" : b.kind === "new" || b.kind === "sold" ? C.paper : C.accent, color: b.kind === "reserved" ? C.accent : C.ink, border: b.kind === "reserved" ? `2px solid ${C.accent}` : "none", padding: "5px 10px", borderRadius: 3, fontSize: 18, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase" }}>{b.label}</div>}
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 34, fontFamily: "Display", fontSize: 52, lineHeight: 0.95, letterSpacing: -1.5 }}>
             <span>{car.make}</span><span>{car.model}</span>
@@ -61,8 +60,8 @@ export async function carOgImage(car: Car) {
           <div style={{ display: "flex", marginTop: 8, fontSize: 20, color: C.muted }}>{formatDistance(car.mileage)} · {LABELS.fuel[car.fuel]} · {LABELS.transmission[car.transmission]}</div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
             {dp.was && !sold && <span style={{ fontSize: 24, color: C.muted, textDecoration: "line-through" }}>{formatMoney(dp.was)}</span>}
-            <span style={{ fontFamily: "Display", fontSize: 64, color: sold ? C.muted : C.paper, letterSpacing: -1 }}>{sold ? "Sold" : formatMoney(dp.price)}</span>
-            <span style={{ marginTop: 18, fontFamily: "Display", fontSize: 24, letterSpacing: -0.3, color: C.accent }}>Bravo Motors</span>
+            <span style={{ fontFamily: "Display", fontSize: 64, color: sold ? C.muted : C.accent, letterSpacing: -1 }}>{sold ? "Sold" : formatMoney(dp.price)}</span>
+            <span style={{ marginTop: 18, fontFamily: "Display", fontSize: 22, letterSpacing: -0.3 }}>BRAVO MOTORS</span>
           </div>
         </div>
       </div>
@@ -84,11 +83,11 @@ export async function socialPost(car: Car, kind: "sale" | "sold") {
           {src && <img src={src} width={1080} height={860} alt="" style={{ objectFit: "cover" }} />}
           <div style={{ position: "absolute", top: 40, left: 48, display: "flex", gap: 12 }}>
             <Plate n={car.stock_no} big />
-            {!sold && b && b.kind !== "sold" && <div style={{ display: "flex", background: b.kind === "new" ? C.accent : b.kind === "reserved" ? "#fef3c7" : C.danger, color: b.kind === "reserved" ? "#b45309" : "#ffffff", padding: "8px 18px", borderRadius: 999, fontSize: 26, fontWeight: 600 }}>{b.kind === "price_drop" ? "Reduced" : b.label}</div>}
+            {!sold && b && b.kind !== "sold" && <div style={{ display: "flex", background: b.kind === "new" ? C.paper : C.accent, color: C.ink, padding: "8px 14px", borderRadius: 3, fontSize: 26, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase" }}>{b.label}</div>}
           </div>
-          {sold && <div style={{ position: "absolute", left: 0, top: 370, width: 1080, display: "flex", justifyContent: "center", background: "rgba(14,17,22,0.9)", color: "#ffffff", fontFamily: "Display", fontSize: 96, letterSpacing: 12, padding: "16px 0" }}>JUST SOLD</div>}
+          {sold && <div style={{ position: "absolute", left: -120, top: 360, width: 1320, display: "flex", justifyContent: "center", background: C.accent, color: C.ink, fontFamily: "Display", fontSize: 110, letterSpacing: 10, padding: "14px 0", transform: "rotate(-10deg)" }}>JUST SOLD</div>}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "40px 48px 44px", borderTop: `1px solid ${C.line}` }}>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "40px 48px 44px", borderTop: `2px solid ${C.accent}` }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontFamily: "Display", fontSize: 68, lineHeight: 0.95, letterSpacing: -2 }}>{carTitle(car)}</span>
@@ -98,9 +97,9 @@ export async function socialPost(car: Car, kind: "sale" | "sold") {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               {!sold && dp.was && <span style={{ fontSize: 32, color: C.muted, textDecoration: "line-through" }}>{formatMoney(dp.was)}</span>}
-              <span style={{ fontFamily: "Display", fontSize: sold ? 46 : 92, color: C.paper, letterSpacing: -2 }}>{sold ? "Thank you, and enjoy it." : formatMoney(dp.price)}</span>
+              <span style={{ fontFamily: "Display", fontSize: sold ? 46 : 92, color: sold ? C.paper : C.accent, letterSpacing: -2 }}>{sold ? "Thank you, and enjoy it." : formatMoney(dp.price)}</span>
             </div>
-            <span style={{ fontFamily: "Display", fontSize: 34, letterSpacing: -0.5, color: C.accent }}>Bravo Motors</span>
+            <span style={{ fontFamily: "Display", fontSize: 34, letterSpacing: -0.5 }}>BRAVO MOTORS</span>
           </div>
         </div>
       </div>

@@ -7,9 +7,9 @@ export default async function Activity() {
   const log = await repo.listAudit(200);
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
-      <div className="flex items-end justify-between gap-3"><h1 className="heading text-3xl md:text-4xl">Activity</h1><UndoButton /></div>
+      <div className="flex items-end justify-between gap-3"><h1 className="display text-3xl md:text-4xl">Activity</h1><UndoButton /></div>
       <p className="mt-1 text-ink-2">Who changed what, and when.</p>
-      <ol className="mt-5 divide-y divide-line border-y border-line">
+      <ol className="mt-5 divide-y divide-day-line border-y border-day-line">
         {log.map((e) => (
           <li key={e.id} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr]">
             <span className="num text-[0.8125rem] text-ink-2">{formatDate(e.created_at, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>

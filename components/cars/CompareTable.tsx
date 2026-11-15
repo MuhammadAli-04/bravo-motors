@@ -7,6 +7,7 @@ import { monthlyEstimate } from "@/lib/finance";
 import { LABELS } from "@/lib/types";
 import type { CarLite } from "@/lib/filters";
 import { IconClose } from "@/components/ui/icons";
+import { PlateNo } from "@/components/ui/brand";
 
 type Row = [string, (c: CarLite) => string | number, ("min" | "max")?];
 const ROWS: Row[] = [
@@ -37,23 +38,24 @@ export function CompareTable({ cars, onRemove }: { cars: CarLite[]; onRemove?: (
     return r[2] === "min" ? Math.min(...vals) : Math.max(...vals);
   };
   return (
-    <div className="overflow-x-auto">
-      <table className="num w-full min-w-[36rem] table-fixed border-collapse text-[0.9375rem]">
+    <div className="overflow-x-auto" data-lenis-prevent>
+      <table className="num w-full min-w-[36rem] border-collapse text-[0.9375rem]">
         <caption className="sr-only">Side-by-side comparison of {cars.length} cars</caption>
         <thead>
           <tr>
-            <th scope="col" className="w-32 text-start align-bottom md:w-40"><span className="sr-only">Spec</span></th>
+            <th scope="col" className="w-36 text-start align-bottom"><span className="sr-only">Spec</span></th>
             {cars.map((c) => (
               <th key={c.id} scope="col" className="px-3 pb-3 text-start align-top font-normal">
-                <div className={`relative aspect-[4/3] overflow-hidden rounded-xl bg-surface ${c.status === "sold" ? "is-sold" : ""}`}>
+                <div className={`relative aspect-[3/2] overflow-hidden bg-ground-2 ${c.status === "sold" ? "is-sold" : ""}`}>
                   {c.images[0] && <Image src={c.images[0].url} alt={c.images[0].alt} fill sizes="300px" className="object-cover" />}
                   {onRemove && (
-                    <button type="button" onClick={() => onRemove(c.id)} className="absolute end-1.5 top-1.5 grid size-9 place-items-center rounded-lg bg-bg/95 text-ink" aria-label={`Remove ${carTitle(c)} from compare`}>
+                    <button type="button" onClick={() => onRemove(c.id)} className="absolute end-1.5 top-1.5 grid size-9 place-items-center rounded-[2px] bg-ground/85 text-paper" aria-label={`Remove ${carTitle(c)} from compare`}>
                       <IconClose size={16} />
                     </button>
                   )}
                 </div>
-                                <Link href={`/cars/${c.slug}`} className="heading-sm mt-2 block text-lg hover:underline">{carTitle(c)}</Link>
+                <div className="mt-2.5"><PlateNo n={c.stock_no} /></div>
+                <Link href={`/cars/${c.slug}`} className="display-narrow mt-2 block text-lg hover:underline">{carTitle(c)}</Link>
                 <p className="text-[0.8125rem] text-muted">{c.variant}</p>
               </th>
             ))}
@@ -64,12 +66,12 @@ export function CompareTable({ cars, onRemove }: { cars: CarLite[]; onRemove?: (
             const b = best(r);
             return (
               <tr key={r[0]} className="border-t border-line">
-                <th scope="row" className="label py-2.5 pe-3 text-start align-top">{r[0]}</th>
+                <th scope="row" className="spec-label py-2.5 pe-3 text-start align-top">{r[0]}</th>
                 {cars.map((c) => {
                   const v = r[1](c);
                   const isBest = b != null && v === b;
                   return (
-                    <td key={c.id} className={`px-3 py-2.5 align-top ${isBest ? (r[0] === "Price" ? "font-semibold text-brand" : "font-semibold text-ink") : "text-ink-2"}`}>
+                    <td key={c.id} className={`px-3 py-2.5 align-top ${isBest ? (r[0] === "Price" ? "font-semibold text-accent" : "font-semibold text-paper") : "text-paper-2"}`}>
                       {fmt(r[0], v)}
                       {isBest && <span className="sr-only"> (best)</span>}
                     </td>

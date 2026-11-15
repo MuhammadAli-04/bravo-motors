@@ -1,6 +1,6 @@
 /**
- * 19 demo cars with real photographs (Unsplash licence) covering the main body
- * types and every status, so each state of the site can be seen immediately. All of this is DEMO stock: replace it with
+ * 24 demo cars covering every body type and every status, so each state of
+ * the site can be seen immediately. All of this is DEMO stock: replace it with
  * real cars in Admin, or with `npm run seed` against Supabase.
  *
  * Dates are relative to "now" so the automatic badges (New in, Price drop,
@@ -16,7 +16,7 @@ const ago = (days: number) => new Date(NOW - days * DAY).toISOString();
 const ahead = (days: number) => new Date(NOW + days * DAY).toISOString();
 const date = (iso: string) => iso;
 
-type Credit = { author: string; license: string; source: string; file?: string; width?: number; height?: number; focus?: string };
+type Credit = { author: string; license: string; source: string; file?: string };
 const CREDITS = credits as Record<string, Credit[]>;
 
 interface SeedCar {
@@ -28,84 +28,219 @@ interface SeedCar {
   dropFrom?: number; dropDaysAgo?: number;
   status?: Availability; soldDaysAgo?: number; addedDaysAgo: number;
   featured?: boolean; pinnedNew?: boolean; ulez?: boolean; vat?: boolean;
-  tags?: string[]; mot: string | null; firstReg: string;
+  tags?: string[]; mot: string; firstReg: string;
   description: string; features: string[]; service: string;
   views: number; saves: number; spin?: number;
-  condition?: Car["condition"]; keys?: number;
 }
 
 const S: SeedCar[] = [
   {
-    n: 1, make: "Kia", model: "EV6", variant: "GT-Line 77.4kWh RWD", year: 2022, reg: "DE22 MOA", mileage: 26400, fuel: "electric", gearbox: "automatic", body: "hatchback", drive: "rwd", cc: null, engine: "Electric 77.4kWh", bhp: 226, colour: "Red", owners: 1, price: 24995, addedDaysAgo: 2, ulez: true, tags: ["one-owner", "full-service-history"], mot: "2027-03-02", firstReg: "2022-03-03", description: "One-owner EV6 in GT-Line trim with the big 77.4kWh battery, so a real-world 280 miles or so on a charge. Comes with both charging cables, the Kia service book stamped at every interval and the rest of the manufacturer's battery warranty. Runway Red paint is clean apart from what we show in the condition report.", features: ["Heated and ventilated front seats", "Heated steering wheel", "12.3-inch twin screens with navigation", "Apple CarPlay and Android Auto", "Meridian sound system", "Vehicle-to-load socket", "Adaptive cruise control", "Blind spot monitor", "360-degree camera", "Powered tailgate", "19-inch alloy wheels", "LED headlights"], service: "Full Kia history. 2 services, last at 24,800 miles in September.", views: 318, saves: 41, keys: 2, condition: [{"image": 1, "x": 56, "y": 83, "area": "Front left alloy", "note": "Light kerb mark on the outer rim, about 3cm. Shown here. Priced in."}, {"image": 0, "x": 40, "y": 66, "area": "Bonnet", "note": "One small stone chip near the front edge, touched in."}],
+    n: 1, make: "BMW", model: "3 Series", variant: "320d M Sport", year: 2021, reg: "BM21 DEM", mileage: 38400, fuel: "diesel", gearbox: "automatic", body: "saloon", drive: "rwd",
+    cc: 1995, engine: "2.0 diesel", bhp: 187, colour: "Blue", owners: 2, price: 21995, addedDaysAgo: 22, featured: true, ulez: true,
+    tags: ["full-service-history", "warranty-included"], mot: date("2027-03-14"), firstReg: date("2021-03-15"),
+    description: "A tidy 320d in M Sport trim with the 8-speed automatic. Two owners, both local. Serviced on time at a BMW specialist, with the invoices in the folder. Tyres are matching Michelins with plenty of tread. One small stone chip on the bonnet, shown in the photos.",
+    features: ["Live Cockpit Professional", "Heated front seats", "Parking assistant with reversing camera", "LED headlights", "18-inch M alloy wheels", "Apple CarPlay", "Cruise control with braking", "Ambient lighting"],
+    service: "Full history. 4 services, last at 36,900 miles in August.", views: 412, saves: 37,
   },
   {
-    n: 2, make: "Hyundai", model: "Ioniq 5", variant: "Premium 77kWh", year: 2022, reg: "DE22 MOB", mileage: 31200, fuel: "electric", gearbox: "automatic", body: "suv", drive: "rwd", cc: null, engine: "Electric 77kWh", bhp: 214, colour: "Silver", owners: 1, price: 22995, dropFrom: 23995, dropDaysAgo: 4, addedDaysAgo: 23, ulez: true, tags: ["one-owner", "warranty-included"], mot: "2027-05-18", firstReg: "2022-05-19", description: "The Ioniq 5 everyone stops to look at. Premium trim with the larger battery and 800-volt charging, so 10 to 80 per cent takes about 18 minutes on a fast charger. Light-grey interior has been looked after and the sliding centre console works as it should.", features: ["Sliding centre console", "Heated front seats", "Heated steering wheel", "Twin 12.3-inch screens", "Wireless phone charging", "Apple CarPlay and Android Auto", "Adaptive cruise control", "Lane keeping assist", "Rear parking camera", "Vehicle-to-load socket", "20-inch alloy wheels", "LED pixel headlights"], service: "Full Hyundai history. 2 services, last at 30,100 miles.", views: 276, saves: 33, keys: 2, condition: [{"image": 0, "x": 63, "y": 73, "area": "Front right alloy", "note": "Faint scuff on one spoke. Hard to see unless you look for it."}],
+    n: 2, make: "Audi", model: "A3", variant: "Sportback 35 TFSI S line", year: 2019, reg: "AU19 DEM", mileage: 41200, fuel: "petrol", gearbox: "automatic", body: "hatchback", drive: "fwd",
+    cc: 1498, engine: "1.5 petrol", bhp: 148, colour: "Grey", owners: 2, price: 16495, addedDaysAgo: 3, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-05-02"), firstReg: date("2019-05-03"),
+    description: "S line A3 with the S tronic gearbox. Came to us as a part exchange from its second owner. Clean inside, no smoking, no pets. New front discs and pads fitted before sale.",
+    features: ["Virtual Cockpit", "Half-leather sports seats", "Rear parking sensors", "LED headlights", "Smartphone interface", "Dual-zone climate control", "17-inch alloy wheels"],
+    service: "Full Audi history. 4 stamps, last at 39,800 miles.", views: 96, saves: 11,
   },
   {
-    n: 3, make: "Nissan", model: "Qashqai", variant: "1.3 DiG-T MHEV Tekna", year: 2022, reg: "DE22 MOC", mileage: 18700, fuel: "hybrid", gearbox: "automatic", body: "suv", drive: "fwd", cc: 1332, engine: "1.3 petrol mild hybrid", bhp: 156, colour: "Blue", owners: 1, price: 19495, status: "reserved", addedDaysAgo: 9, ulez: true, tags: ["one-owner", "full-service-history"], mot: "2027-06-30", firstReg: "2022-07-01", description: "Top-spec Tekna Qashqai with the Xtronic automatic and mild-hybrid 1.3 petrol. One owner, low miles and serviced at a Nissan dealer. The two-tone paint is in very good order.", features: ["ProPILOT adaptive cruise with lane centring", "Head-up display", "Heated front seats", "Heated steering wheel", "Panoramic glass roof", "Around View Monitor cameras", "12.3-inch digital instruments", "Wireless Apple CarPlay", "Powered tailgate", "19-inch alloy wheels", "Matrix LED headlights"], service: "Full Nissan history. 2 services, last at 17,900 miles.", views: 204, saves: 26, keys: 2,
+    n: 3, make: "Volkswagen", model: "Golf", variant: "1.5 TSI Life", year: 2020, reg: "VW70 DEM", mileage: 29800, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd",
+    cc: 1498, engine: "1.5 petrol", bhp: 128, colour: "Silver", owners: 1, price: 15995, was: 16995, discountStarts: ago(4), discountEnds: ahead(10), addedDaysAgo: 41, ulez: true,
+    tags: ["one-owner", "full-service-history"], mot: date("2027-10-20"), firstReg: date("2020-10-21"),
+    description: "One-owner Mk8 Golf, bought new by a retired couple and used mostly for shopping runs. Under 30,000 miles and it shows. Both keys, book pack and the original invoice.",
+    features: ["10-inch digital cockpit", "Adaptive cruise control", "Front and rear parking sensors", "Wireless App-Connect", "LED headlights", "Lane assist", "16-inch alloy wheels"],
+    service: "Full VW main dealer history. 3 services.", views: 288, saves: 29,
   },
   {
-    n: 4, make: "Hyundai", model: "Kona Electric", variant: "Premium SE 64kWh", year: 2021, reg: "DE21 MOD", mileage: 24900, fuel: "electric", gearbox: "automatic", body: "suv", drive: "fwd", cc: null, engine: "Electric 64kWh", bhp: 201, colour: "Blue", owners: 2, price: 14995, was: 15995, discountStarts: ago(3), discountEnds: ahead(11), addedDaysAgo: 34, ulez: true, tags: ["full-service-history"], mot: "2027-02-10", firstReg: "2021-02-11", description: "Range-topping Kona Electric with the 64kWh battery, which still shows 98 per cent health on the Hyundai report we ran. Quick, easy to park and cheap to run. Two owners, both local.", features: ["Heated and ventilated front seats", "Heated steering wheel", "Head-up display", "Krell sound system", "10.25-inch navigation screen", "Wireless phone charging", "Adaptive cruise control", "Rear parking camera", "Blind spot monitor", "17-inch alloy wheels"], service: "Full Hyundai history. 3 services, last at 23,700 miles.", views: 301, saves: 38, keys: 2, condition: [{"image": 0, "x": 82, "y": 60, "area": "Front bumper", "note": "Small scrape on the lower lip, underneath. Not visible standing up."}],
+    n: 4, make: "Ford", model: "Fiesta", variant: "1.0 EcoBoost ST-Line", year: 2018, reg: "FD18 DEM", mileage: 52100, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd",
+    cc: 999, engine: "1.0 petrol", bhp: 138, colour: "Red", owners: 3, price: 9495, status: "sold", soldDaysAgo: 6, addedDaysAgo: 34, ulez: true,
+    tags: [], mot: date("2027-06-11"), firstReg: date("2018-06-12"),
+    description: "ST-Line Fiesta with the 140 engine. Timing belt service done at 50,000 miles with the receipt on file. A good first car that is cheap to insure and run.",
+    features: ["SYNC 3 with 8-inch touchscreen", "Sports suspension", "ST-Line body kit", "Cruise control", "Heated windscreen", "17-inch alloy wheels"],
+    service: "5 services. Belt and water pump changed at 50,100 miles.", views: 530, saves: 44,
   },
   {
-    n: 5, make: "Hyundai", model: "i30 N", variant: "2.0 T-GDi Performance", year: 2021, reg: "DE21 MOE", mileage: 22300, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd", cc: 1998, engine: "2.0 petrol turbo", bhp: 276, colour: "Blue", owners: 2, price: 21495, status: "sold", soldDaysAgo: 5, addedDaysAgo: 48, ulez: true, tags: ["full-service-history"], mot: "2027-04-21", firstReg: "2021-04-22", description: "Performance-pack i30 N on the manual gearbox, the one enthusiasts look for. Never tracked according to both owners, standard throughout and serviced on time.", features: ["N Corner Carving Differential", "Rev matching", "Launch control", "Variable exhaust", "Sports bucket seats", "8-inch navigation screen", "Apple CarPlay", "Rear parking camera", "19-inch Pirelli P Zero tyres"], service: "Full Hyundai history. 3 services.", views: 512, saves: 64, keys: 2,
+    n: 5, make: "Tesla", model: "Model 3", variant: "Long Range AWD", year: 2022, reg: "TS22 DEM", mileage: 22700, fuel: "electric", gearbox: "automatic", body: "saloon", drive: "awd",
+    cc: null, engine: "Dual motor", bhp: 434, colour: "White", owners: 1, price: 26995, addedDaysAgo: 5, featured: true, ulez: true,
+    tags: ["one-owner", "warranty-included"], mot: date("2027-04-08"), firstReg: date("2022-04-09"),
+    description: "Long Range Model 3 with the heat pump and the updated interior. One owner, charged at home on a 7kW wall box. Battery health report available to view. Remaining Tesla battery and drive unit warranty until 2030.",
+    features: ["Autopilot", "15-inch touchscreen", "Glass roof", "Heated front and rear seats", "Heated steering wheel", "Premium audio", "Power tailgate", "19-inch Sport wheels"],
+    service: "Tesla service record clean. Cabin filters and brake fluid done this year.", views: 205, saves: 31, spin: 0,
   },
   {
-    n: 6, make: "Skoda", model: "Enyaq iV", variant: "80 Loft", year: 2022, reg: "DE22 MOF", mileage: 27800, fuel: "electric", gearbox: "automatic", body: "suv", drive: "rwd", cc: null, engine: "Electric 82kWh", bhp: 201, colour: "Silver", owners: 1, price: 22495, addedDaysAgo: 1, ulez: true, tags: ["one-owner"], mot: "2027-08-09", firstReg: "2022-08-10", description: "Just in, and the most practical car on the forecourt: a huge boot, a flat rear floor and a real 300-mile range from the 82kWh battery. Loft trim with the fabric-and-wool interior. One owner, a retired teacher.", features: ["Heated front seats", "Heated steering wheel", "13-inch central screen with navigation", "Wireless Apple CarPlay", "Adaptive cruise control", "Front and rear parking sensors", "Rear parking camera", "Three-zone climate control", "Powered tailgate", "19-inch alloy wheels"], service: "Full Skoda history. 2 services.", views: 58, saves: 9, keys: 2,
+    n: 6, make: "Nissan", model: "Qashqai", variant: "1.3 DiG-T N-Connecta", year: 2019, reg: "NS69 DEM", mileage: 46300, fuel: "petrol", gearbox: "manual", body: "suv", drive: "fwd",
+    cc: 1332, engine: "1.3 petrol", bhp: 138, colour: "Blue", owners: 2, price: 12995, status: "reserved", addedDaysAgo: 27, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-09-29"), firstReg: date("2019-09-30"),
+    description: "N-Connecta Qashqai with the glass roof pack. Family car from new, well looked after. Two new front tyres and a fresh MOT with no advisories.",
+    features: ["Around View Monitor", "Panoramic glass roof", "NissanConnect navigation", "Front and rear parking sensors", "Dual-zone climate control", "18-inch alloy wheels"],
+    service: "Full Nissan history. 4 services.", views: 341, saves: 26,
   },
   {
-    n: 7, make: "Jaguar", model: "I-PACE", variant: "EV400 SE", year: 2020, reg: "DE20 MOG", mileage: 34500, fuel: "electric", gearbox: "automatic", body: "suv", drive: "awd", cc: null, engine: "Electric 90kWh", bhp: 394, colour: "White", owners: 2, price: 21995, addedDaysAgo: 17, ulez: true, tags: ["full-service-history"], mot: "2027-01-28", firstReg: "2020-01-29", description: "All-wheel-drive I-PACE with nearly 400bhp: properly quick and very comfortable. The software has been updated to the latest version at Jaguar, which improved the range. Leather interior is clean.", features: ["Leather seats", "Heated front seats", "Touch Pro Duo screens", "Navigation", "Adaptive cruise control", "Air suspension", "Meridian sound system", "360-degree surround camera", "Powered tailgate", "20-inch alloy wheels"], service: "Full Jaguar history. 4 services, last at 33,000 miles.", views: 187, saves: 17, keys: 2, condition: [{"image": 0, "x": 82, "y": 82, "area": "Front right alloy", "note": "Kerbed in one place on the rim edge."}],
+    n: 7, make: "Kia", model: "Sportage", variant: "1.6 CRDi GT-Line", year: 2020, reg: "KA20 DEM", mileage: 35900, fuel: "diesel", gearbox: "automatic", body: "suv", drive: "fwd",
+    cc: 1598, engine: "1.6 diesel", bhp: 134, colour: "White", owners: 1, price: 17495, addedDaysAgo: 19, ulez: true,
+    tags: ["one-owner", "warranty-included"], mot: date("2027-03-01"), firstReg: date("2020-03-02"),
+    description: "One owner, with the balance of Kia's seven-year warranty until March 2027. GT-Line trim with the dual-clutch automatic. Towbar fitted from new and barely used.",
+    features: ["8-inch navigation", "Heated front and rear seats", "Reversing camera", "Detachable towbar", "LED headlights", "Keyless entry and start", "19-inch alloy wheels"],
+    service: "Full Kia history, which keeps the warranty valid.", views: 174, saves: 15,
   },
   {
-    n: 8, make: "Tesla", model: "Model 3", variant: "Long Range AWD", year: 2021, reg: "DE21 MOH", mileage: 38900, fuel: "electric", gearbox: "automatic", body: "saloon", drive: "awd", cc: null, engine: "Electric dual motor", bhp: 440, colour: "Red", owners: 1, price: 19995, status: "sold", soldDaysAgo: 12, addedDaysAgo: 41, ulez: true, tags: ["one-owner"], mot: "2027-03-30", firstReg: "2021-03-31", description: "Long Range dual-motor Model 3 in Multi-Coat Red with the white interior. One owner, home-charged and never used for taxi work.", features: ["Autopilot", "Heated front and rear seats", "Glass roof", "15-inch touchscreen", "Premium audio", "Navigation with Supercharger routing", "Phone key", "18-inch Aero wheels"], service: "Tesla service records, all on the account.", views: 423, saves: 51, keys: 2,
+    n: 8, make: "Land Rover", model: "Discovery Sport", variant: "2.0 TD4 HSE", year: 2017, reg: "LR67 DEM", mileage: 68400, fuel: "diesel", gearbox: "automatic", body: "suv", drive: "4x4", seats: 7,
+    cc: 1999, engine: "2.0 diesel", bhp: 178, colour: "Grey", owners: 3, price: 15995, dropFrom: 16995, dropDaysAgo: 5, addedDaysAgo: 48, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-11-17"), firstReg: date("2017-11-18"),
+    description: "Seven-seat HSE with the panoramic roof. Timing chain and DPF checked by a Land Rover specialist before it went on sale, report included. Priced to reflect the mileage.",
+    features: ["7 seats", "Fixed panoramic roof", "Windsor leather", "Meridian sound system", "Powered tailgate", "Heated front seats", "Terrain Response", "19-inch alloy wheels"],
+    service: "6 services, mix of main dealer and specialist.", views: 263, saves: 19,
   },
   {
-    n: 9, make: "Tesla", model: "Model 3", variant: "Long Range AWD", year: 2022, reg: "DE22 MOJ", mileage: 29400, fuel: "electric", gearbox: "automatic", body: "saloon", drive: "awd", cc: null, engine: "Electric dual motor", bhp: 434, colour: "Blue", owners: 1, price: 24995, addedDaysAgo: 6, ulez: true, tags: ["one-owner", "warranty-included"], mot: "2027-06-14", firstReg: "2022-06-15", description: "Deep Blue Model 3 Long Range with dual motors and the white interior. Still inside Tesla's battery and drive unit warranty. One owner, home-charged, never used for taxi work.", features: ["Autopilot", "Heated front and rear seats", "Heated steering wheel", "Glass roof", "15-inch touchscreen", "Premium audio", "Phone key", "Tow bar", "18-inch Aero wheels"], service: "Tesla service records, all on the account.", views: 233, saves: 29, keys: 2,
+    n: 9, make: "Toyota", model: "Corolla", variant: "1.8 Hybrid Icon Tech", year: 2021, reg: "TY21 DEM", mileage: 27300, fuel: "hybrid", gearbox: "automatic", body: "hatchback", drive: "fwd",
+    cc: 1798, engine: "1.8 hybrid", bhp: 120, colour: "Red", owners: 1, price: 17995, addedDaysAgo: 16, ulez: true,
+    tags: ["one-owner", "full-service-history"], mot: date("2027-06-24"), firstReg: date("2021-06-25"),
+    description: "Self-charging hybrid, one owner, serviced at Toyota every year, which extends the warranty up to ten years. Averaging over 60 mpg according to the trip computer.",
+    features: ["Toyota Safety Sense", "Navigation", "Reversing camera", "Heated front seats", "Front and rear parking sensors", "Adaptive cruise control", "16-inch alloy wheels"],
+    service: "Full Toyota history. Hybrid health check passed in June.", views: 158, saves: 17,
   },
   {
-    n: 10, make: "Volkswagen", model: "ID.4", variant: "Pro Performance Life 77kWh", year: 2021, reg: "DE21 MOK", mileage: 33100, fuel: "electric", gearbox: "automatic", body: "suv", drive: "rwd", cc: null, engine: "Electric 77kWh", bhp: 201, colour: "White", owners: 1, price: 18995, addedDaysAgo: 27, ulez: true, tags: ["one-owner", "full-service-history"], mot: "2027-09-02", firstReg: "2021-09-03", description: "Family-sized ID.4 with the 77kWh battery. Quiet, roomy and easy to live with. One owner, full VW history and the software is up to date.", features: ["Heated front seats", "Heated steering wheel", "10-inch navigation screen", "Wireless App-Connect", "Adaptive cruise control", "Front and rear parking sensors", "Rear parking camera", "LED matrix headlights", "19-inch alloy wheels"], service: "Full VW history. 2 services.", views: 144, saves: 12, keys: 2,
+    n: 10, make: "Mercedes-Benz", model: "C-Class", variant: "C220d AMG Line Coupe", year: 2016, reg: "MB66 DEM", mileage: 71900, fuel: "diesel", gearbox: "automatic", body: "coupe", drive: "rwd", seats: 4, doors: 2,
+    cc: 2143, engine: "2.1 diesel", bhp: 168, colour: "Black", owners: 3, price: 13495, was: 14250, discountStarts: ago(9), addedDaysAgo: 55, ulez: true,
+    tags: ["hot-deal"], mot: date("2027-09-05"), firstReg: date("2016-09-06"),
+    description: "AMG Line coupe on the 9-speed automatic. Higher mileage, mostly motorway. Rear tyres replaced last month. A couple of kerb marks on the nearside rear wheel, otherwise very presentable.",
+    features: ["Artico leather", "Garmin navigation", "Reversing camera", "Heated front seats", "LED High Performance headlights", "AMG body styling", "18-inch AMG alloy wheels"],
+    service: "7 services. Last at 70,200 miles.", views: 318, saves: 24,
   },
   {
-    n: 11, make: "Volkswagen", model: "Golf", variant: "GTI 2.0 TSI DSG", year: 2021, reg: "DE21 MOL", mileage: 19800, fuel: "petrol", gearbox: "automatic", body: "hatchback", drive: "fwd", cc: 1984, engine: "2.0 petrol turbo", bhp: 242, colour: "White", owners: 1, price: 25995, was: 26995, discountStarts: ago(2), discountEnds: ahead(12), addedDaysAgo: 19, ulez: true, tags: ["one-owner", "full-service-history"], mot: "2027-05-07", firstReg: "2021-05-08", description: "Mk8 Golf GTI with the DSG gearbox, one owner and under 20,000 miles. The tartan seats are spotless and it has the larger 18-inch wheels.", features: ["Tartan sports seats", "10-inch digital cockpit", "10-inch navigation", "Wireless App-Connect", "Adaptive cruise control", "Front and rear parking sensors", "Rear parking camera", "Keyless entry", "18-inch Richmond alloy wheels", "IQ.LIGHT LED matrix headlights"], service: "Full VW main dealer history. 2 services.", views: 389, saves: 47, keys: 2,
+    n: 11, make: "Ford", model: "Ranger", variant: "3.2 TDCi Wildtrak Double Cab", year: 2019, reg: "FR19 DEM", mileage: 58200, fuel: "diesel", gearbox: "automatic", body: "pickup", drive: "4x4",
+    cc: 3198, engine: "3.2 diesel", bhp: 197, colour: "Grey", owners: 2, price: 21995, vat: true, addedDaysAgo: 24,
+    tags: [], mot: date("2027-02-18"), firstReg: date("2019-02-19"),
+    description: "Five-cylinder Wildtrak with the roller shutter and load liner. Used as a site manager's vehicle, never as a tipper. Price shown is plus VAT. Not ULEZ compliant.",
+    features: ["Roller shutter load cover", "Load bed liner", "Leather and fabric Wildtrak seats", "SYNC 3 navigation", "Reversing camera", "Tow bar", "Selectable four-wheel drive", "18-inch alloy wheels"],
+    service: "5 services at Ford Transit Centre.", views: 221, saves: 14,
   },
   {
-    n: 12, make: "Vauxhall", model: "Mokka", variant: "1.2 Turbo SRi Nav Premium", year: 2022, reg: "DE22 MON", mileage: 14200, fuel: "petrol", gearbox: "manual", body: "suv", drive: "fwd", cc: 1199, engine: "1.2 petrol turbo", bhp: 128, colour: "Green", owners: 1, price: 15495, addedDaysAgo: 12, featured: true, ulez: true, tags: ["one-owner"], mot: "2027-04-04", firstReg: "2022-04-05", description: "Mamba Green Mokka in SRi trim with the contrast black roof. Low miles, one owner and a very easy car to park.", features: ["10-inch touchscreen with navigation", "Pure Panel digital instruments", "Apple CarPlay and Android Auto", "Front and rear parking sensors", "Rear parking camera", "Keyless start", "Black roof", "18-inch alloy wheels", "LED headlights"], service: "Full Vauxhall history. 2 services.", views: 121, saves: 14, keys: 2,
+    n: 12, make: "Toyota", model: "Hilux", variant: "2.4 D-4D Invincible Double Cab", year: 2020, reg: "TH20 DEM", mileage: 44700, fuel: "diesel", gearbox: "manual", body: "pickup", drive: "4x4",
+    cc: 2393, engine: "2.4 diesel", bhp: 148, colour: "White", owners: 1, price: 23995, vat: true, status: "sold", soldDaysAgo: 12, addedDaysAgo: 39, ulez: true,
+    tags: ["one-owner"], mot: date("2027-07-07"), firstReg: date("2020-07-08"),
+    description: "One-company-owner Hilux with a hardtop canopy. Price was plus VAT.",
+    features: ["Hardtop canopy", "Toyota Touch 2", "Reversing camera", "Heated front seats", "Keyless entry", "Rear differential lock", "18-inch alloy wheels"],
+    service: "Full Toyota history.", views: 402, saves: 33,
   },
   {
-    n: 13, make: "Vauxhall", model: "Corsa", variant: "1.2 SE Premium", year: 2020, reg: "DE20 MOP", mileage: 21600, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd", cc: 1199, engine: "1.2 petrol", bhp: 74, colour: "Orange", owners: 1, price: 9495, addedDaysAgo: 30, ulez: true, tags: ["one-owner", "full-service-history"], mot: "2027-07-20", firstReg: "2020-07-21", description: "A cheap-to-run first car: insurance group 7, about 50mpg and one careful owner. Power Orange paint, air conditioning and a 7-inch touchscreen with phone mirroring.", features: ["7-inch touchscreen", "Apple CarPlay and Android Auto", "Air conditioning", "Cruise control", "Rear parking sensors", "Lane departure warning", "16-inch alloy wheels"], service: "Full Vauxhall history. 3 services.", views: 263, saves: 22, keys: 2,
+    n: 13, make: "MG", model: "MG4", variant: "EV Trophy Long Range", year: 2023, reg: "MG73 DEM", mileage: 9800, fuel: "electric", gearbox: "automatic", body: "hatchback", drive: "rwd",
+    cc: null, engine: "64 kWh", bhp: 201, colour: "Orange", owners: 1, price: 19995, addedDaysAgo: 1, ulez: true,
+    tags: ["one-owner", "warranty-included"], mot: date("2026-12-14"), firstReg: date("2023-12-15"),
+    description: "Under 10,000 miles and still inside MG's seven-year warranty. Trophy trim adds the 360 camera and heated seats. Comes with both charging cables.",
+    features: ["360-degree camera", "Heated front seats and steering wheel", "10.25-inch touchscreen", "Wireless phone charging", "MG Pilot driver assistance", "Vehicle-to-load", "18-inch alloy wheels"],
+    service: "First service done at 9,200 miles.", views: 48, saves: 9,
   },
   {
-    n: 14, make: "Toyota", model: "Land Cruiser", variant: "2.8 D-4D Invincible", year: 2024, reg: "DE24 MOR", mileage: 8400, fuel: "diesel", gearbox: "automatic", body: "suv", drive: "4x4", cc: 2755, engine: "2.8 diesel", bhp: 201, colour: "Grey", owners: 1, price: 58995, status: "coming_soon", addedDaysAgo: 1, vat: true, seats: 7, tags: ["one-owner", "warranty-included"], mot: null, firstReg: "2024-05-02", description: "Arriving this week: the new-shape Land Cruiser in top Invincible trim with seven seats and the rest of Toyota's warranty. VAT qualifying. Full photographs once it has been prepared.", features: ["Seven seats", "Leather heated and ventilated seats", "12.3-inch touchscreen with navigation", "JBL sound system", "Panoramic camera", "Adaptive cruise control", "Multi-terrain select", "Locking differentials", "Tow bar"], service: "Toyota history. First service done.", views: 97, saves: 21, keys: 2,
+    n: 14, make: "BMW", model: "4 Series", variant: "420d M Sport Coupe", year: 2018, reg: "BM18 DEM", mileage: 55600, fuel: "diesel", gearbox: "automatic", body: "coupe", drive: "rwd", seats: 4, doors: 2,
+    cc: 1995, engine: "2.0 diesel", bhp: 187, colour: "Grey", owners: 2, price: 15495, dropFrom: 15995, dropDaysAgo: 11, addedDaysAgo: 37, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-04-27"), firstReg: date("2018-04-28"),
+    description: "Facelift 420d coupe with the Professional navigation and heated leather. Two owners. Front bumper has been professionally repainted after a parking scuff, which we will show you.",
+    features: ["Professional navigation", "Dakota leather", "Heated front seats", "Front and rear parking sensors", "LED headlights", "M Sport suspension", "19-inch M alloy wheels"],
+    service: "Full BMW history on the digital record.", views: 245, saves: 21,
   },
   {
-    n: 15, make: "Ford", model: "Ranger", variant: "2.0 EcoBlue Wildtrak 4x4", year: 2023, reg: "DE23 MOS", mileage: 16800, fuel: "diesel", gearbox: "automatic", body: "pickup", drive: "4x4", cc: 1996, engine: "2.0 diesel twin turbo", bhp: 202, colour: "Grey", owners: 1, price: 31995, addedDaysAgo: 15, vat: true, seats: 5, doors: 4, tags: ["one-owner", "warranty-included"], mot: "2027-03-15", firstReg: "2023-03-16", description: "Double-cab Wildtrak on the 10-speed automatic, with the roller shutter and tow bar. VAT qualifying, so a business can reclaim it. One owner, still inside Ford's warranty.", features: ["Roller shutter load cover", "Tow bar", "12-inch portrait touchscreen", "Wireless Apple CarPlay", "Heated front seats", "Heated steering wheel", "360-degree camera", "Adaptive cruise control", "18-inch alloy wheels"], service: "Full Ford history. 1 service.", views: 168, saves: 16, keys: 2,
+    n: 15, make: "Skoda", model: "Octavia", variant: "2.0 TDI SE L Estate", year: 2019, reg: "SK19 DEM", mileage: 62300, fuel: "diesel", gearbox: "automatic", body: "estate", drive: "fwd",
+    cc: 1968, engine: "2.0 diesel", bhp: 148, colour: "Grey", owners: 2, price: 12495, status: "sold", soldDaysAgo: 21, addedDaysAgo: 52, ulez: true,
+    tags: [], mot: date("2027-03-21"), firstReg: date("2019-03-22"),
+    description: "DSG estate with the 610-litre boot. An honest motorway car.",
+    features: ["Columbus navigation", "Alcantara and leather seats", "Adaptive cruise control", "Electric tailgate", "Heated front seats", "17-inch alloy wheels"],
+    service: "Full history. DSG oil changed at 60,000 miles.", views: 367, saves: 22,
   },
   {
-    n: 16, make: "Lexus", model: "UX", variant: "250h F Sport", year: 2020, reg: "DE20 MOT", mileage: 28100, fuel: "hybrid", gearbox: "automatic", body: "suv", drive: "fwd", cc: 1987, engine: "2.0 petrol hybrid", bhp: 181, colour: "Blue", owners: 2, price: 20495, status: "sold", soldDaysAgo: 20, addedDaysAgo: 58, ulez: true, tags: ["full-service-history"], mot: "2027-02-25", firstReg: "2020-02-26", description: "F Sport UX hybrid with full Lexus history.", features: ["Heated sports seats", "Navigation", "Mark Levinson audio", "Adaptive cruise control"], service: "Full Lexus history.", views: 201, saves: 19, keys: 2,
+    n: 16, make: "Volkswagen", model: "Touran", variant: "1.6 TDI SE Family", year: 2017, reg: "VT17 DEM", mileage: 74800, fuel: "diesel", gearbox: "manual", body: "mpv", drive: "fwd", seats: 7,
+    cc: 1598, engine: "1.6 diesel", bhp: 113, colour: "Blue", owners: 2, price: 11495, addedDaysAgo: 29, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-05-30"), firstReg: date("2017-05-31"),
+    description: "Seven seats with three separate Isofix chairs in the middle row. SE Family adds the panoramic roof and navigation. Cambelt changed at 70,000 miles.",
+    features: ["7 seats", "Panoramic sunroof", "Discover navigation", "3 Isofix points in row two", "Front and rear parking sensors", "Adaptive cruise control", "16-inch alloy wheels"],
+    service: "Full history, 7 stamps.", views: 133, saves: 10,
   },
   {
-    n: 17, make: "Polestar", model: "2", variant: "Long Range Dual Motor", year: 2021, reg: "DE21 MOU", mileage: 36200, fuel: "electric", gearbox: "automatic", body: "hatchback", drive: "awd", cc: null, engine: "Electric dual motor", bhp: 402, colour: "Grey", owners: 1, price: 21995, status: "sold", soldDaysAgo: 9, addedDaysAgo: 44, ulez: true, tags: ["one-owner"], mot: "2027-06-01", firstReg: "2021-06-02", description: "Dual-motor Polestar 2 with the Plus pack.", features: ["Panoramic glass roof", "Harman Kardon audio", "Google built-in navigation", "Pilot Assist"], service: "Polestar service records.", views: 246, saves: 27, keys: 2,
+    n: 17, make: "Hyundai", model: "Tucson", variant: "1.6 T-GDi Hybrid Premium", year: 2022, reg: "HY22 DEM", mileage: 19400, fuel: "hybrid", gearbox: "automatic", body: "suv", drive: "fwd",
+    cc: 1598, engine: "1.6 hybrid", bhp: 227, colour: "Green", owners: 1, price: 24495, status: "coming_soon", addedDaysAgo: 2, ulez: true,
+    tags: ["one-owner", "warranty-included"], mot: date("2027-08-11"), firstReg: date("2022-08-12"),
+    description: "Arriving this week. One owner, Hyundai warranty until August 2027. Being inspected and valeted now; full photos will follow. Enquire to be first to see it.",
+    features: ["10.25-inch navigation", "Krell premium audio", "Heated front seats", "Blind-spot collision warning", "Smart cruise control", "Wireless charging", "18-inch alloy wheels"],
+    service: "Full Hyundai history.", views: 61, saves: 12,
   },
   {
-    n: 18, make: "Mercedes-Benz", model: "GLB", variant: "AMG GLB 35 4MATIC", year: 2021, reg: "DE21 MOV", mileage: 24000, fuel: "petrol", gearbox: "automatic", body: "suv", drive: "awd", cc: 1991, engine: "2.0 petrol turbo", bhp: 302, colour: "Red", owners: 2, price: 33995, addedDaysAgo: 5, ulez: true, seats: 7, tags: ["full-service-history"], mot: "2027-08-27", firstReg: "2021-08-28", description: "A seven-seat SUV with 302bhp. The AMG GLB 35 in Patagonia Red with the Premium Plus pack. Full Mercedes history.", features: ["Seven seats", "AMG Performance seats", "Burmester sound system", "Panoramic sunroof", "Widescreen cockpit", "Navigation", "360-degree camera", "Adaptive damping", "20-inch AMG alloy wheels"], service: "Full Mercedes-Benz history. 3 services.", views: 176, saves: 22, keys: 2,
+    n: 18, make: "MINI", model: "Convertible", variant: "1.5 Cooper", year: 2017, reg: "MN17 DEM", mileage: 47900, fuel: "petrol", gearbox: "manual", body: "convertible", drive: "fwd", seats: 4, doors: 2,
+    cc: 1499, engine: "1.5 petrol", bhp: 134, colour: "White", owners: 3, price: 10995, addedDaysAgo: 33, ulez: true,
+    tags: [], mot: date("2027-04-03"), firstReg: date("2017-04-04"),
+    description: "Cooper Convertible with the Chili pack. The electric roof works as it should and the hood fabric is free of tears. A weekend car for its last owner.",
+    features: ["Electric folding roof", "Chili pack", "Heated front seats", "MINI Visual Boost", "Rear parking sensors", "Cruise control", "17-inch alloy wheels"],
+    service: "5 services. Last in March.", views: 189, saves: 18,
   },
   {
-    n: 19, make: "Ford", model: "Puma", variant: "ST 1.5 EcoBoost", year: 2021, reg: "DE21 MOW", mileage: 17900, fuel: "petrol", gearbox: "manual", body: "suv", drive: "fwd", cc: 1497, engine: "1.5 petrol turbo", bhp: 197, colour: "Green", owners: 1, price: 18995, addedDaysAgo: 26, ulez: true, tags: ["one-owner"], mot: "2027-07-02", firstReg: "2021-07-03", description: "Mean Green Puma ST: the fun small SUV. Performance pack with the limited-slip differential, one owner, low miles.", features: ["Recaro sports seats", "Performance pack with LSD", "Launch control", "B&O sound system", "8-inch SYNC 3 navigation", "Wireless phone charging", "Heated steering wheel", "19-inch alloy wheels"], service: "Full Ford history. 2 services.", views: 158, saves: 18, keys: 2,
+    n: 19, make: "Vauxhall", model: "Corsa", variant: "1.4 SRi", year: 2016, reg: "VX16 DEM", mileage: 61200, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd",
+    cc: 1398, engine: "1.4 petrol", bhp: 89, colour: "Black", owners: 3, price: 5995, was: 6495, discountStarts: ago(2), addedDaysAgo: 44, ulez: true,
+    tags: ["hot-deal"], mot: date("2027-10-09"), firstReg: date("2016-03-10"),
+    description: "A straightforward first car. Low insurance group, 12 months MOT, two keys. Some age-related marks, priced accordingly.",
+    features: ["IntelliLink touchscreen", "Cruise control", "Heated windscreen", "Sports seats", "Bluetooth", "16-inch alloy wheels"],
+    service: "Part history, 5 stamps.", views: 476, saves: 35,
+  },
+  {
+    n: 20, make: "Mercedes-Benz", model: "A-Class", variant: "A200 AMG Line", year: 2020, reg: "MA20 DEM", mileage: 33100, fuel: "petrol", gearbox: "automatic", body: "hatchback", drive: "fwd",
+    cc: 1332, engine: "1.3 petrol", bhp: 161, colour: "Grey", owners: 2, price: 19495, status: "reserved", addedDaysAgo: 12, ulez: true,
+    tags: ["full-service-history"], mot: date("2027-01-22"), firstReg: date("2020-01-23"),
+    description: "AMG Line with the Executive pack: bigger screen, heated seats and parking assist. Two owners.",
+    features: ["MBUX with 10.25-inch display", "Heated front seats", "Active Parking Assist", "Reversing camera", "LED headlights", "18-inch AMG alloy wheels"],
+    service: "Full Mercedes digital history.", views: 297, saves: 28,
+  },
+  {
+    n: 21, make: "Volvo", model: "XC40", variant: "Recharge T4 Inscription", year: 2021, reg: "VO21 DEM", mileage: 24900, fuel: "plug_in_hybrid", gearbox: "automatic", body: "suv", drive: "fwd",
+    cc: 1477, engine: "1.5 plug-in hybrid", bhp: 208, colour: "Black", owners: 1, price: 24995, addedDaysAgo: 9, featured: true, ulez: true,
+    tags: ["one-owner", "full-service-history"], mot: date("2027-09-13"), firstReg: date("2021-09-14"),
+    description: "Plug-in XC40 with around 27 miles of electric range, enough for most school runs. One owner, full Volvo history, both charging cables in the boot.",
+    features: ["Google built-in navigation", "Harman Kardon audio", "Leather upholstery", "Powered tailgate", "Heated front seats", "360-degree camera", "19-inch alloy wheels"],
+    service: "Full Volvo history, 3 services.", views: 182, saves: 20,
+  },
+  {
+    n: 22, make: "Jaguar", model: "XE", variant: "2.0d R-Dynamic S", year: 2019, reg: "JG69 DEM", mileage: 49300, fuel: "diesel", gearbox: "automatic", body: "saloon", drive: "rwd",
+    cc: 1999, engine: "2.0 diesel", bhp: 178, colour: "Red", owners: 2, price: 14995, was: 15995, discountStarts: ahead(3), discountEnds: ahead(17), addedDaysAgo: 31, ulez: true,
+    tags: [], mot: date("2027-10-01"), firstReg: date("2019-10-02"),
+    description: "Facelift XE with the twin-screen Touch Pro Duo interior. Two owners. A reduction is scheduled for this car, which shows how a timed discount switches itself on.",
+    features: ["Touch Pro Duo", "Leather sports seats", "Reversing camera", "Heated front seats", "LED headlights", "Lane keep assist", "18-inch alloy wheels"],
+    service: "4 services at Jaguar.", views: 147, saves: 13,
+  },
+  {
+    n: 23, make: "Honda", model: "Civic", variant: "1.0 VTEC Turbo SR", year: 2018, reg: "HN18 DEM", mileage: 39700, fuel: "petrol", gearbox: "manual", body: "hatchback", drive: "fwd",
+    cc: 988, engine: "1.0 petrol", bhp: 127, colour: "Silver", owners: 2, price: 11995, status: "sold", soldDaysAgo: 45, addedDaysAgo: 80, ulez: true,
+    tags: [], mot: date("2027-02-08"), firstReg: date("2018-02-09"),
+    description: "SR trim Civic with navigation and a reversing camera.",
+    features: ["Honda Connect with Garmin navigation", "Reversing camera", "Dual-zone climate control", "Honda Sensing", "17-inch alloy wheels"],
+    service: "Full Honda history.", views: 512, saves: 30,
+  },
+  {
+    n: 24, make: "Porsche", model: "Macan", variant: "2.0 PDK", year: 2020, reg: "PO20 DEM", mileage: 31200, fuel: "petrol", gearbox: "automatic", body: "suv", drive: "awd",
+    cc: 1984, engine: "2.0 petrol", bhp: 242, colour: "Grey", owners: 2, price: 39995, addedDaysAgo: 11, featured: true, ulez: true,
+    tags: ["full-service-history", "warranty-included"], mot: date("2027-06-18"), firstReg: date("2020-06-19"),
+    description: "Facelift Macan with the panoramic roof, 14-way seats and BOSE. Two owners, full Porsche Centre history and a 111-point check passed last month. Tyres are N-rated.",
+    features: ["Panoramic roof", "14-way electric comfort seats", "BOSE surround sound", "Porsche Communication Management", "Park Assist with reversing camera", "Air suspension", "20-inch Macan Turbo wheels"],
+    service: "Full Porsche Centre history, 2 services plus brake fluid.", views: 356, saves: 41,
   },
 ];
 
-const VIEWS = ["front three-quarter", "second view", "third view", "fourth view", "fifth view", "sixth view"];
-function imagesFor(slug: string, title: string, colour: string): CarImage[] {
+function imagesFor(slug: string, title: string, status: Availability | undefined): CarImage[] {
   const real = CREDITS[slug] ?? [];
-  return real.map((r, i) => ({
+  const count = real.length || (status === "coming_soon" ? 1 : 3);
+  return Array.from({ length: count }, (_, i) => ({
     id: `${slug}-${i + 1}`,
-    url: `/stock/${slug}/${r.file ?? `${i + 1}.webp`}`,
-    alt: `${colour} ${title}, ${VIEWS[i] ?? `photo ${i + 1}`} (demo photo)`,
-    width: r.width ?? 1800,
-    height: r.height ?? 1200,
+    url: `/stock/${slug}/${i + 1}.webp`,
+    alt: real.length
+      ? `${title}, photo ${i + 1}`
+      : `Studio stand-in for the ${title}; real photographs to follow`,
+    width: 1600,
+    height: 1067,
     position: i,
-    focus: r.focus,
-    credit: { author: r.author, license: r.license, source: r.source },
+    credit: real[i] ? { author: real[i].author, license: real[i].license, source: real[i].source } : null,
   }));
 }
 
@@ -138,9 +273,7 @@ export const seedCars: Car[] = S.map((s) => {
     video_url: null, spin_frames: s.spin ?? 0,
     published: true, added_at: added, updated_at: added,
     view_count: s.views, save_count: s.saves,
-    images: imagesFor(slug, title, s.colour),
-    condition: s.condition ?? [],
-    keys: s.keys ?? null,
+    images: imagesFor(slug, title, s.status),
     tags: s.tags ?? [],
     price_history: history,
   };
@@ -148,9 +281,9 @@ export const seedCars: Car[] = S.map((s) => {
 
 export const seedTags: Tag[] = [
   { slug: "one-owner", label: "One owner" },
-  { slug: "warranty-included", label: "Warranty included" },
   { slug: "full-service-history", label: "Full service history" },
   { slug: "hot-deal", label: "Hot deal" },
+  { slug: "warranty-included", label: "Warranty included" },
 ];
 
 const car = (n: number) => seedCars[n - 1];
@@ -164,11 +297,11 @@ const lead = (i: number, kind: Lead["kind"], n: number | null, daysAgo: number, 
 
 /** Demo leads so the inbox is not empty. Contact details use reserved example ranges. */
 export const seedLeads: Lead[] = [
-  lead(1, "enquiry", 1, 0.2, "new", ["Demo: A. Rahman", "a.rahman@example.com", "07700 900101"], "Is the EV6 still available? Could I see it Saturday morning?"),
-  lead(2, "test_drive", 9, 0.6, "new", ["Demo: S. Whitfield", "s.whitfield@example.com", "07700 900102"], "Test drive request.", { slot: "Saturday 11:00" }),
-  lead(3, "part_exchange", 9, 1.3, "contacted", ["Demo: J. Okafor", "j.okafor@example.com", "07700 900103"], "Looking to part exchange my Leaf against the Model 3.", { registration: "DE68 MOO", mileage: 41000 }),
+  lead(1, "enquiry", 1, 0.2, "new", ["Demo: A. Rahman", "a.rahman@example.com", "07700 900101"], "Is the 320d still available? Could I see it Saturday morning?"),
+  lead(2, "test_drive", 24, 0.6, "new", ["Demo: S. Whitfield", "s.whitfield@example.com", "07700 900102"], "Test drive request.", { slot: "Saturday 11:00" }),
+  lead(3, "part_exchange", 5, 1.3, "contacted", ["Demo: J. Okafor", "j.okafor@example.com", "07700 900103"], "Looking to part exchange my Leaf against the Model 3.", { registration: "DE68 MOO", mileage: 41000 }),
   lead(4, "notify", null, 2.1, "new", ["Demo: P. Kaur", "p.kaur@example.com", "07700 900104"], "Tell me when an automatic estate under £15,000 arrives.", { search: "?body=estate&gearbox=automatic&price=-15000" }),
-  lead(5, "enquiry", 13, 3.4, "closed", ["Demo: T. Evans", "t.evans@example.com", "07700 900105"], "What is the insurance group on the Corsa?"),
+  lead(5, "enquiry", 19, 3.4, "closed", ["Demo: T. Evans", "t.evans@example.com", "07700 900105"], "What is the insurance group on the Corsa?"),
   lead(6, "sell", null, 4.0, "contacted", ["Demo: M. Hughes", "m.hughes@example.com", "07700 900106"], "Selling my car, no part exchange.", { registration: "DE17 MOO", mileage: 63000 }),
-  lead(7, "enquiry", 18, 5.5, "contacted", ["Demo: R. Singh", "r.singh@example.com", "07700 900107"], "Does the GLB have the Premium Plus pack?"),
+  lead(7, "enquiry", 24, 5.5, "contacted", ["Demo: R. Singh", "r.singh@example.com", "07700 900107"], "Does the Macan have the Sport Chrono pack?"),
 ];

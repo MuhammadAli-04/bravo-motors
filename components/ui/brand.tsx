@@ -1,44 +1,59 @@
+import { plateNo } from "@/lib/format";
 import type { Badge as B } from "@/lib/status";
 
-/** Wordmark: "Bravo" heavy in the heading face, "Motors" lighter beside it. One component, swap here. */
-export function Wordmark({ className = "", inverse = false }: { className?: string; inverse?: boolean }) {
+/** Wordmark: BRAVO set expanded and heavy, MOTORS letterspaced beneath a hairline. */
+export function Wordmark({ className = "", compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 select-none ${className}`} aria-label="Bravo Motors">
-      <span aria-hidden className={`heading grid size-8 place-items-center rounded-[9px] pb-px text-[1.125rem] ${inverse ? "bg-white text-brand" : "bg-brand text-white"}`}>
-        B
+    <span className={`inline-flex flex-col leading-none select-none ${className}`} aria-label="Bravo Motors">
+      <span aria-hidden className="display text-[1.35rem] tracking-[-0.03em]" style={{ fontStretch: "125%" }}>
+        BRAVO
       </span>
-      <span aria-hidden className="heading text-[1.25rem] leading-none tracking-[-0.03em]">
-        Bravo<span className="font-semibold text-muted"> Motors</span>
-      </span>
+      {!compact && (
+        <span aria-hidden className="mt-[3px] border-t border-current/30 pt-[3px] text-[0.55rem] font-semibold tracking-[0.42em]">
+          MOTORS
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** The catalogue number every car carries, set like a small white front plate. */
+export function PlateNo({ n, className = "" }: { n: number; className?: string }) {
+  return (
+    <span className={`num inline-flex items-center gap-1.5 rounded-[2px] bg-paper px-1.5 py-[3px] text-[0.6875rem] font-bold leading-none tracking-[0.06em] text-ground ${className}`}>
+      <span className="font-semibold opacity-60">PLATE</span>
+      {plateNo(n)}
     </span>
   );
 }
 
 const BADGE_STYLES: Record<B["kind"], string> = {
-  sold: "bg-sold text-white",
-  reserved: "bg-warning-soft text-warning",
-  coming_soon: "bg-white text-ink ring-1 ring-line-strong",
-  discounted: "bg-danger text-white",
-  price_drop: "bg-danger text-white",
-  new: "bg-brand text-white",
-  featured: "bg-white text-ink ring-1 ring-line-strong",
+  sold: "bg-paper text-ground",
+  reserved: "border border-accent text-accent bg-ground/80",
+  coming_soon: "border border-paper-2/60 text-paper bg-ground/80",
+  discounted: "bg-accent text-accent-ink",
+  price_drop: "bg-accent text-accent-ink",
+  new: "bg-paper text-ground",
+  featured: "border border-paper/40 text-paper bg-ground/70",
 };
 
-/** One badge component everywhere. Max two per card, priority Sold > Reserved > Reduced > New (rule in lib/status). */
+/** One badge component everywhere. Small, high contrast, max two per card (rule lives in lib/status). */
 export function Badge({ badge, className = "" }: { badge: B; className?: string }) {
   return (
-    <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[0.75rem] font-semibold leading-none ${BADGE_STYLES[badge.kind]} ${className}`}>
-      {badge.kind === "price_drop" ? "Reduced" : badge.label}
+    <span className={`inline-flex h-6 items-center rounded-[2px] px-2 text-[0.6875rem] font-bold uppercase leading-none tracking-[0.08em] backdrop-blur-[2px] ${BADGE_STYLES[badge.kind]} ${className}`}>
+      {badge.label}
     </span>
   );
 }
 
-/** Full-width SOLD band across a photo. */
-export function SoldBand({ large = false }: { large?: boolean }) {
+/** Diagonal SOLD ribbon across the photograph. */
+export function SoldRibbon({ large = false }: { large?: boolean }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
-      <div className={`bg-sold/90 text-center text-white ${large ? "py-3" : "py-1.5"}`}>
-        <span className={`heading tracking-[0.3em] ${large ? "text-2xl md:text-3xl" : "text-[0.9375rem]"}`}>SOLD</span>
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        className={`absolute left-1/2 top-1/2 w-[160%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] border-y border-ground/30 bg-paper text-center text-ground shadow-[0_8px_24px_rgb(0_0_0/0.45)] ${large ? "py-3" : "py-1.5"}`}
+      >
+        <span className={`display ${large ? "text-4xl md:text-6xl" : "text-xl"} tracking-[0.18em]`}>SOLD</span>
       </div>
     </div>
   );

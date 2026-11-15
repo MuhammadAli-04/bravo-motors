@@ -1,64 +1,59 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/brand";
 import type { Settings } from "@/lib/types";
-import { telLink, whatsappLink } from "@/lib/format";
+import { telLink } from "@/lib/format";
 import { hoursRows } from "@/lib/hours";
 import { siteConfig } from "@/site.config";
 import { LeadForm } from "./LeadForm";
-import { IconPhone, IconWhatsApp } from "@/components/ui/icons";
 
 const COLS = [
-  { title: "Stock", links: [["All used cars", "/cars"], ["Just arrived", "/cars?c=just-landed"], ["Reduced", "/cars?c=price-drops"], ["Electric & hybrid", "/cars?c=electric-hybrid"], ["Recently sold", "/sold"]] },
-  { title: "Buying", links: [["Finance calculator", "/finance"], ["Saved cars", "/saved"], ["Compare cars", "/compare"], ["Visit us", "/#visit"]] },
-  { title: "Selling", links: [["Value my car", "/sell"], ["Part exchange", "/sell"]] },
+  { title: "Stock", links: [["All cars", "/cars"], ["Just landed", "/cars?c=just-landed"], ["Price drops", "/cars?c=price-drops"], ["Electric & hybrid", "/cars?c=electric-hybrid"], ["Recently sold", "/sold"]] },
+  { title: "Buying", links: [["Finance calculator", "/finance"], ["Sell or part exchange", "/sell"], ["Saved cars", "/saved"], ["Compare", "/compare"]] },
   { title: "Legal", links: [["Privacy", "/privacy"], ["Terms", "/terms"], ["Cookies", "/privacy#cookies"], ["Photo credits", "/credits"]] },
 ];
 
 export function Footer({ settings }: { settings: Settings }) {
   const d = settings.dealer;
   return (
-    <footer className="mt-auto bg-surface pb-28 md:pb-10">
-      <div className="wrap grid gap-12 pt-14 lg:grid-cols-[1.1fr_2fr] lg:gap-16 lg:pt-16">
+    <footer className="border-t border-line bg-ground pb-28 md:pb-10">
+      <div className="mx-auto grid max-w-[90rem] gap-12 px-4 pt-16 sm:px-6 lg:grid-cols-[1.2fr_2fr] lg:px-10">
         <div className="max-w-sm">
           <Wordmark />
-          <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">{siteConfig.description}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <a href={telLink(d.phone)} className="btn btn-secondary btn-sm num"><IconPhone size={16} /> {d.phone.replace("+44 ", "0")}</a>
-            <a href={whatsappLink(d.whatsapp, "Hello Bravo Motors, I have a question.")} target="_blank" rel="noopener" className="btn btn-secondary btn-sm"><IconWhatsApp size={16} /> WhatsApp</a>
-          </div>
+          <p className="mt-5 text-[0.9375rem] text-paper-2">{siteConfig.description}</p>
           <div className="mt-8">
-            <h2 className="heading-sm text-[1rem]">New cars by email</h2>
-            <p className="mt-1 text-[0.875rem] text-ink-2">One email when new cars arrive. Nothing else.</p>
-            <LeadForm kind="newsletter" submitLabel="Sign up" compact inline done="You're on the list." className="mt-3">
+            <h2 className="font-semibold">New stock by email</h2>
+            <p className="mt-1 text-[0.875rem] text-muted">One email when cars arrive. Nothing else.</p>
+            <LeadForm kind="newsletter" submitLabel="Sign up" compact done="You're on the list." className="mt-3 [&>button]:mt-2">
               <label htmlFor="nl-email" className="sr-only">Email address</label>
-              <input id="nl-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="field min-w-0 flex-1" />
+              <input id="nl-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="field" />
             </LeadForm>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_1fr_1.5fr]">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           {COLS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
-              <h2 className="text-[0.875rem] font-semibold text-ink">{c.title}</h2>
+              <h2 className="spec-label">{c.title}</h2>
               <ul className="mt-3 space-y-2.5 text-[0.9375rem]">
-                {c.links.map(([l, h]) => <li key={l}><Link href={h} className="text-ink-2 hover:text-ink hover:underline">{l}</Link></li>)}
+                {c.links.map(([l, h]) => <li key={h}><Link href={h} className="text-paper-2 hover:text-paper hover:underline">{l}</Link></li>)}
               </ul>
             </nav>
           ))}
-          <div className="col-span-2 sm:col-span-1">
-            <h2 className="text-[0.875rem] font-semibold text-ink">Opening hours</h2>
-            <ul className="num mt-3 space-y-1 text-[0.875rem] text-ink-2">
-              {hoursRows(d.hours).map((r) => <li key={r.day} className="flex justify-between gap-4"><span>{r.day.slice(0, 3)}</span><span>{r.hours.replace(" to ", "–")}</span></li>)}
-            </ul>
-            <address className="mt-4 text-[0.875rem] not-italic text-ink-2">
+          <div>
+            <h2 className="spec-label">Find us</h2>
+            <address className="mt-3 text-[0.9375rem] not-italic text-paper-2">
               {d.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
+              <a href={telLink(d.phone)} className="num mt-2 block text-paper hover:underline">{d.phone}</a>
             </address>
+            <ul className="num mt-3 space-y-0.5 text-[0.8125rem] text-muted">
+              {hoursRows(d.hours).map((r) => <li key={r.day}>{r.day.slice(0, 3)} {r.hours}</li>)}
+            </ul>
           </div>
         </div>
       </div>
-      <div className="wrap mt-12 flex flex-col gap-1.5 border-t border-line pt-6 text-[0.75rem] leading-relaxed text-muted">
-        <p className="font-medium text-ink-2">Demo photos. Real photos of each car will replace these.{d.isDemo ? " Address, phone numbers and stock are placeholders." : ""}</p>
+      <div className="mx-auto mt-14 flex max-w-[90rem] flex-col gap-2 border-t border-line px-4 pt-6 text-[0.75rem] text-muted sm:px-6 lg:px-10">
+        {d.isDemo && <p className="text-paper-2">Demo site. Address, phone numbers, hours and stock are placeholders.</p>}
         <p>© {new Date().getFullYear()} {siteConfig.name}. Company number and FCA permission details go here. [Legal text placeholder]</p>
-        <p>Photos used under the Unsplash licence; photographers are listed on the <Link href="/credits" className="underline">photo credits</Link> page.</p>
+        <p>Car photographs on this demo are studio stand-ins drawn for the site. Real photographs are credited on the <Link href="/credits" className="underline">photo credits</Link> page.</p>
       </div>
     </footer>
   );

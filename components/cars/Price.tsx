@@ -3,27 +3,24 @@ import { displayPrice } from "@/lib/status";
 import { monthlyEstimate } from "@/lib/finance";
 import type { CarLite } from "@/lib/filters";
 
-/** Price block: price (ink, heavy, tabular), monthly under it, was-price and saving when reduced. */
-export function Price({ car, size = "md", showMonthly = true, now, align = "start" }: { car: CarLite; size?: "sm" | "md" | "lg" | "xl"; showMonthly?: boolean; now?: number; align?: "start" | "end" }) {
+export function Price({ car, size = "md", showMonthly = true, now }: { car: CarLite; size?: "sm" | "md" | "lg" | "xl"; showMonthly?: boolean; now?: number }) {
   const dp = displayPrice(car, now);
   const sold = car.status === "sold";
-  const big = { sm: "text-[1.0625rem]", md: "text-[1.375rem]", lg: "text-[1.75rem]", xl: "text-[2.25rem] md:text-[2.75rem]" }[size];
+  const big = { sm: "text-lg", md: "text-[1.375rem]", lg: "text-3xl", xl: "text-4xl md:text-5xl" }[size];
   return (
-    <div className={`num leading-none ${align === "end" ? "text-end" : ""}`}>
-      {dp.was && !sold && (
-        <p className={`mb-1 flex items-baseline gap-2 text-[0.8125rem] ${align === "end" ? "justify-end" : ""}`}>
-          <s className="text-muted decoration-danger/70">{formatMoney(dp.was)}</s>
-          <span className="font-semibold text-success">Save {formatMoney(dp.saving)}</span>
-        </p>
-      )}
-      <p className={`heading ${big} tracking-[-0.02em] ${sold ? "text-muted" : "text-ink"}`}>
-        {formatMoney(dp.price)}
-      </p>
-      {sold && <p className="mt-1.5 text-[0.8125rem] text-muted">Sold at this price</p>}
-      {!sold && showMonthly && (
-        <p className="mt-1.5 text-[0.8125rem] text-muted">
-          {car.vat_qualifying ? "Plus VAT · " : ""}or <span className="font-semibold text-ink-2">{formatMoney(monthlyEstimate(dp.price))}</span>/mo*
-        </p>
+    <div className="num leading-none">
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className={`display-narrow ${big} ${sold ? "text-muted line-through decoration-1" : "text-accent"}`} style={{ fontStretch: "110%" }}>
+          {formatMoney(dp.price)}
+        </span>
+        {dp.was && !sold && <s className="text-sm text-muted decoration-paper-2/60">{formatMoney(dp.was)}</s>}
+      </div>
+      {!sold && (dp.saving > 0 || showMonthly) && (
+        <div className="mt-1.5 flex flex-wrap gap-x-3 text-[0.8125rem] text-muted">
+          {dp.saving > 0 && <span className="font-semibold text-accent">Save {formatMoney(dp.saving)}</span>}
+          {showMonthly && car.vat_qualifying === false && <span>From {formatMoney(monthlyEstimate(dp.price))}/mo*</span>}
+          {showMonthly && car.vat_qualifying && <span>Plus VAT</span>}
+        </div>
       )}
     </div>
   );

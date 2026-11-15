@@ -8,7 +8,7 @@ export type CarLite = Omit<Car, "description" | "features" | "service_history" |
 
 export const toLite = (c: Car): CarLite => {
   const { description: _d, features: _f, service_history: _s, vin: _v, reg: _r, video_url: _u, ...rest } = c;
-  return { ...rest, images: c.images.slice(0, 4) };
+  return { ...rest, images: c.images.slice(0, 2) };
 };
 
 export const SORTS = {

@@ -18,24 +18,24 @@ export function AdminNav({ newLeads, part = "top" }: { newLeads: number; part?: 
       <nav aria-label="Admin" className="hidden items-center gap-1 md:flex">
         {ITEMS.map((i) => (
           <Link key={i.href} href={i.href} aria-current={active(i.href) ? "page" : undefined}
-            className={`relative rounded-lg px-3 py-2 text-[0.9375rem] font-medium ${active(i.href) ? "bg-surface text-ink" : "text-ink-2 hover:text-ink"}`}>
+            className={`relative rounded-[2px] px-3 py-2 text-[0.9375rem] font-medium ${active(i.href) ? "bg-day-2 text-ink" : "text-ink-2 hover:text-ink"}`}>
             {i.label}
-            {i.label === "Leads" && newLeads > 0 && <span className="num ms-1.5 rounded-full bg-danger px-1.5 text-[0.6875rem] font-bold text-white">{newLeads}</span>}
+            {i.label === "Leads" && newLeads > 0 && <span className="num ms-1.5 rounded-[2px] bg-alert px-1.5 text-[0.6875rem] font-bold text-white">{newLeads}</span>}
           </Link>
         ))}
       </nav>
   );
   return (
-      <nav aria-label="Admin sections" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-bg/97 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      <nav aria-label="Admin sections" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-day-line bg-day/97 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         {ITEMS.map((i) => {
           const I = i.icon;
           const add = i.label === "Add car";
           return (
             <Link key={i.href} href={i.href} aria-current={active(i.href) ? "page" : undefined}
               className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold ${active(i.href) ? "text-ink" : "text-ink-2"}`}>
-              <span className={add ? "grid size-10 place-items-center rounded-full bg-brand text-white shadow-[0_2px_8px_rgb(26_71_214/0.35)]" : ""}><I size={add ? 20 : 22} /></span>
+              <span className={add ? "grid size-9 place-items-center rounded-[3px] bg-ink text-day" : ""}><I size={add ? 20 : 22} /></span>
               {!add && i.label}
-              {i.label === "Leads" && newLeads > 0 && <span className="num absolute end-[22%] top-2 rounded-full bg-danger px-1.5 text-[0.625rem] text-white">{newLeads}</span>}
+              {i.label === "Leads" && newLeads > 0 && <span className="num absolute end-[22%] top-2 rounded-[2px] bg-alert px-1 text-[0.625rem] text-white">{newLeads}</span>}
             </Link>
           );
         })}

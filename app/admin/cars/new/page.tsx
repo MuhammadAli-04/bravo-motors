@@ -8,7 +8,7 @@ export default async function NewCar() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-6">
       <Link href="/admin" className="text-[0.875rem] text-ink-2 hover:underline">← Stock</Link>
-      <h1 className="heading mt-2 text-3xl">Add a car</h1>
+      <h1 className="display mt-2 text-3xl">Add a car</h1>
       <div className="mt-5"><CarForm car={null} tags={tags} /></div>
     </main>
   );
