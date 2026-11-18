@@ -40,7 +40,7 @@ export function Footer({ settings }: { settings: Settings }) {
             <nav key={c.title} aria-label={c.title}>
               <h2 className="text-[0.875rem] font-semibold text-ink">{c.title}</h2>
               <ul className="mt-3 space-y-2.5 text-[0.9375rem]">
-                {c.links.map(([l, h]) => <li key={l}><Link href={h} className="text-ink-2 hover:text-ink hover:underline">{l}</Link></li>)}
+                {c.links.filter(([, h]) => siteConfig.finance.enabled || h !== "/finance").map(([l, h]) => <li key={l}><Link href={h} className="text-ink-2 hover:text-ink hover:underline">{l}</Link></li>)}
               </ul>
             </nav>
           ))}

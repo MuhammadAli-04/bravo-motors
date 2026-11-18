@@ -132,7 +132,7 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
         <Range label="Price" value={f.price} onChange={(v) => set({ ...f, price: v })} steps={priceSteps} fmt={formatMoney} />
       </Group>
 
-      <Group title="Monthly budget" count={f.price[1] != null && monthlyMode ? 1 : 0} open={false}>
+      {siteConfig.finance.enabled && <Group title="Monthly budget" count={f.price[1] != null && monthlyMode ? 1 : 0} open={false}>
         <p className="mb-2 text-[0.8125rem] text-muted">Sets a price cap from a {siteConfig.finance.defaultDepositPct}% deposit over {siteConfig.finance.defaultTermMonths} months at {siteConfig.finance.defaultApr}% APR.</p>
         <div role="group" aria-label="Monthly budget" className="flex flex-wrap gap-1.5">
           {[150, 200, 250, 300, 400, 500].map((m) => {
@@ -141,7 +141,7 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
             return <button key={m} type="button" aria-pressed={on} className="pill num px-3.5" onClick={() => set({ ...f, price: [null, on ? null : cap] })}>£{m}/mo</button>;
           })}
         </div>
-      </Group>
+      </Group>}
 
       <Group title="Body type" count={f.body.length}>
         <Pills label="Body type" options={BODIES.map((b) => ({ v: b, l: LABELS.body[b] }))} value={f.body} onToggle={(v) => toggle("body", v)} counts={BODIES.map((b) => countWith({ body: [b] }))} />

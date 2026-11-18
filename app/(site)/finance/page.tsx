@@ -1,9 +1,12 @@
 import { FinanceCalculator } from "@/components/cars/DetailParts";
 import { PageHead, pageWrap } from "@/components/site/Page";
+import { notFound } from "next/navigation";
 import { repo } from "@/lib/data";
+import { siteConfig } from "@/site.config";
 export const metadata = { title: "Finance calculator", description: "Work out an estimated monthly payment on any car." };
 type Props = { searchParams: Promise<Record<string, string | undefined>> };
 export default async function Finance({ searchParams }: Props) {
+  if (!siteConfig.finance.enabled) notFound();
   const sp = await searchParams;
   const settings = await repo.getSettings();
   const n = (v?: string) => (v && !Number.isNaN(Number(v)) ? Number(v) : undefined);

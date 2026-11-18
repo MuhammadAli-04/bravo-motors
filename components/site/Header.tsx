@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/ui/brand";
 import { IconCommand, IconHeart, IconMenu, IconClose, IconSearch, IconPhone } from "@/components/ui/icons";
+import { siteConfig } from "@/site.config";
 import { useHydrated, useSaved } from "@/lib/client/store";
 import { telLink } from "@/lib/format";
 import { openPalette } from "./events";
@@ -14,7 +15,7 @@ const NAV = [
   { href: "/finance", label: "Finance" },
   { href: "/sold", label: "Recently sold" },
   { href: "/#visit", label: "Visit us" },
-];
+].filter((n) => siteConfig.finance.enabled || n.href !== "/finance");
 
 export function Header({ stockCount, phone }: { stockCount: number; phone: string }) {
   const [condensed, setCondensed] = useState(false);

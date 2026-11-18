@@ -104,14 +104,16 @@ export default async function Home() {
         </section>
       )}
 
-      <section aria-label="Finance and selling" className="mt-16 bg-surface py-14 md:mt-24 md:py-20">
-        <div className="wrap grid gap-5 lg:grid-cols-2">
-          <div className="rounded-[20px] bg-bg p-5 md:p-7">
-            <h2 className="heading-sm text-[1.625rem]">What would it cost a month?</h2>
-            <p className="mt-1 text-ink-2">Move the sliders. An estimate, not a quote.</p>
-            <div className="mt-6"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
-          </div>
-          <div className="rounded-[20px] bg-bg p-5 md:p-7">
+      <section aria-label={siteConfig.finance.enabled ? "Finance and selling" : "Selling your car"} className="mt-16 bg-surface py-14 md:mt-24 md:py-20">
+        <div className={`wrap grid gap-5 ${siteConfig.finance.enabled ? "lg:grid-cols-2" : ""}`}>
+          {siteConfig.finance.enabled && (
+            <div className="rounded-[20px] bg-bg p-5 md:p-7">
+              <h2 className="heading-sm text-[1.625rem]">What would it cost a month?</h2>
+              <p className="mt-1 text-ink-2">Move the sliders. An estimate, not a quote.</p>
+              <div className="mt-6"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
+            </div>
+          )}
+          <div className={`rounded-[20px] bg-bg p-5 md:p-7 ${siteConfig.finance.enabled ? "" : "mx-auto w-full max-w-3xl"}`}>
             <h2 className="heading-sm text-[1.625rem]">What&apos;s your car worth?</h2>
             <p className="mt-1 text-ink-2">Send the registration and mileage. We reply with a figure, usually the same day. You don&apos;t have to buy from us.</p>
             <LeadForm kind="part_exchange" submitLabel="Get a valuation" full done="Thanks. We'll call or WhatsApp you with a figure, usually the same day." className="mt-6">

@@ -2,6 +2,7 @@ import { formatMoney } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import { monthlyEstimate } from "@/lib/finance";
 import type { CarLite } from "@/lib/filters";
+import { siteConfig } from "@/site.config";
 
 /** Price block: price (ink, heavy, tabular), monthly under it, was-price and saving when reduced. */
 export function Price({ car, size = "md", showMonthly = true, now, align = "start" }: { car: CarLite; size?: "sm" | "md" | "lg" | "xl"; showMonthly?: boolean; now?: number; align?: "start" | "end" }) {
@@ -20,7 +21,8 @@ export function Price({ car, size = "md", showMonthly = true, now, align = "star
         {formatMoney(dp.price)}
       </p>
       {sold && <p className="mt-1.5 text-[0.8125rem] text-muted">Sold at this price</p>}
-      {!sold && showMonthly && (
+      {!sold && showMonthly && !siteConfig.finance.enabled && car.vat_qualifying && <p className="mt-1.5 text-[0.8125rem] text-muted">Plus VAT</p>}
+      {!sold && showMonthly && siteConfig.finance.enabled && (
         <p className="mt-1.5 text-[0.8125rem] text-muted">
           {car.vat_qualifying ? "Plus VAT · " : ""}or <span className="font-semibold text-ink-2">{formatMoney(monthlyEstimate(dp.price))}</span>/mo*
         </p>

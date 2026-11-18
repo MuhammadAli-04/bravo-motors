@@ -112,7 +112,7 @@ export default async function CarPage({ params }: Props) {
     { id: "features", label: "Features" },
     { id: "checks", label: "History & checks" },
     { id: "condition", label: "Condition" },
-    ...(!sold ? [{ id: "finance", label: "Finance" }] : []),
+    ...(!sold && siteConfig.finance.enabled ? [{ id: "finance", label: "Finance" }] : []),
   ];
 
   return (
@@ -144,7 +144,8 @@ export default async function CarPage({ params }: Props) {
                 <p className="num mt-1 text-[0.9375rem] text-muted">{car.year} · {formatDistance(car.mileage)} · {LABELS.fuel[car.fuel]} · {LABELS.transmission[car.transmission]}</p>
                 <div className="mt-5 border-t border-line pt-5">
                   <Price car={lite} size="xl" showMonthly={false} />
-                  {!sold && (
+                  {!sold && !siteConfig.finance.enabled && car.vat_qualifying && <p className="num mt-2.5 text-[0.9375rem] text-ink-2">Plus VAT</p>}
+                  {!sold && siteConfig.finance.enabled && (
                     <p className="num mt-2.5 text-[0.9375rem] text-ink-2">
                       {car.vat_qualifying ? "Plus VAT · " : ""}or <strong className="font-semibold text-ink">{formatMoney(monthlyEstimate(dp.price))}</strong> a month* <a href="#finance" className="link ms-1 text-[0.875rem]">Work it out</a>
                     </p>
@@ -231,7 +232,7 @@ export default async function CarPage({ params }: Props) {
               <div className="mt-5"><ConditionReport images={car.images} notes={car.condition ?? []} demo={demo} /></div>
             </section>
 
-            {!sold && (
+            {!sold && siteConfig.finance.enabled && (
               <section id="finance" aria-labelledby="finance-h" className="scroll-mt-32 pt-12">
                 <h2 id="finance-h" className="heading-sm text-[1.5rem]">Finance</h2>
                 <p className="mt-1.5 text-ink-2">Based on {formatMoney(dp.price)}. Move the deposit, term and rate.</p>
