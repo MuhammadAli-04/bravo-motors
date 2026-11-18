@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCompare, useHydrated } from "@/lib/client/store";
 import { useAllCars } from "@/components/site/SiteData";
 import { CompareTable } from "./CompareTable";
+import { siteConfig } from "@/site.config";
 
 export function CompareView() {
   const hydrated = useHydrated();
@@ -22,7 +23,7 @@ export function CompareView() {
     <div className="mt-8">
       <CompareTable cars={cars} onRemove={compare.toggle} />
       <div className="mt-6 flex gap-3"><button type="button" onClick={compare.clear} className="btn-line">Clear comparison</button></div>
-      <p className="mt-6 text-[0.75rem] text-muted">*Monthly figures are illustrations only and are not an offer of finance.</p>
+      {siteConfig.finance.enabled && <p className="mt-6 text-[0.75rem] text-muted">*Monthly figures are illustrations only and are not an offer of finance.</p>}
     </div>
   );
 }

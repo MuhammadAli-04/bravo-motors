@@ -6,6 +6,7 @@ import { Wordmark } from "@/components/ui/brand";
 import { IconCommand, IconHeart, IconMenu, IconClose, IconSearch } from "@/components/ui/icons";
 import { useHydrated, useSaved } from "@/lib/client/store";
 import { openPalette } from "./events";
+import { siteConfig } from "@/site.config";
 
 const NAV = [
   { href: "/cars", label: "Stock" },
@@ -14,7 +15,7 @@ const NAV = [
   { href: "/finance", label: "Finance" },
   { href: "/sold", label: "Sold" },
   { href: "/#visit", label: "Visit" },
-];
+].filter((n) => siteConfig.finance.enabled || n.href !== "/finance");
 
 export function Header({ stockCount }: { stockCount: number }) {
   const [condensed, setCondensed] = useState(false);

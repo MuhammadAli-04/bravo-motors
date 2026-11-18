@@ -68,7 +68,8 @@ export const siteConfig = {
 
   /* ── Finance (illustration only) ────────────────────────────────────── */
   finance: {
-    enabled: true,
+    /** Off for now: hides every calculator, monthly figure and finance link. Set true to bring it all back. */
+    enabled: false as boolean,
     defaultApr: 10.9,
     minApr: 4.9,
     maxApr: 24.9,

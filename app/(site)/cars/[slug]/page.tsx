@@ -122,11 +122,12 @@ export default async function CarPage({ params }: Props) {
 
               <div className="mt-6 border-y border-line py-5">
                 <Price car={lite} size="xl" showMonthly={false} />
-                {!sold && (
+                {!sold && siteConfig.finance.enabled && (
                   <p className="num mt-3 text-[0.9375rem] text-paper-2">
                     {car.vat_qualifying ? "Price plus VAT · " : ""}From <strong className="font-semibold text-paper">{formatMoney(monthlyEstimate(dp.price))}</strong> a month* <a href="#finance" className="text-muted underline underline-offset-4 hover:text-paper">Work it out</a>
                   </p>
                 )}
+                {!sold && !siteConfig.finance.enabled && car.vat_qualifying && <p className="num mt-3 text-[0.9375rem] text-paper-2">Price plus VAT</p>}
                 {isDiscountActive(car) && car.discount_ends_at && <p className="mt-2 text-[0.8125rem] text-accent-deep">Reduced price until {formatDate(car.discount_ends_at, { day: "numeric", month: "long" })}</p>}
                 {reserved && <p className="mt-3 text-[0.9375rem] text-accent-deep">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
                 {car.status === "coming_soon" && <p className="mt-3 text-[0.9375rem] text-paper-2">Arriving shortly. Enquire to be first to see it.</p>}
@@ -174,7 +175,7 @@ export default async function CarPage({ params }: Props) {
               </ul>
             </section>
 
-            {!sold && (
+            {!sold && siteConfig.finance.enabled && (
               <section id="finance" aria-labelledby="fin-h" className="scroll-mt-24">
                 <h2 id="fin-h" className="display-narrow text-2xl">Finance calculator</h2>
                 <p className="mt-2 text-paper-2">Based on {formatMoney(dp.price)}. Adjust the deposit, term and rate.</p>

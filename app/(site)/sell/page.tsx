@@ -1,6 +1,7 @@
 import { LeadForm, Field } from "@/components/site/LeadForm";
 import { RegInput } from "@/components/home/SearchDock";
 import { PageHead, pageWrap } from "@/components/site/Page";
+import { HistorySwitch, PhotoPicker } from "@/components/site/SellFields";
 export const metadata = { title: "Sell or part exchange your car", description: "Send your registration and mileage for a valuation, usually the same day." };
 export default function Sell() {
   return (
@@ -11,9 +12,10 @@ export default function Sell() {
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="text-[0.875rem] font-medium text-paper-2">Registration</span><RegInput large /></label>
             <Field label="Mileage" name="meta.mileage" required inputMode="numeric" />
-            <Field label="Service history" name="meta.history" placeholder="Full, part or none" />
+            <HistorySwitch />
             <Field label="Name" name="name" required autoComplete="name" />
             <Field label="Mobile" name="phone" type="tel" required autoComplete="tel" />
+            <div className="sm:col-span-2"><PhotoPicker /></div>
             <div className="sm:col-span-2"><Field label="Anything we should know?" name="message" as="textarea" placeholder="Damage, warning lights, outstanding finance" /></div>
           </div>
         </LeadForm>

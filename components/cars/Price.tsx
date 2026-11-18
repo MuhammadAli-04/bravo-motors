@@ -2,6 +2,7 @@ import { formatMoney } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import { monthlyEstimate } from "@/lib/finance";
 import type { CarLite } from "@/lib/filters";
+import { siteConfig } from "@/site.config";
 
 export function Price({ car, size = "md", showMonthly = true, now }: { car: CarLite; size?: "sm" | "md" | "lg" | "xl"; showMonthly?: boolean; now?: number }) {
   const dp = displayPrice(car, now);
@@ -18,7 +19,7 @@ export function Price({ car, size = "md", showMonthly = true, now }: { car: CarL
       {!sold && (dp.saving > 0 || showMonthly) && (
         <div className="mt-1.5 flex flex-wrap gap-x-3 text-[0.8125rem] text-muted">
           {dp.saving > 0 && <span className="font-semibold text-accent-deep">Save {formatMoney(dp.saving)}</span>}
-          {showMonthly && car.vat_qualifying === false && <span>From {formatMoney(monthlyEstimate(dp.price))}/mo*</span>}
+          {showMonthly && siteConfig.finance.enabled && car.vat_qualifying === false && <span>From {formatMoney(monthlyEstimate(dp.price))}/mo*</span>}
           {showMonthly && car.vat_qualifying && <span>Plus VAT</span>}
         </div>
       )}

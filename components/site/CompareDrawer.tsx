@@ -8,6 +8,7 @@ import { useCompare, useHydrated, COMPARE_MAX } from "@/lib/client/store";
 import { IconChevron, IconClose } from "@/components/ui/icons";
 import { CompareTable } from "@/components/cars/CompareTable";
 import { useAllCars } from "./SiteData";
+import { siteConfig } from "@/site.config";
 
 export function CompareDrawer() {
   const hydrated = useHydrated();
@@ -49,7 +50,7 @@ export function CompareDrawer() {
         {open && (
           <div id="compare-panel" className="max-h-[65vh] overflow-y-auto border-t border-line py-4" data-lenis-prevent>
             <CompareTable cars={cars} onRemove={compare.toggle} />
-            <p className="mt-3 text-[0.75rem] text-muted">*Illustrative monthly figure. <Link href="/compare" className="underline">Open full comparison</Link></p>
+            <p className="mt-3 text-[0.75rem] text-muted">{siteConfig.finance.enabled && "*Illustrative monthly figure. "}<Link href="/compare" className="underline">Open full comparison</Link></p>
           </div>
         )}
       </div>

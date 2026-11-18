@@ -205,7 +205,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
                   <button type="button" className="btn-line" onClick={() => setShown((s) => s + PAGE)}>Show {Math.min(PAGE, results.length - shown)} more</button>
                 )}
               </div>
-              <p className="mt-10 text-[0.75rem] text-muted">*Monthly figures are illustrations at {siteConfig.finance.defaultApr}% APR over {siteConfig.finance.defaultTermMonths} months with a {siteConfig.finance.defaultDepositPct}% deposit. {siteConfig.finance.disclaimer}</p>
+              {siteConfig.finance.enabled && <p className="mt-10 text-[0.75rem] text-muted">*Monthly figures are illustrations at {siteConfig.finance.defaultApr}% APR over {siteConfig.finance.defaultTermMonths} months with a {siteConfig.finance.defaultDepositPct}% deposit. {siteConfig.finance.disclaimer}</p>}
             </>
           )}
         </div>

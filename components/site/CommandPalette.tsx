@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatMoney, plateNo } from "@/lib/format";
 import { IconArrow, IconSearch } from "@/components/ui/icons";
+import { siteConfig } from "@/site.config";
 
 export interface PaletteCar { id: string; slug: string; title: string; variant: string; price: number; stock_no: number; status: string; image: string | null; keywords: string }
 
@@ -54,7 +55,7 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const hit = (s: string) => words.every((w) => s.toLowerCase().includes(w));
     const c = cars.filter((x) => !words.length || hit(`${x.title} ${x.variant} ${x.keywords} ${plateNo(x.stock_no)}`)).slice(0, words.length ? 8 : 5);
-    const p = PAGES.filter((x) => !words.length || hit(`${x.label} ${x.keywords}`)).slice(0, words.length ? 6 : 4);
+    const p = PAGES.filter((x) => siteConfig.finance.enabled || x.href !== "/finance").filter((x) => !words.length || hit(`${x.label} ${x.keywords}`)).slice(0, words.length ? 6 : 4);
     return [
       ...c.map((x) => ({ type: "car" as const, key: x.id, href: `/cars/${x.slug}`, car: x })),
       ...p.map((x) => ({ type: "page" as const, key: x.href, href: x.href, label: x.label })),

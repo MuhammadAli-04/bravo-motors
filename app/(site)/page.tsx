@@ -122,10 +122,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="fin-h" className={`${wrap} mt-24 md:mt-32`}>
-        <SectionHead id="fin-h" title="What it costs a month" note="Move the sliders. This is an estimate, not a quote." />
-        <div className="mt-10"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
-      </section>
+      {siteConfig.finance.enabled && (
+        <section aria-labelledby="fin-h" className={`${wrap} mt-24 md:mt-32`}>
+          <SectionHead id="fin-h" title="What it costs a month" note="Move the sliders. This is an estimate, not a quote." />
+          <div className="mt-10"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
+        </section>
+      )}
 
       <section aria-labelledby="sell-h" className={`${wrap} mt-24 md:mt-32`}>
         <div className="grid gap-10 border border-line p-5 md:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">

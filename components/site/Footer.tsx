@@ -34,7 +34,7 @@ export function Footer({ settings }: { settings: Settings }) {
             <nav key={c.title} aria-label={c.title}>
               <h2 className="spec-label">{c.title}</h2>
               <ul className="mt-3 space-y-2.5 text-[0.9375rem]">
-                {c.links.map(([l, h]) => <li key={h}><Link href={h} className="text-paper-2 hover:text-paper hover:underline">{l}</Link></li>)}
+                {c.links.filter(([, h]) => siteConfig.finance.enabled || h !== "/finance").map(([l, h]) => <li key={h}><Link href={h} className="text-paper-2 hover:text-paper hover:underline">{l}</Link></li>)}
               </ul>
             </nav>
           ))}

@@ -8,9 +8,10 @@ import { LABELS } from "@/lib/types";
 import type { CarLite } from "@/lib/filters";
 import { IconClose } from "@/components/ui/icons";
 import { PlateNo } from "@/components/ui/brand";
+import { siteConfig } from "@/site.config";
 
 type Row = [string, (c: CarLite) => string | number, ("min" | "max")?];
-const ROWS: Row[] = [
+const ALL_ROWS: Row[] = [
   ["Price", (c) => displayPrice(c).price, "min"],
   ["From / month*", (c) => Math.round(monthlyEstimate(displayPrice(c).price)), "min"],
   ["Year", (c) => c.year, "max"],
@@ -27,6 +28,7 @@ const ROWS: Row[] = [
   ["MOT until", (c) => (c.mot_until ? formatDate(c.mot_until, { month: "short", year: "numeric" }) : "—")],
   ["ULEZ", (c) => (c.ulez ? "Compliant" : "No")],
 ];
+const ROWS = ALL_ROWS.filter((r) => siteConfig.finance.enabled || r[0] !== "From / month*");
 const fmt = (label: string, v: string | number) =>
   typeof v !== "number" ? v : label === "Price" || label.startsWith("From") ? formatMoney(v) : label === "Mileage" ? formatDistance(v) : label === "Power" ? (v ? `${v} bhp` : "—") : String(v);
 
