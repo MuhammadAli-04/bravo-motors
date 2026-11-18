@@ -20,7 +20,7 @@ export default function Sell() {
         <ol className="space-y-6 border-t border-line pt-6 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
           {[["You send the details", "Registration, mileage and anything we should know."], ["We send a figure", "Usually the same day, by WhatsApp or a call."], ["We look at the car", "A short inspection when you bring it in, or we come to you."], ["You get paid", "Bank transfer before you hand over the keys. Outstanding finance settled for you."]].map(([t, d], i) => (
             <li key={t} className="grid grid-cols-[2.5rem_1fr] gap-3">
-              <span className="display num text-2xl text-accent">{i + 1}</span>
+              <span className="display num text-2xl text-accent-deep">{i + 1}</span>
               <div><p className="font-semibold">{t}</p><p className="mt-1 text-paper-2">{d}</p></div>
             </li>
           ))}

@@ -17,10 +17,10 @@ export function Wordmark({ className = "", compact = false }: { className?: stri
   );
 }
 
-/** The catalogue number every car carries, set like a small white front plate. */
+/** The catalogue number every car carries, set like a small white front plate (hairline edge so it holds on paper). */
 export function PlateNo({ n, className = "" }: { n: number; className?: string }) {
   return (
-    <span className={`num inline-flex items-center gap-1.5 rounded-[2px] bg-paper px-1.5 py-[3px] text-[0.6875rem] font-bold leading-none tracking-[0.06em] text-ground ${className}`}>
+    <span className={`num inline-flex items-center gap-1.5 rounded-[2px] bg-plate px-1.5 py-[3px] text-[0.6875rem] font-bold leading-none tracking-[0.06em] text-paper ring-1 ring-inset ring-line ${className}`}>
       <span className="font-semibold opacity-60">PLATE</span>
       {plateNo(n)}
     </span>
@@ -29,7 +29,7 @@ export function PlateNo({ n, className = "" }: { n: number; className?: string }
 
 const BADGE_STYLES: Record<B["kind"], string> = {
   sold: "bg-paper text-ground",
-  reserved: "border border-accent text-accent bg-ground/80",
+  reserved: "border border-accent-deep text-accent-deep bg-ground/80",
   coming_soon: "border border-paper-2/60 text-paper bg-ground/80",
   discounted: "bg-accent text-accent-ink",
   price_drop: "bg-accent text-accent-ink",
@@ -51,7 +51,7 @@ export function SoldRibbon({ large = false }: { large?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
-        className={`absolute left-1/2 top-1/2 w-[160%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] border-y border-ground/30 bg-paper text-center text-ground shadow-[0_8px_24px_rgb(0_0_0/0.45)] ${large ? "py-3" : "py-1.5"}`}
+        className={`absolute left-1/2 top-1/2 w-[160%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] border-y border-ground/30 bg-paper text-center text-ground shadow-[0_8px_24px_rgb(40_30_15/0.28)] ${large ? "py-3" : "py-1.5"}`}
       >
         <span className={`display ${large ? "text-4xl md:text-6xl" : "text-xl"} tracking-[0.18em]`}>SOLD</span>
       </div>

@@ -27,7 +27,7 @@ export function SavedView() {
         {shared && cars.length > 0 && <button type="button" className="btn-line min-h-10 text-[0.875rem]" onClick={() => saved.set([...new Set([...cars.map((c) => c.id), ...saved.ids])])}>Add these to my saved cars</button>}
         {!shared && cars.length > 0 && (
           <button type="button" className="btn-line min-h-10 text-[0.875rem]" onClick={async () => { await navigator.clipboard.writeText(shareUrl); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>
-            {copied ? <IconCheck size={17} className="text-accent" /> : <IconLink size={17} />} {copied ? "Link copied" : "Copy a link to this list"}
+            {copied ? <IconCheck size={17} className="text-accent-deep" /> : <IconLink size={17} />} {copied ? "Link copied" : "Copy a link to this list"}
           </button>
         )}
       </div>

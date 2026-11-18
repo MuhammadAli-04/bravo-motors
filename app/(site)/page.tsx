@@ -65,7 +65,7 @@ export default async function Home() {
             const Icon = TRUST_ICONS[t.key as keyof typeof TRUST_ICONS] ?? IconShield;
             return (
               <li key={t.key} className="flex gap-3.5 bg-ground p-5">
-                <Icon size={22} className="mt-0.5 shrink-0 text-accent" />
+                <Icon size={22} className="mt-0.5 shrink-0 text-accent-deep" />
                 <div><p className="font-semibold">{t.label}</p><p className="mt-1 text-[0.875rem] text-paper-2">{t.detail}</p></div>
               </li>
             );
@@ -157,7 +157,7 @@ export default async function Home() {
           <ul className="mt-8 grid gap-px border border-line bg-line md:grid-cols-3">
             {settings.reviews.map((r) => (
               <li key={r.id} className="bg-ground p-6">
-                <p className="num text-accent" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</p>
+                <p className="num text-accent-deep" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</p>
                 <blockquote className="mt-3 text-[1rem]">{r.body}</blockquote>
                 <p className="mt-4 text-[0.8125rem] text-muted">{r.author} · {r.source} · {r.date}</p>
               </li>

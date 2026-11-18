@@ -122,7 +122,7 @@ export function Hero({ lines, sub, children }: { lines: string[]; sub: string; c
             {sub}
           </p>
           <div className="relative mt-6 h-px w-full overflow-hidden md:mt-8">
-            <div ref={road} className="absolute inset-0 origin-left bg-[linear-gradient(90deg,var(--color-accent)_0_18%,var(--color-paper-2)_18%_100%)] opacity-70 rtl:origin-right"
+            <div ref={road} className="absolute inset-0 origin-left bg-[linear-gradient(90deg,var(--color-accent-deep)_0_18%,var(--color-paper-2)_18%_100%)] opacity-70 rtl:origin-right"
               style={mode === "motion" ? { transform: "scaleX(0)" } : undefined} />
           </div>
           <div className="mt-6 md:mt-8">{children}</div>

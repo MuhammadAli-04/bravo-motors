@@ -10,14 +10,14 @@ export function Price({ car, size = "md", showMonthly = true, now }: { car: CarL
   return (
     <div className="num leading-none">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className={`display-narrow ${big} ${sold ? "text-muted line-through decoration-1" : "text-accent"}`} style={{ fontStretch: "110%" }}>
+        <span className={`display-narrow ${big} ${sold ? "text-muted line-through decoration-1" : "text-accent-deep"}`} style={{ fontStretch: "110%" }}>
           {formatMoney(dp.price)}
         </span>
         {dp.was && !sold && <s className="text-sm text-muted decoration-paper-2/60">{formatMoney(dp.was)}</s>}
       </div>
       {!sold && (dp.saving > 0 || showMonthly) && (
         <div className="mt-1.5 flex flex-wrap gap-x-3 text-[0.8125rem] text-muted">
-          {dp.saving > 0 && <span className="font-semibold text-accent">Save {formatMoney(dp.saving)}</span>}
+          {dp.saving > 0 && <span className="font-semibold text-accent-deep">Save {formatMoney(dp.saving)}</span>}
           {showMonthly && car.vat_qualifying === false && <span>From {formatMoney(monthlyEstimate(dp.price))}/mo*</span>}
           {showMonthly && car.vat_qualifying && <span>Plus VAT</span>}
         </div>

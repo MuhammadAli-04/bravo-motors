@@ -95,7 +95,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
             return (
               <li key={c.id} className="shrink-0">
                 <button type="button" aria-pressed={on} onClick={() => set({ ...f, c: on ? null : c.id })}
-                  className={`h-10 rounded-[2px] border px-3.5 text-[0.875rem] font-medium transition-colors ${on ? "border-accent bg-accent text-accent-ink" : "border-line text-paper-2 hover:border-paper-2 hover:text-paper"}`}>
+                  className={`h-10 rounded-[2px] border px-3.5 text-[0.875rem] font-medium transition-colors ${on ? "border-accent-deep bg-accent text-accent-ink" : "border-line text-paper-2 hover:border-paper-2 hover:text-paper"}`}>
                   {c.label}
                 </button>
               </li>
@@ -171,7 +171,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
                       {relax.map(({ c, n }) => (
                         <li key={c.key}>
                           <button type="button" onClick={() => set(c.remove(f))} className="flex w-full items-center justify-between border border-line px-4 py-3 text-start hover:border-paper-2">
-                            <span>Remove “{c.label}”</span><span className="num text-accent">{n} car{n === 1 ? "" : "s"}</span>
+                            <span>Remove “{c.label}”</span><span className="num text-accent-deep">{n} car{n === 1 ? "" : "s"}</span>
                           </button>
                         </li>
                       ))}

@@ -73,7 +73,7 @@ export function FinanceTeaser({ typical }: { typical: number }) {
       <div className="flex flex-col justify-between border-t border-line pt-6 lg:border-s lg:border-t-0 lg:ps-12 lg:pt-0">
         <div>
           <p className="text-paper-2">Estimated monthly payment</p>
-          <p className="display num mt-2 text-[clamp(3.25rem,8vw,5.5rem)] text-accent" aria-live="polite">{formatMoney(monthly)}</p>
+          <p className="display num mt-2 text-[clamp(3.25rem,8vw,5.5rem)] text-accent-deep" aria-live="polite">{formatMoney(monthly)}</p>
           <p className="num mt-3 text-[0.9375rem] text-paper-2">
             {term} payments · {formatMoney(r.borrowed)} borrowed · {siteConfig.finance.defaultApr}% APR representative · total {formatMoney(r.totalPayable)}
           </p>
@@ -126,10 +126,10 @@ export function Matcher() {
     <div className="grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-16">
       <ol className="num flex gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-line" aria-label="Progress">
         {STEPS.map((x, i) => (
-          <li key={x.key} className={`flex-1 border-t-2 pt-2 text-[0.8125rem] lg:flex lg:items-center lg:justify-between lg:border-b lg:border-t-0 lg:border-line lg:py-3 ${i < step ? "border-accent text-paper" : i === step ? "border-paper text-paper" : "border-line text-muted"}`} aria-current={i === step ? "step" : undefined}>
+          <li key={x.key} className={`flex-1 border-t-2 pt-2 text-[0.8125rem] lg:flex lg:items-center lg:justify-between lg:border-b lg:border-t-0 lg:border-line lg:py-3 ${i < step ? "border-accent-deep text-paper" : i === step ? "border-paper text-paper" : "border-line text-muted"}`} aria-current={i === step ? "step" : undefined}>
             <span className="hidden lg:inline">{x.q}</span>
             <span className="lg:hidden">{i + 1}</span>
-            {i < step && <IconCheck size={16} className="hidden text-accent lg:block" />}
+            {i < step && <IconCheck size={16} className="hidden text-accent-deep lg:block" />}
           </li>
         ))}
       </ol>
@@ -152,7 +152,7 @@ export function Matcher() {
           </fieldset>
         ) : (
           <div>
-            <p className="display text-[clamp(1.75rem,3.6vw,2.75rem)]"><span className="num text-accent">{count}</span> car{count === 1 ? "" : "s"} fit what you told us.</p>
+            <p className="display text-[clamp(1.75rem,3.6vw,2.75rem)]"><span className="num text-accent-deep">{count}</span> car{count === 1 ? "" : "s"} fit what you told us.</p>
             <p className="mt-3 max-w-lg text-paper-2">{count ? "Open the list to compare them side by side, or start again with different answers." : "Nothing in stock fits all four right now. Loosen one answer, or ask us to tell you when a match arrives."}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <button type="button" className="btn-plate" onClick={() => router.push(`/cars${filtersToQuery(f)}`)}>{count ? "See my matches" : "See the closest cars"} <IconArrow size={18} /></button>

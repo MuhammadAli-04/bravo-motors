@@ -127,8 +127,8 @@ export default async function CarPage({ params }: Props) {
                     {car.vat_qualifying ? "Price plus VAT · " : ""}From <strong className="font-semibold text-paper">{formatMoney(monthlyEstimate(dp.price))}</strong> a month* <a href="#finance" className="text-muted underline underline-offset-4 hover:text-paper">Work it out</a>
                   </p>
                 )}
-                {isDiscountActive(car) && car.discount_ends_at && <p className="mt-2 text-[0.8125rem] text-accent">Reduced price until {formatDate(car.discount_ends_at, { day: "numeric", month: "long" })}</p>}
-                {reserved && <p className="mt-3 text-[0.9375rem] text-accent">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
+                {isDiscountActive(car) && car.discount_ends_at && <p className="mt-2 text-[0.8125rem] text-accent-deep">Reduced price until {formatDate(car.discount_ends_at, { day: "numeric", month: "long" })}</p>}
+                {reserved && <p className="mt-3 text-[0.9375rem] text-accent-deep">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
                 {car.status === "coming_soon" && <p className="mt-3 text-[0.9375rem] text-paper-2">Arriving shortly. Enquire to be first to see it.</p>}
               </div>
 
@@ -205,7 +205,7 @@ export default async function CarPage({ params }: Props) {
           <div className={wrap}>
             <div className="flex items-end justify-between gap-4">
               <h2 id="sim-h" className="display text-[clamp(1.75rem,3.6vw,2.5rem)]">{sold ? "Still for sale, and similar" : "Similar cars"}</h2>
-              <Link href={`/cars?body=${car.body}`} className="text-[0.9375rem] font-semibold hover:text-accent">More {LABELS.body[car.body].toLowerCase()}s</Link>
+              <Link href={`/cars?body=${car.body}`} className="text-[0.9375rem] font-semibold hover:text-accent-deep">More {LABELS.body[car.body].toLowerCase()}s</Link>
             </div>
           </div>
           <ul className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 no-scrollbar sm:px-6 lg:px-10 xl:mx-auto xl:max-w-[90rem]">

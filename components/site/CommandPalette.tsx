@@ -70,7 +70,7 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
     <dialog
       ref={ref}
       aria-label="Search stock and pages"
-      className="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-[3px] border border-line bg-ground-2 p-0 text-paper shadow-[0_24px_80px_rgb(0_0_0/0.6)] backdrop:bg-ground/70 backdrop:backdrop-blur-sm"
+      className="m-0 mx-auto mt-[10vh] w-[min(40rem,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-[3px] border border-line bg-ground-2 p-0 text-paper shadow-[0_24px_80px_rgb(40_30_15/0.18)] backdrop:bg-ground/70 backdrop:backdrop-blur-sm"
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
@@ -108,7 +108,7 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
                     <span className="block truncate font-medium">{r.car.title}</span>
                     <span className="num block truncate text-[0.8125rem] text-muted">Plate {plateNo(r.car.stock_no)} · {r.car.variant}</span>
                   </span>
-                  <span className={`num text-[0.9375rem] font-semibold ${r.car.status === "sold" ? "text-muted" : "text-accent"}`}>
+                  <span className={`num text-[0.9375rem] font-semibold ${r.car.status === "sold" ? "text-muted" : "text-accent-deep"}`}>
                     {r.car.status === "sold" ? "Sold" : formatMoney(r.car.price)}
                   </span>
                 </>

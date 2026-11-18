@@ -78,7 +78,7 @@ export function Gallery({ images, title, sold, spin, video, slug }: { images: Ca
           {images.map((im, k) => (
             <li key={im.id}>
               <button type="button" onClick={() => { setMode("photos"); setI(k); }} aria-label={`Photo ${k + 1}`} aria-current={k === i}
-                className={`relative block aspect-[3/2] w-full overflow-hidden border-2 transition-opacity ${k === i ? "border-accent" : "border-transparent opacity-55 hover:opacity-100"} ${sold ? "is-sold" : ""}`}>
+                className={`relative block aspect-[3/2] w-full overflow-hidden border-2 transition-opacity ${k === i ? "border-accent-deep" : "border-transparent opacity-55 hover:opacity-100"} ${sold ? "is-sold" : ""}`}>
                 <Image src={im.url} alt="" fill sizes="140px" className="object-cover" />
               </button>
             </li>
@@ -93,7 +93,7 @@ export function Gallery({ images, title, sold, spin, video, slug }: { images: Ca
         </ul>
       )}
 
-      <dialog ref={box} aria-label={`${title}, photo ${i + 1} of ${n}`} className="m-0 h-dvh max-h-none w-screen max-w-none bg-[#0a0908] p-0 text-paper backdrop:bg-black">
+      <dialog ref={box} aria-label={`${title}, photo ${i + 1} of ${n}`} className="m-0 h-dvh max-h-none w-screen max-w-none bg-ground p-0 text-paper backdrop:bg-ground">
         <div className="relative flex h-full flex-col" onPointerDown={onDown} onPointerUp={onUp}>
           <div className="flex items-center justify-between px-4 py-3">
             <p className="num text-[0.875rem] text-paper-2">{title} · {i + 1} of {n}</p>

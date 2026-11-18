@@ -1,6 +1,6 @@
 # Bravo Motors: demo site
 
-A stock website for an independent UK used car dealer. Buyers browse in a dark, showroom-at-night catalogue. The owner manages stock from his phone.
+A stock website for an independent UK used car dealer. Buyers browse a light, daylight-showroom catalogue. The owner manages stock from his phone.
 
 This is the **demo build**: it runs with no database on 24 seeded cars, so every state is visible straight away (sold, reserved, reduced, scheduled discount, price drop, coming soon, featured).
 

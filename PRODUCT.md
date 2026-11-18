@@ -43,7 +43,7 @@ A single dealer's real stock, shown honestly: sold cars stay visible, price drop
 - Name: Bravo Motors (UK).
 - No logo or colours supplied: wordmark and palette are invented and held in design tokens for a quick swap.
 - Voice: direct and plain, specific to a car dealer. No filler slogans.
-- Binding art direction from the brief: "The dark room" with "The specimen catalogue", and "The pinned poster" for the hero scroll; one deep neutral base and one accent; no purple gradients, gradient text, emoji icons or glass-card rows.
+- Art direction from the brief, since moved to daylight (see DESIGN.md): originally "The dark room" with "The specimen catalogue", and "The pinned poster" for the hero scroll; one deep neutral base and one accent; no purple gradients, gradient text, emoji icons or glass-card rows.
 
 ## Evidence on Hand
 

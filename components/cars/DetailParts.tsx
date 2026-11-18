@@ -50,10 +50,10 @@ export function PanelActions({ car, url, phone, whatsapp, sold, reserved }: { ca
         </button>
       </div>
       <div className="mt-1 flex gap-1 text-[0.875rem]">
-        <button type="button" onClick={() => saved.toggle(car.id)} aria-pressed={isSaved} className={`flex h-10 items-center gap-2 rounded-[2px] px-2 hover:bg-ground-2 ${isSaved ? "text-accent" : "text-paper-2"}`}>
+        <button type="button" onClick={() => saved.toggle(car.id)} aria-pressed={isSaved} className={`flex h-10 items-center gap-2 rounded-[2px] px-2 hover:bg-ground-2 ${isSaved ? "text-accent-deep" : "text-paper-2"}`}>
           <IconHeart size={18} filled={isSaved} /> {isSaved ? "Saved" : "Save"}
         </button>
-        <button type="button" onClick={() => compare.toggle(car.id)} aria-pressed={inCompare} disabled={!inCompare && compare.full} className={`flex h-10 items-center gap-2 rounded-[2px] px-2 hover:bg-ground-2 disabled:opacity-40 ${inCompare ? "text-accent" : "text-paper-2"}`}>
+        <button type="button" onClick={() => compare.toggle(car.id)} aria-pressed={inCompare} disabled={!inCompare && compare.full} className={`flex h-10 items-center gap-2 rounded-[2px] px-2 hover:bg-ground-2 disabled:opacity-40 ${inCompare ? "text-accent-deep" : "text-paper-2"}`}>
           <IconCompare size={18} /> {inCompare ? "In compare" : "Compare"}
         </button>
         <Share url={url} title={title} />
@@ -73,10 +73,10 @@ export function Share({ url, title }: { url: string; title: string }) {
     <div className="relative ms-auto">
       <button type="button" onClick={share} aria-expanded={open} className="flex h-10 items-center gap-2 rounded-[2px] px-2 text-paper-2 hover:bg-ground-2"><IconShare size={18} /> Share</button>
       {open && (
-        <div className="absolute end-0 top-11 z-20 w-56 border border-line bg-ground-2 p-1.5 shadow-[0_12px_32px_rgb(0_0_0/0.5)]">
+        <div className="absolute end-0 top-11 z-20 w-56 border border-line bg-ground-2 p-1.5 shadow-[0_12px_32px_rgb(40_30_15/0.14)]">
           <a href={whatsappLink("", `${title}: ${url}`).replace("wa.me/?", "wa.me/?")} target="_blank" rel="noopener" className="flex h-10 items-center gap-2.5 rounded-[2px] px-2.5 hover:bg-ground-3"><IconWhatsApp size={18} /> Send on WhatsApp</a>
           <button type="button" onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="flex h-10 w-full items-center gap-2.5 rounded-[2px] px-2.5 hover:bg-ground-3">
-            {copied ? <IconCheck size={18} className="text-accent" /> : <IconLink size={18} />} {copied ? "Link copied" : "Copy link"}
+            {copied ? <IconCheck size={18} className="text-accent-deep" /> : <IconLink size={18} />} {copied ? "Link copied" : "Copy link"}
           </button>
         </div>
       )}
@@ -101,8 +101,8 @@ export function PriceHistory({ points, current }: { points: PricePoint[]; curren
   return (
     <figure>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-16 w-full max-w-[17.5rem] overflow-visible" role="img" aria-label={`Price history: from ${formatMoney(pts[0].price)} to ${formatMoney(current)}`}>
-        <path d={d} fill="none" stroke="var(--color-accent)" strokeWidth="1.75" />
-        {pts.map((p, k) => <circle key={k} cx={x(p.at)} cy={y(p.price)} r="2.5" fill={k === pts.length - 1 ? "var(--color-accent)" : "var(--color-paper-2)"} />)}
+        <path d={d} fill="none" stroke="var(--color-accent-deep)" strokeWidth="1.75" />
+        {pts.map((p, k) => <circle key={k} cx={x(p.at)} cy={y(p.price)} r="2.5" fill={k === pts.length - 1 ? "var(--color-accent-deep)" : "var(--color-paper-2)"} />)}
       </svg>
       <figcaption className="num mt-2 space-y-0.5 text-[0.8125rem] text-muted">
         {pts.map((p, k) => <div key={k}>{formatDate(p.at)}: {formatMoney(p.price)}{k === 0 ? " (first advertised)" : ""}</div>)}
@@ -140,7 +140,7 @@ export function FinanceCalculator({ price, initial, representative }: { price: n
       </div>
       <div className="border-t border-line pt-6 md:border-s md:border-t-0 md:ps-10 md:pt-0">
         <p className="text-paper-2">Estimated monthly</p>
-        <p className="display num mt-1 text-[clamp(2.75rem,6vw,4rem)] text-accent" aria-live="polite">{formatMoney(monthly)}</p>
+        <p className="display num mt-1 text-[clamp(2.75rem,6vw,4rem)] text-accent-deep" aria-live="polite">{formatMoney(monthly)}</p>
         <dl className="num mt-5 grid grid-cols-2 border-t border-line text-[0.9375rem]">
           {[["Cash price", formatMoney(p)], ["Deposit", formatMoney(Math.min(deposit, p))], ["Amount of credit", formatMoney(r.borrowed)], ["Term", `${term} months`], ["Interest", formatMoney(r.interest)], ["Total payable", formatMoney(r.totalPayable)]].map(([k, v], i) => (
             <div key={k} className={`border-b border-line py-2.5 ${i % 2 ? "ps-4" : "pe-4"}`}><dt className="spec-label">{k}</dt><dd className="mt-0.5">{v}</dd></div>
@@ -184,7 +184,7 @@ export function TestDrive({ car, hours }: { car: EnquiryCar; hours: ({ open: str
       <div role="radiogroup" aria-label="Time" className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
         {days[day].slots.map((s) => (
           <button key={s} type="button" role="radio" aria-checked={slot === s} onClick={() => setSlot(s)}
-            className={`num h-11 rounded-[2px] border text-[0.9375rem] font-semibold ${slot === s ? "border-accent bg-accent text-accent-ink" : "border-line text-paper-2 hover:border-paper-2"}`}>{s}</button>
+            className={`num h-11 rounded-[2px] border text-[0.9375rem] font-semibold ${slot === s ? "border-accent-deep bg-accent text-accent-ink" : "border-line text-paper-2 hover:border-paper-2"}`}>{s}</button>
         ))}
       </div>
       <button type="button" className="btn-plate mt-4" disabled={!slot} onClick={() => openEnquiry(car, "test_drive", { slot: `${days[day].label} ${slot}` })}>

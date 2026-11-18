@@ -22,7 +22,7 @@ export function Visit({ dealer }: { dealer: Settings["dealer"] }) {
     <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
       <div>
         <p className="flex items-center gap-2.5 text-[1rem]" aria-live="polite">
-          <span className={`size-2.5 rounded-full ${state?.open ? "bg-accent shadow-[0_0_0_4px_rgb(244_196_48/0.18)]" : "bg-muted"}`} />
+          <span className={`size-2.5 rounded-full ${state?.open ? "bg-accent ring-1 ring-accent-deep shadow-[0_0_0_4px_rgb(244_196_48/0.35)]" : "bg-muted"}`} />
           <span className="font-semibold">{state ? state.label : "Opening hours"}</span>
           <span className="text-paper-2">{state?.detail}</span>
         </p>
@@ -34,7 +34,7 @@ export function Visit({ dealer }: { dealer: Settings["dealer"] }) {
           <tbody>
             {hoursRows(dealer.hours).map((r) => (
               <tr key={r.day} className={`border-b border-line ${r.d === today ? "text-paper" : "text-paper-2"}`}>
-                <th scope="row" className="py-2 text-start font-normal">{r.day}{r.d === today && <span className="ms-2 text-[0.75rem] text-accent">Today</span>}</th>
+                <th scope="row" className="py-2 text-start font-normal">{r.day}{r.d === today && <span className="ms-2 text-[0.75rem] text-accent-deep">Today</span>}</th>
                 <td className="py-2 text-end">{r.hours}</td>
               </tr>
             ))}
@@ -51,7 +51,7 @@ export function Visit({ dealer }: { dealer: Settings["dealer"] }) {
           title="Map showing Bravo Motors"
           src={`https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`}
           loading="lazy"
-          className="absolute inset-0 h-full w-full [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.35)_brightness(0.9)_contrast(0.95)]"
+          className="absolute inset-0 h-full w-full [filter:sepia(0.18)_saturate(0.55)_contrast(0.96)]"
         />
         {dealer.isDemo && <p className="absolute bottom-0 start-0 bg-ground/90 px-3 py-1.5 text-[0.75rem] text-paper-2">Demo location</p>}
       </div>

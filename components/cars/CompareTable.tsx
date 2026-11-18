@@ -71,7 +71,7 @@ export function CompareTable({ cars, onRemove }: { cars: CarLite[]; onRemove?: (
                   const v = r[1](c);
                   const isBest = b != null && v === b;
                   return (
-                    <td key={c.id} className={`px-3 py-2.5 align-top ${isBest ? (r[0] === "Price" ? "font-semibold text-accent" : "font-semibold text-paper") : "text-paper-2"}`}>
+                    <td key={c.id} className={`px-3 py-2.5 align-top ${isBest ? (r[0] === "Price" ? "font-semibold text-accent-deep" : "font-semibold text-paper") : "text-paper-2"}`}>
                       {fmt(r[0], v)}
                       {isBest && <span className="sr-only"> (best)</span>}
                     </td>

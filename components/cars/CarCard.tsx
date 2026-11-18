@@ -65,7 +65,7 @@ function Actions({ car, compact }: { car: CarLite; compact?: boolean }) {
         onClick={() => saved.toggle(car.id)}
         aria-pressed={isSaved}
         aria-label={isSaved ? `Remove ${carTitle(car)} from saved` : `Save ${carTitle(car)}`}
-        className={`grid size-10 place-items-center rounded-[2px] transition-colors hover:bg-ground-3 ${isSaved ? "text-accent" : "text-paper-2"}`}
+        className={`grid size-10 place-items-center rounded-[2px] transition-colors hover:bg-ground-3 ${isSaved ? "text-accent-deep" : "text-paper-2"}`}
       >
         <IconHeart filled={isSaved} size={19} />
       </button>
@@ -78,7 +78,7 @@ function Actions({ car, compact }: { car: CarLite; compact?: boolean }) {
       )}
       {!sold && (
         <button type="button" onClick={() => openEnquiry(car)}
-          className="ms-auto h-10 rounded-[2px] px-2.5 text-[0.8125rem] font-semibold text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-accent">
+          className="ms-auto h-10 rounded-[2px] px-2.5 text-[0.8125rem] font-semibold text-paper underline decoration-paper/30 underline-offset-4 hover:decoration-accent-deep">
           Enquire
         </button>
       )}
@@ -149,7 +149,7 @@ export function CarCard({ car, variant = "grid", priority = false, now }: { car:
         <Price car={car} size="md" showMonthly={false} now={now} />
       </div>
       <h3 className="display-narrow mt-3 text-[1.1875rem] leading-tight">
-        <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent">
+        <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-accent-deep">
           {carTitle(car)}
         </Link>
       </h3>

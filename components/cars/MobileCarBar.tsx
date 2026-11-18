@@ -6,7 +6,7 @@ import { openEnquiry, type EnquiryCar } from "@/components/site/events";
 export function MobileCarBar({ price, sold, car, whatsapp }: { price: string; sold: boolean; car: EnquiryCar; whatsapp: string }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line bg-ground/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md lg:hidden">
-      <p className={`display-narrow num me-auto text-xl ${sold ? "text-muted" : "text-accent"}`} style={{ fontStretch: "110%" }}>{price}</p>
+      <p className={`display-narrow num me-auto text-xl ${sold ? "text-muted" : "text-accent-deep"}`} style={{ fontStretch: "110%" }}>{price}</p>
       {sold ? (
         <button type="button" className="btn-plate min-h-12 px-4 text-[0.875rem]" onClick={() => openEnquiry(car, "similar")}>Find me a similar car</button>
       ) : (

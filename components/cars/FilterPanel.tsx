@@ -9,7 +9,7 @@ import { IconChevron } from "@/components/ui/icons";
 type Set = (f: Filters) => void;
 
 const SWATCH: Record<string, string> = {
-  black: "#1e1f22", white: "#e6e3dc", grey: "#6b6e72", silver: "#b4b8bd", blue: "#2c4f86", red: "#a3242a", green: "#2f5a40", orange: "#d06a22",
+  black: "#1e1f22", white: "#f8f7f3", grey: "#6b6e72", silver: "#b4b8bd", blue: "#2c4f86", red: "#a3242a", green: "#2f5a40", orange: "#d06a22",
 };
 
 function Group({ title, children, open: initial = true, count }: { title: string; children: ReactNode; open?: boolean; count?: number }) {
@@ -105,7 +105,7 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
       <label className="flex min-h-12 cursor-pointer items-center justify-between border-y border-line py-2 font-semibold">
         VAT qualifying only
         <input type="checkbox" role="switch" className="peer sr-only" checked={f.vat} onChange={() => set({ ...f, vat: !f.vat })} />
-        <span aria-hidden className="relative h-6 w-11 rounded-full bg-ground-3 ring-1 ring-line transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-paper-2 after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-checked:after:bg-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent rtl:peer-checked:after:-translate-x-5" />
+        <span aria-hidden className="relative h-6 w-11 rounded-full bg-ground-3 ring-1 ring-line transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-paper-2 after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-checked:after:bg-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-accent-deep rtl:peer-checked:after:-translate-x-5" />
       </label>
 
       <Group title="Make and model" count={f.make.length + f.model.length}>

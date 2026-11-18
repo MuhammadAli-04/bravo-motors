@@ -66,11 +66,11 @@ export function LeadForm({
       </div>
       {children}
       {Object.keys(fieldErrors).length > 0 && (
-        <ul className="mt-3 space-y-1 text-[0.875rem] text-[#f08a78]">
+        <ul className="mt-3 space-y-1 text-[0.875rem] text-alert">
           {Object.entries(fieldErrors).map(([k, v]) => <li key={k}>{v}</li>)}
         </ul>
       )}
-      {error && !Object.keys(fieldErrors).length && <p role="alert" className="mt-3 text-[0.875rem] text-[#f08a78]">{error}</p>}
+      {error && !Object.keys(fieldErrors).length && <p role="alert" className="mt-3 text-[0.875rem] text-alert">{error}</p>}
       <button type="submit" disabled={state === "sending"} className={`btn-plate mt-4 ${compact ? "" : "w-full sm:w-auto"}`}>
         {state === "sending" ? "Sending…" : submitLabel}
       </button>

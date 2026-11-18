@@ -22,7 +22,7 @@ export function SectionHead({ title, note, href, linkLabel, id }: { title: strin
         {note && <p className="mt-3 text-[1rem] text-paper-2">{note}</p>}
       </div>
       {href && (
-        <Link href={href} className="group inline-flex items-center gap-2 pb-1 text-[0.9375rem] font-semibold text-paper hover:text-accent">
+        <Link href={href} className="group inline-flex items-center gap-2 pb-1 text-[0.9375rem] font-semibold text-paper hover:text-accent-deep">
           {linkLabel} <IconArrow size={17} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
@@ -112,7 +112,7 @@ export function JustLanded({ cars }: { cars: CarLite[] }) {
         ))}
         <Link href="/cars?c=just-landed" className="group flex w-[60vw] max-w-[18rem] shrink-0 snap-start flex-col justify-end border-s border-line ps-6 pb-24">
           <span className="display text-3xl">All new stock</span>
-          <span className="mt-3 inline-flex items-center gap-2 text-paper-2 group-hover:text-accent">Browse <IconArrow size={18} /></span>
+          <span className="mt-3 inline-flex items-center gap-2 text-paper-2 group-hover:text-accent-deep">Browse <IconArrow size={18} /></span>
         </Link>
       </div>
     </div>
@@ -169,7 +169,7 @@ export function Featured({ cars }: { cars: CarLite[] }) {
         <div role="tablist" aria-label="Featured cars" className="mt-auto flex gap-2 pb-2 pt-8">
           {cars.map((c, k) => (
             <button key={c.id} role="tab" aria-selected={k === i} aria-label={carTitle(c)} onClick={() => setI(k)}
-              className={`relative h-14 flex-1 overflow-hidden border transition-colors ${k === i ? "border-accent" : "border-line opacity-60 hover:opacity-100"}`}>
+              className={`relative h-14 flex-1 overflow-hidden border transition-colors ${k === i ? "border-accent-deep" : "border-line opacity-60 hover:opacity-100"}`}>
               <Image src={c.images[0]?.url ?? ""} alt="" fill sizes="120px" className="object-cover" />
             </button>
           ))}
@@ -199,8 +199,8 @@ export function PriceDrops({ cars }: { cars: CarLite[] }) {
             </div>
             <div className="num col-span-2 flex items-baseline justify-between gap-5 sm:col-span-1 sm:block sm:text-end">
               <s className="text-[0.9375rem] text-muted">{dp.was ? formatMoney(dp.was) : ""}</s>
-              <div className="display-narrow text-2xl text-accent" style={{ fontStretch: "110%" }}>{formatMoney(dp.price)}</div>
-              <div className="text-[0.8125rem] font-semibold text-accent">You save {formatMoney(dp.saving)}</div>
+              <div className="display-narrow text-2xl text-accent-deep" style={{ fontStretch: "110%" }}>{formatMoney(dp.price)}</div>
+              <div className="text-[0.8125rem] font-semibold text-accent-deep">You save {formatMoney(dp.saving)}</div>
             </div>
           </li>
         );

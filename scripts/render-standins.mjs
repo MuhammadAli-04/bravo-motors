@@ -3,14 +3,18 @@
  *   public/stock/<slug>/{1,2,3}.webp   side profile, detail, reverse profile
  *   public/hero/{d,m}/NN.webp           the "headlights" sequence (desktop 16:10, mobile 9:16)
  *
+ * Daylight studio: warm paper cyclorama, soft contact shadows. The hero car resolves out of
+ * daylight haze while its lights come up, so the sequence reads on the light site.
+ *
  * Provenance: authored procedurally by this script (SVG → sharp). No third-party imagery.
  * Usage: node scripts/render-standins.mjs [--only-hero] [--only-stock]
  */
 import sharp from "sharp";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
 
 /* ── colour helpers ─────────────────────────────────────────────────────── */
@@ -171,20 +175,20 @@ function carSide({ body: bodyType, colour, id }) {
 }
 
 function studio({ inner, view = "0 0 1600 1067", warm = 0, mirror = false, dim = 1 }) {
-  const glow = mix("#2c2824", "#3a2d20", warm);
+  const glow = mix("#ffffff", "#fbf1e1", warm);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067" viewBox="${view}">
   <defs>
     <radialGradient id="room" cx="800" cy="430" r="980" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="${glow}"/>
-      <stop offset=".55" stop-color="#151310"/>
-      <stop offset="1" stop-color="#090807"/>
+      <stop offset=".55" stop-color="#efeae1"/>
+      <stop offset="1" stop-color="#dcd5c9"/>
     </radialGradient>
     <linearGradient id="floor" x1="0" y1="840" x2="0" y2="1067" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1d1a17"/>
-      <stop offset="1" stop-color="#0a0908"/>
+      <stop offset="0" stop-color="#e7e1d6"/>
+      <stop offset="1" stop-color="#d6cfc2"/>
     </linearGradient>
     <linearGradient id="fade" x1="0" y1="840" x2="0" y2="1067" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="0" stop-color="#fff" stop-opacity=".13"/>
       <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <mask id="refl"><rect x="0" y="840" width="1600" height="300" fill="url(#fade)"/></mask>
@@ -193,11 +197,10 @@ function studio({ inner, view = "0 0 1600 1067", warm = 0, mirror = false, dim =
   </defs>
   <rect x="-400" y="-400" width="2400" height="1900" fill="url(#room)"/>
   <rect x="-400" y="840" width="2400" height="700" fill="url(#floor)"/>
-  <ellipse cx="800" cy="842" rx="720" ry="60" fill="#3d362e" opacity=".55" filter="url(#blur40)"/>
-  <rect x="-400" y="300" width="2400" height="2" fill="#fff" opacity=".015"/>
+  <ellipse cx="800" cy="842" rx="720" ry="60" fill="#fffdf8" opacity=".7" filter="url(#blur40)"/>
   <g ${mirror ? 'transform="translate(1600,0) scale(-1,1)"' : ""} ${dim < 1 ? `opacity="${dim}"` : ""}>
     <g mask="url(#refl)"><g transform="translate(0,1680) scale(1,-1)">${inner}</g></g>
-    <ellipse cx="800" cy="842" rx="560" ry="16" fill="#000" opacity=".8" filter="url(#soft)"/>
+    <ellipse cx="800" cy="842" rx="560" ry="16" fill="#1a1510" opacity=".55" filter="url(#soft)"/>
     ${inner}
   </g>
 </svg>`;
@@ -210,7 +213,7 @@ const smooth = (a, b, t) => { const x = ease((t - a) / (b - a)); return x * x * 
 function heroFrame(t, portrait) {
   const W = portrait ? 900 : 1600, H = portrait ? 1600 : 1000;
   const view = portrait ? "250 -40 1100 1956" : "0 70 1600 1000";
-  const ambient = 0.12 + 0.5 * smooth(0.05, 0.95, t);
+  const ambient = 0.1 + 0.86 * smooth(0.05, 0.95, t);
   const drl = smooth(0.12, 0.22, t);
   let beam = smooth(0.32, 0.62, t);
   if (t > 0.36 && t < 0.4) beam *= 0.35; // ignition flicker
@@ -235,7 +238,7 @@ function heroFrame(t, portrait) {
     ${[640, 660, 680, 700].map((y) => `<rect x="650" y="${y}" width="300" height="5" rx="2" fill="#2b2c2f"/>`).join("")}
     <rect x="560" y="742" width="480" height="40" rx="10" fill="#0c0c0d"/>
     <rect x="700" y="732" width="200" height="44" rx="3" fill="#ebe6da"/>
-    <text x="800" y="764" text-anchor="middle" font-family="DejaVu Sans Condensed, DejaVu Sans, sans-serif" font-weight="700" font-size="30" letter-spacing="3" fill="#15120c">BR4 VO</text>
+    <text x="800" y="764" text-anchor="middle" font-family="DejaVu Sans Condensed, DejaVu Sans, Arial, Helvetica, sans-serif" font-weight="700" font-size="30" letter-spacing="3" fill="#15120c">BR4 VO</text>
     <path d="M344 598 L566 618 L558 650 L356 636 Z" fill="#141516"/>
     <path d="M1256 598 L1034 618 L1042 650 L1244 636 Z" fill="#141516"/>
     <path d="M352 604 L560 622" stroke="#f6f1e6" stroke-width="5" stroke-linecap="round" opacity="${(0.12 + 0.88 * drl).toFixed(3)}"/>
@@ -250,7 +253,7 @@ function heroFrame(t, portrait) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${view}">
   <defs>
     <radialGradient id="hroom" cx="800" cy="520" r="900" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2a2622"/><stop offset=".6" stop-color="#14120f"/><stop offset="1" stop-color="#080706"/>
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ece6dc"/><stop offset="1" stop-color="#d8d1c4"/>
     </radialGradient>
     <linearGradient id="hbody" x1="0" y1="522" x2="0" y2="812" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="${lighten(paint, 0.3)}"/><stop offset=".25" stop-color="${paint}"/><stop offset="1" stop-color="${darken(paint, 0.6)}"/>
@@ -267,14 +270,14 @@ function heroFrame(t, portrait) {
     </radialGradient>
     <filter id="hsoft" x="-50%" y="-500%" width="200%" height="1100%"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="hblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
-    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .045 0"/></filter>
   </defs>
   <rect x="-500" y="-500" width="2600" height="3000" fill="url(#hroom)"/>
-  <rect x="-500" y="${862 + dy}" width="2600" height="1600" fill="#0d0c0a"/>
-  <ellipse cx="800" cy="${866 + dy}" rx="${520 * s}" ry="22" fill="#000" opacity=".9" filter="url(#hblur)"/>
+  <rect x="-500" y="${862 + dy}" width="2600" height="1600" fill="#e2dbcf"/>
+  <ellipse cx="800" cy="${866 + dy}" rx="${520 * s}" ry="22" fill="#1a1510" opacity=".5" filter="url(#hblur)"/>
   <ellipse cx="800" cy="${960 + dy}" rx="${700}" ry="${170}" fill="url(#hpool)" opacity="${beam.toFixed(3)}"/>
   ${car}
-  <rect x="-500" y="-500" width="2600" height="3000" fill="#050403" opacity="${(0.92 * (1 - ambient)).toFixed(3)}"/>
+  <rect x="-500" y="-500" width="2600" height="3000" fill="#f3efe7" opacity="${(0.95 * (1 - ambient)).toFixed(3)}"/>
   ${glow(800 - 330 * s)}${glow(800 + 330 * s)}
   <rect x="-500" y="-500" width="2600" height="3000" filter="url(#grain)"/>
 </svg>`;
@@ -330,8 +333,8 @@ async function renderSilhouettes() {
     const body = roundedPath(P.body.map(tx), 26);
     const glass = P.open ? roundedPath(P.glass.map(tx), 6) : roundedPath(P.glass.map(tx), 12);
     const r = P.r * 0.85;
-    const wheels = P.wheels.map((f) => X0 + f * L).map((cx) => `<circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${(r * 1.14).toFixed(1)}" fill="var(--bg,#13110f)"/><circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${r.toFixed(1)}" fill="currentColor"/><circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${(r * 0.55).toFixed(1)}" fill="var(--bg,#13110f)"/>`).join("");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 1200 470" fill="currentColor"><path d="${body}"/><path d="${glass}" fill="var(--bg,#13110f)" opacity=".85"/>${wheels}</svg>`;
+    const wheels = P.wheels.map((f) => X0 + f * L).map((cx) => `<circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${(r * 1.14).toFixed(1)}" fill="var(--bg,#f3efe7)"/><circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${r.toFixed(1)}" fill="currentColor"/><circle cx="${cx.toFixed(1)}" cy="${G - r}" r="${(r * 0.55).toFixed(1)}" fill="var(--bg,#f3efe7)"/>`).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 60 1200 470" fill="currentColor"><path d="${body}"/><path d="${glass}" fill="var(--bg,#f3efe7)" opacity=".85"/>${wheels}</svg>`;
     await writeFile(path.join(dir, `${name}.svg`), svg);
   }
   console.log("silhouettes written");
