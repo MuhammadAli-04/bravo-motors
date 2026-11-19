@@ -61,7 +61,8 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    /* "only" stops phone browsers (Chrome Android, Samsung Internet) force-darkening the page. */
+    color-scheme: only light;
     background: var(--color-ground);
     color: var(--color-paper);
     -webkit-text-size-adjust: 100%;
@@ -103,7 +104,8 @@
   ::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 10px; border: 2px solid var(--color-ground); }
 
   .admin {
-    color-scheme: light;
+    /* "only" stops phone browsers (Chrome Android, Samsung Internet) force-darkening the page. */
+    color-scheme: only light;
     background: var(--color-day);
     color: var(--color-ink);
     scrollbar-color: var(--color-day-line) var(--color-day);
