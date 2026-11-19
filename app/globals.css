@@ -69,7 +69,8 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    /* "only" stops phone browsers (Chrome Android, Samsung Internet) force-darkening the page. */
+    color-scheme: only light;
     background: var(--color-bg);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
