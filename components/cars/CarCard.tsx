@@ -12,7 +12,8 @@ import { IconCamera, IconChevronLeft, IconChevronRight, IconHeart } from "@/comp
 import { Price } from "./Price";
 import { siteConfig } from "@/site.config";
 
-export type CardVariant = "grid" | "list" | "scroller";
+/** grid: the stock page. tile: a grid card without compare or tags (home). scroller: fixed width, for a sideways row. */
+export type CardVariant = "grid" | "list" | "scroller" | "tile";
 
 const TAG_LABELS: Record<string, string> = {
   "one-owner": "One owner", "full-service-history": "Full service history", "low-mileage": "Low mileage",
@@ -142,11 +143,12 @@ export function CarCard({ car, variant = "grid", priority = false, now }: { car:
     );
   }
 
+  const plain = variant === "scroller" || variant === "tile";
   return (
     <article className={`card card-hover group/card relative flex flex-col ${variant === "scroller" ? "w-[80vw] max-w-[22rem] shrink-0 sm:w-[21rem]" : "h-full"}`}>
       <div className="relative z-10">
         <PhotoSwiper car={car} priority={priority}
-          sizes={variant === "scroller" ? "(min-width: 640px) 336px, 80vw" : "(min-width: 1280px) 400px, (min-width: 640px) 45vw, 100vw"} />
+          sizes={variant === "scroller" ? "(min-width: 640px) 336px, 80vw" : variant === "tile" ? "(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 45vw, 100vw" : "(min-width: 1280px) 400px, (min-width: 640px) 45vw, 100vw"} />
         <div className="absolute start-3 top-3 z-10 flex gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>
         <SaveButton car={car} className="absolute end-3 top-3 z-20" />
       </div>
@@ -160,9 +162,9 @@ export function CarCard({ car, variant = "grid", priority = false, now }: { car:
         <div className="mt-3"><Facts car={car} /></div>
         <div className="mt-4 flex flex-1 items-end justify-between gap-3">
           <Price car={car} size="md" now={now} />
-          {variant !== "scroller" && <CompareToggle car={car} />}
+          {!plain && <CompareToggle car={car} />}
         </div>
-        {variant !== "scroller" && tags.length > 0 && <p className="mt-3 border-t border-line pt-3 text-[0.8125rem] text-muted">{tags.join(" · ")}</p>}
+        {!plain && tags.length > 0 && <p className="mt-3 border-t border-line pt-3 text-[0.8125rem] text-muted">{tags.join(" · ")}</p>}
       </div>
     </article>
   );

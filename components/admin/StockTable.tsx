@@ -2,16 +2,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
-import { bulk, setStatus, toggleDiscount, toggleFeatured, undoLast } from "@/app/admin/actions";
+import { bulk, setPublished, setStatus, toggleDiscount, toggleFeatured, undoLast } from "@/app/admin/actions";
 import { carTitle, formatMoney, formatNumber, plateNo, daysSince } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
-import { LABELS, type Car } from "@/lib/types";
+import type { Car } from "@/lib/types";
 import { IconSearch, IconPlus, IconClose } from "@/components/ui/icons";
 
 type Row = Pick<Car, "id" | "slug" | "stock_no" | "make" | "model" | "variant" | "year" | "mileage" | "price" | "was_price" | "status" | "featured" | "published" | "added_at" | "view_count" | "save_count" | "price_reduced_at" | "price_history" | "discount_starts_at" | "discount_ends_at" | "sold_at" | "pinned_new"> & { image: string | null };
 type Patch = { id: string; patch: Partial<Row> };
 
-const FILTERS = [["all", "All"], ["available", "Available"], ["reserved", "Reserved"], ["sold", "Sold"], ["coming_soon", "Coming soon"], ["draft", "Drafts"]] as const;
+const FILTERS = [["all", "All"], ["available", "Available"], ["reserved", "Reserved"], ["sold", "Sold"], ["coming_soon", "Coming soon"], ["hidden", "Hidden"]] as const;
 
 export function StockTable({ rows }: { rows: Row[] }) {
   const [opt, apply] = useOptimistic(rows, (s: Row[], p: Patch) => s.map((r) => (r.id === p.id ? { ...r, ...p.patch } : r)));
@@ -22,13 +22,21 @@ export function StockTable({ rows }: { rows: Row[] }) {
   const [toast, setToast] = useState<string | null>(null);
 
   const list = useMemo(() => opt.filter((r) => {
-    if (filter === "draft" ? r.published : filter !== "all" && r.status !== filter) return false;
+    // Status filters list only cars on the site; hidden cars have their own filter.
+    if (filter === "hidden" ? r.published : filter !== "all" && (r.status !== filter || !r.published)) return false;
     const w = q.toLowerCase().trim();
     return !w || `${r.year} ${r.make} ${r.model} ${r.variant} ${plateNo(r.stock_no)}`.toLowerCase().includes(w);
   }), [opt, q, filter]);
 
-  const act = (id: string, patch: Partial<Row>, run: () => Promise<unknown>, label: string) =>
-    start(async () => { apply({ id, patch }); await run(); setToast(label); });
+  const act = (r: Row, patch: Partial<Row>, run: () => Promise<unknown>, label: string) =>
+    start(async () => { apply({ id: r.id, patch }); await run(); setToast(r.published ? `${label}. Live on the site now.` : `${label}. The car is hidden, so the site doesn't show it.`); });
+
+  const toggleShown = (r: Row) => start(async () => {
+    const show = !r.published;
+    apply({ id: r.id, patch: { published: show } });
+    const res = await setPublished(r.id, show);
+    setToast(res.error ?? (show ? `${r.model} is now on the site` : `${r.model} hidden from the site`));
+  });
 
   return (
     <div>
@@ -42,7 +50,7 @@ export function StockTable({ rows }: { rows: Row[] }) {
       </div>
       <div role="tablist" aria-label="Filter stock" className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 no-scrollbar">
         {FILTERS.map(([k, l]) => {
-          const n = k === "all" ? opt.length : k === "draft" ? opt.filter((r) => !r.published).length : opt.filter((r) => r.status === k).length;
+          const n = k === "all" ? opt.length : k === "hidden" ? opt.filter((r) => !r.published).length : opt.filter((r) => r.published && r.status === k).length;
           return (
             <button key={k} role="tab" aria-selected={filter === k} onClick={() => setFilter(k)}
               className="pill num min-h-9 shrink-0 px-3.5" aria-pressed={filter === k}>
@@ -58,7 +66,7 @@ export function StockTable({ rows }: { rows: Row[] }) {
           {([["sold", "Mark sold"], ["discount", "5% off"], ["feature", "Feature"], ["delete", "Delete"]] as const).map(([a, l]) => (
             <button key={a} disabled={pending} onClick={() => {
               if (a === "delete" && !confirm(`Delete ${sel.length} car(s)? This can't be undone.`)) return;
-              start(async () => { await bulk(sel, a); setSel([]); setToast(`${l}: ${sel.length} car${sel.length > 1 ? "s" : ""}`); });
+              start(async () => { await bulk(sel, a); setSel([]); setToast(`${l}: ${sel.length} car${sel.length > 1 ? "s" : ""}. Live on the site now.`); });
             }} className={`h-9 rounded-lg px-3 text-[0.8125rem] font-semibold ${a === "delete" ? "bg-danger text-white" : "bg-bg text-ink"}`}>{l}</button>
           ))}
           <button onClick={() => setSel([])} className="grid size-9 place-items-center" aria-label="Clear selection"><IconClose size={16} /></button>
@@ -69,7 +77,7 @@ export function StockTable({ rows }: { rows: Row[] }) {
         {list.map((r) => {
           const dp = displayPrice(r);
           const sold = r.status === "sold";
-          const setTo = (st: Row["status"]) => act(r.id, { status: st }, () => setStatus(r.id, st), st === "sold" ? `${r.model} marked sold` : st === "reserved" ? `${r.model} reserved` : `${r.model} back on sale`);
+          const setTo = (st: Row["status"]) => act(r, { status: st }, () => setStatus(r.id, st), st === "sold" ? `${r.model} marked sold` : st === "reserved" ? `${r.model} reserved` : `${r.model} back on sale`);
           const statusOpts: [Row["status"], string][] = [["available", "Available"], ["reserved", "Reserved"], ["sold", "Sold"]];
           return (
             <li key={r.id} className={`rounded-2xl border border-line bg-bg p-3 md:p-3.5 ${!r.published ? "opacity-70" : ""}`}>
@@ -79,8 +87,11 @@ export function StockTable({ rows }: { rows: Row[] }) {
                   {r.image && <Image src={r.image} alt="" fill sizes="96px" className="object-cover" />}
                 </Link>
                 <div className="min-w-0">
-                  <Link href={`/admin/cars/${r.id}`} className="block truncate font-semibold hover:underline">{carTitle(r)}</Link>
-                  <p className="num truncate text-[0.8125rem] text-ink-2">Ref {plateNo(r.stock_no)} · {formatNumber(r.mileage)} mi · {daysSince(r.added_at)}d in stock{!r.published ? " · Draft" : ""}</p>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Link href={`/admin/cars/${r.id}`} className="truncate font-semibold hover:underline">{carTitle(r)}</Link>
+                    {!r.published && <span className="shrink-0 rounded-full bg-ink px-2 py-0.5 text-[0.6875rem] font-semibold text-white">Hidden</span>}
+                  </div>
+                  <p className="num truncate text-[0.8125rem] text-ink-2">Ref {plateNo(r.stock_no)} · {formatNumber(r.mileage)} mi · {daysSince(r.added_at)}d in stock</p>
                   <p className="num mt-0.5 text-[0.9375rem] font-bold">{formatMoney(dp.price)}{dp.was && <s className="ms-2 text-[0.8125rem] font-normal text-ink-2">{formatMoney(dp.was)}</s>}</p>
                 </div>
                 <div className="col-span-3 flex flex-wrap items-center gap-2 md:col-span-1 md:flex-nowrap">
@@ -91,10 +102,12 @@ export function StockTable({ rows }: { rows: Row[] }) {
                         className={`min-h-9 px-2 text-[0.8125rem] ${r.status === st ? (st === "sold" ? "!bg-ink !text-white" : st === "reserved" ? "!bg-warning-soft !text-warning" : "!text-success") : ""}`}>{l}</button>
                     ))}
                   </div>
-                  <button type="button" aria-pressed={r.featured} onClick={() => act(r.id, { featured: !r.featured }, () => toggleFeatured(r.id, !r.featured), `${r.model} ${r.featured ? "unfeatured" : "featured"}`)}
+                  <button type="button" aria-pressed={r.featured} onClick={() => act(r, { featured: !r.featured }, () => toggleFeatured(r.id, !r.featured), `${r.model} ${r.featured ? "unfeatured" : "featured"}`)}
                     className={`pill min-h-9 px-3 text-[0.8125rem] ${r.featured ? "" : ""}`}>Featured</button>
-                  <button type="button" aria-pressed={!!r.was_price} onClick={() => act(r.id, r.was_price ? { price: r.was_price, was_price: null } : { was_price: r.price, price: Math.round(r.price * 0.95) }, () => toggleDiscount(r.id), r.was_price ? `${r.model} discount removed` : `${r.model} reduced 5%`)}
+                  <button type="button" aria-pressed={!!r.was_price} onClick={() => act(r, r.was_price ? { price: r.was_price, was_price: null } : { was_price: r.price, price: Math.round(r.price * 0.95) }, () => toggleDiscount(r.id), r.was_price ? `${r.model} discount removed` : `${r.model} reduced 5%`)}
                     className={`pill min-h-9 px-3 text-[0.8125rem] ${r.was_price ? "!bg-danger !text-white" : ""}`}>{r.was_price ? "Reduced" : "Reduce 5%"}</button>
+                  <button type="button" disabled={pending} onClick={() => toggleShown(r)} aria-label={`${r.published ? "Hide" : "Show"} ${carTitle(r)} ${r.published ? "from" : "on"} the website`}
+                    className={`pill min-h-9 px-3 text-[0.8125rem] ${r.published ? "" : "!border-brand !bg-brand !text-white"}`}>{r.published ? "Hide" : "Show on site"}</button>
                 </div>
               </div>
             </li>
@@ -105,12 +118,12 @@ export function StockTable({ rows }: { rows: Row[] }) {
 
       {toast && (
         <div role="status" className="fixed inset-x-3 bottom-20 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-[var(--shadow-overlay)] md:bottom-6">
-          <span className="me-auto text-[0.9375rem]">{toast}. Live on the site now.</span>
+          <span className="me-auto text-[0.9375rem]">{toast}</span>
           <button className="rounded-lg bg-white/15 px-3 py-1.5 font-semibold hover:bg-white/25" onClick={() => start(async () => { const u = await undoLast(); setToast(u ? "Undone" : "Nothing to undo"); })}>Undo</button>
           <button onClick={() => setToast(null)} aria-label="Dismiss" className="grid size-8 place-items-center"><IconClose size={16} /></button>
         </div>
       )}
-      <p className="mt-6 text-[0.8125rem] text-ink-2">{LABELS.availability.available} cars show on the site. Sold cars stay in the listing for 30 days, then move to Recently sold.</p>
+      <p className="mt-6 text-[0.8125rem] text-ink-2">Every car shows on the site unless it&apos;s hidden. Use Hide to take a car off the site without deleting it. Sold cars stay in the listing for 30 days, then move to Recently sold.</p>
     </div>
   );
 }

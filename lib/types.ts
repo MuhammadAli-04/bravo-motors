@@ -129,6 +129,8 @@ export interface Lead {
   /** Kind-specific payload: slot, registration, mileage, saved search… */
   meta: Record<string, unknown>;
   created_at: string;
+  /** Photos the customer attached (sell form). Viewable URLs, short-lived when stored privately. */
+  photos?: string[];
 }
 
 export interface AuditEntry {

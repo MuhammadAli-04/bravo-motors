@@ -14,7 +14,8 @@ import { LABELS } from "@/lib/types";
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [{ cars, archived }, settings] = await Promise.all([getListing(), repo.getSettings()]);
   const all = [...cars, ...archived.filter((a) => !cars.some((c) => c.id === a.id))];
-  const palette: PaletteCar[] = all.map((c) => ({
+  // Search lists only cars that can be bought: Available, Reserved and Coming soon. Never Sold.
+  const palette: PaletteCar[] = cars.filter((c) => c.status !== "sold").map((c) => ({
     id: c.id, slug: c.slug, title: carTitle(c), variant: c.variant, price: displayPrice(c).price, stock_no: c.stock_no,
     status: c.status, image: c.images[0]?.url ?? null, keywords: `${LABELS.body[c.body]} ${LABELS.fuel[c.fuel]} ${c.colour} ${c.transmission}`,
   }));

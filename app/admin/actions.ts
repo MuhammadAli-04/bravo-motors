@@ -6,7 +6,7 @@ import sharp from "sharp";
 import Papa from "papaparse";
 import { z } from "zod";
 import { repo } from "@/lib/data";
-import { ADMIN_COOKIE, DEMO_PASSCODE, requireActor, sessionValue } from "@/lib/auth";
+import { ADMIN_COOKIE, checkLogin, requireActor, sessionValue } from "@/lib/auth";
 import { slugify } from "@/lib/format";
 import { AVAILABILITY, BODIES, DRIVETRAINS, FUELS, TRANSMISSIONS, type Car, type CarImage, type LeadStatus } from "@/lib/types";
 import type { CarPatch } from "@/lib/data/repo";
@@ -17,7 +17,7 @@ export async function login(_: unknown, fd: FormData) {
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   const code = String(fd.get("passcode") ?? "");
   if (!email.includes("@")) return { error: "Enter your email address." };
-  if (code !== DEMO_PASSCODE) return { error: "That passcode is wrong. In the demo it is bravo-demo." };
+  if (!checkLogin(email, code)) return { error: "That email or passcode is wrong." };
   (await cookies()).set(ADMIN_COOKIE, sessionValue(email, "owner"), { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 30 });
   redirect("/admin");
 }
@@ -38,6 +38,19 @@ export async function toggleFeatured(id: string, featured: boolean) {
   const actor = await requireActor();
   await repo.updateCar(id, { featured }, actor);
   refresh();
+}
+
+/** Show or hide a car on the public site. A car can't go live without a price. */
+export async function setPublished(id: string, published: boolean): Promise<{ error?: string }> {
+  const actor = await requireActor();
+  if (published) {
+    const car = await repo.getCarById(id);
+    if (!car) return { error: "That car no longer exists." };
+    if (car.price < 1) return { error: `Add a price to the ${car.model} before showing it on the site` };
+  }
+  await repo.updateCar(id, { published }, actor);
+  refresh();
+  return {};
 }
 
 /** Discount: sets was_price to the current price and lowers price by pct. Toggling again removes it. */

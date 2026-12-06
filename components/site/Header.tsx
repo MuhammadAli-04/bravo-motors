@@ -14,7 +14,8 @@ const NAV = [
   { href: "/sell", label: "Sell your car" },
   { href: "/finance", label: "Finance" },
   { href: "/sold", label: "Recently sold" },
-  { href: "/#visit", label: "Visit us" },
+  { href: "/visit", label: "Visit us" },
+  { href: "/contact", label: "Contact" },
 ].filter((n) => siteConfig.finance.enabled || n.href !== "/finance");
 
 export function Header({ stockCount, phone }: { stockCount: number; phone: string }) {

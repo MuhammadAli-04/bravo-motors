@@ -7,6 +7,9 @@ export type CarInput = Omit<
 
 export type CarPatch = Partial<Omit<Car, "id" | "stock_no" | "price_history" | "view_count" | "save_count">>;
 
+/** A file already checked and re-encoded on the server, ready to store. */
+export type Upload = { name: string; data: Buffer; contentType: string };
+
 export interface Repo {
   readonly mode: "demo" | "supabase";
   listCars(opts?: { includeUnpublished?: boolean }): Promise<Car[]>;
@@ -19,7 +22,8 @@ export interface Repo {
   upsertTag(tag: Tag): Promise<void>;
   getSettings(): Promise<Settings>;
   saveSettings(s: Settings, actor: Actor): Promise<void>;
-  createLead(lead: Omit<Lead, "id" | "created_at" | "status">): Promise<Lead>;
+  /** Stores a lead; photos (sell form) are kept privately and linked to it. */
+  createLead(lead: Omit<Lead, "id" | "created_at" | "status" | "photos">, photos?: Upload[]): Promise<Lead>;
   listLeads(): Promise<Lead[]>;
   setLeadStatus(id: string, status: LeadStatus, actor: Actor): Promise<void>;
   listAudit(limit?: number): Promise<AuditEntry[]>;

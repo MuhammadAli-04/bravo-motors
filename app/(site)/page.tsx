@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getListing, repo } from "@/lib/data";
-import { displayPrice, isForSale, isJustLanded } from "@/lib/status";
+import { displayPrice, isForSale } from "@/lib/status";
 import { sortCars, type CarLite } from "@/lib/filters";
 import { siteConfig } from "@/site.config";
 import { HeroStage } from "@/components/home/HeroStage";
@@ -9,6 +9,9 @@ import { BodyTiles, PriceDrops, SectionHead, SoldRow } from "@/components/home/S
 import { FinanceTeaser } from "@/components/home/Interactive";
 import { typicalPrice } from "@/lib/finance";
 import { Visit } from "@/components/home/Visit";
+import { CarCard } from "@/components/cars/CarCard";
+import { ContactForm, ContactMethods } from "@/components/site/ContactBlock";
+import { PhotoPicker } from "@/components/site/SellFields";
 import { LeadForm } from "@/components/site/LeadForm";
 import { IconAward, IconClipboard, IconShield, IconStar, IconSwap } from "@/components/ui/icons";
 
@@ -37,8 +40,10 @@ export default async function Home() {
   const now = Date.now();
   const forSale = cars.filter(isForSale);
   const hero = forSale.find((c) => c.featured && c.status === "available" && c.images.length) ?? forSale[0];
-  const newest = sortCars(forSale.filter((c) => c.id !== hero.id && isJustLanded(c, now) && c.images.length), "newest");
-  const rail: CarLite[] = [hero, ...newest].slice(0, 8);
+  // The hero car is already on screen, so the grid starts with the next newest: 8 fill two rows of four.
+  // With only one car in stock, it shows in the grid too rather than leaving the grid empty.
+  const rest = forSale.filter((c) => c.id !== hero?.id && c.images.length);
+  const arrived: CarLite[] = sortCars(rest.length ? rest : forSale, "newest").slice(0, 8);
   const drops = sortCars(forSale.filter((c) => displayPrice(c, now).kind && c.status === "available"), "reduced").slice(0, 3);
   const sold = [...archived].sort((a, b) => (b.sold_at ?? "").localeCompare(a.sold_at ?? "")).slice(0, 6);
   const reducedWeek = forSale.filter((c) => c.price_reduced_at && now - new Date(c.price_reduced_at).getTime() < 7 * DAY).length
@@ -61,9 +66,7 @@ export default async function Home() {
     <>
       <HeroStage
         hero={hero}
-        cars={rail}
-        total={forSale.length}
-        headline={<>{forSale.length} cars. Every price on show.</>}
+        headline={forSale.length ? <>{forSale.length} {forSale.length === 1 ? "car" : "cars"}. Every price on show.</> : <>New stock arriving soon.</>}
         sub={`An independent used car dealer in ${settings.dealer.city}. Real photos, full prices and an honest condition report on every car.`}
         search={<SearchCard />}
         below={
@@ -75,6 +78,31 @@ export default async function Home() {
           </div>
         }
       />
+
+      <section aria-labelledby="used-h" className="wrap mt-14 md:mt-20">
+        {forSale.length > 0 ? (
+          <>
+            <SectionHead id="used-h" title="Used cars" note="The newest cars on the forecourt." href="/cars" linkLabel={`See all ${forSale.length} ${forSale.length === 1 ? "car" : "cars"}`} />
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {arrived.map((c, i) => (
+                <li key={c.id} className={i > 3 ? "hidden sm:block" : ""}><CarCard car={c} variant="tile" priority={i < 2} /></li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <SectionHead id="used-h" title="Used cars" />
+            <div className="mt-6 rounded-[20px] border border-line p-6 md:p-8">
+              <p className="text-[1.125rem] font-semibold">No cars on the forecourt right now.</p>
+              <p className="mt-1 max-w-[52ch] text-ink-2">New stock is on its way. Tell us what you&apos;re looking for and we&apos;ll let you know when a match arrives.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/contact" className="btn btn-primary">Tell us what you want</Link>
+                <Link href="/sell" className="btn btn-secondary">Sell us your car</Link>
+              </div>
+            </div>
+          </>
+        )}
+      </section>
 
       {settings.trust.length > 0 && (
         <section aria-label="Why buy here" className="wrap mt-10 md:mt-14">
@@ -92,10 +120,12 @@ export default async function Home() {
         </section>
       )}
 
-      <section aria-labelledby="body-h" className="wrap mt-16 md:mt-24">
-        <SectionHead id="body-h" title="Shop by body type" href="/cars" linkLabel="All used cars" />
-        <div className="mt-6"><BodyTiles tiles={tiles} /></div>
-      </section>
+      {tiles.length > 0 && (
+        <section aria-labelledby="body-h" className="wrap mt-16 md:mt-24">
+          <SectionHead id="body-h" title="Shop by body type" href="/cars" linkLabel="All used cars" />
+          <div className="mt-6"><BodyTiles tiles={tiles} /></div>
+        </section>
+      )}
 
       {drops.length > 0 && (
         <section aria-labelledby="drops-h" className="wrap mt-16 md:mt-24">
@@ -122,6 +152,7 @@ export default async function Home() {
                 <label className="flex flex-col gap-1.5"><span className="text-[0.875rem] font-medium">Mileage</span><input name="meta.mileage" required inputMode="numeric" className="field num" placeholder="42,000" /></label>
                 <label className="flex flex-col gap-1.5"><span className="text-[0.875rem] font-medium">Mobile</span><input name="phone" type="tel" required autoComplete="tel" className="field" /></label>
                 <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="text-[0.875rem] font-medium">Name</span><input name="name" required autoComplete="name" className="field" /></label>
+                <div className="sm:col-span-2"><PhotoPicker /></div>
               </div>
             </LeadForm>
           </div>
@@ -135,31 +166,35 @@ export default async function Home() {
         </section>
       )}
 
-      <section aria-labelledby="rev-h" className="wrap mt-16 md:mt-24">
-            <h2 id="rev-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Reviews</h2>
-            {settings.reviews.length ? (
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
-                {settings.reviews.slice(0, 3).map((r) => (
-                  <li key={r.id} className="rounded-2xl border border-line p-5">
-                    <p className="flex gap-0.5 text-[#f2a900]" aria-label={`${r.rating} out of 5`}>{Array.from({ length: r.rating }, (_, k) => <IconStar key={k} size={16} fill="currentColor" />)}</p>
-                    <blockquote className="mt-2 text-[0.9375rem]">{r.body}</blockquote>
-                    <p className="mt-3 text-[0.8125rem] text-muted">{r.author} · {r.source} · {r.date}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-surface p-5">
-                <div>
-                  <p className="font-semibold">No reviews added yet.</p>
-                  <p className="mt-1 text-[0.9375rem] text-ink-2">We only show real reviews, each with its source and date. The owner adds them in Admin, Settings.</p>
-                </div>
-              </div>
-            )}
+      {settings.reviews.length > 0 && (
+        <section aria-labelledby="rev-h" className="wrap mt-16 md:mt-24">
+          <h2 id="rev-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Reviews</h2>
+          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            {settings.reviews.slice(0, 3).map((r) => (
+              <li key={r.id} className="rounded-2xl border border-line p-5">
+                <p className="flex gap-0.5 text-[#f2a900]" aria-label={`${r.rating} out of 5`}>{Array.from({ length: r.rating }, (_, k) => <IconStar key={k} size={16} fill="currentColor" />)}</p>
+                <blockquote className="mt-2 text-[0.9375rem]">{r.body}</blockquote>
+                <p className="mt-3 text-[0.8125rem] text-muted">{r.author} · {r.source} · {r.date}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="visit" aria-labelledby="visit-h" className="wrap mt-16 scroll-mt-24 md:mt-24">
+        <SectionHead id="visit-h" title="Visit us" href="/visit" linkLabel="Getting here and opening times" />
+        <div className="mt-5"><Visit dealer={settings.dealer} /></div>
       </section>
 
-      <section id="visit" aria-labelledby="visit-h" className="wrap mt-16 scroll-mt-24 pb-20 md:mt-24 md:pb-28">
-        <h2 id="visit-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Visit us</h2>
-        <div className="mt-5"><Visit dealer={settings.dealer} /></div>
+      <section id="contact" aria-labelledby="contact-h" className="mt-16 scroll-mt-24 pb-20 md:mt-24 md:pb-28">
+        <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-8">
+          <div>
+            <h2 id="contact-h" className="heading text-[clamp(1.75rem,3.6vw,2.5rem)]">Contact us</h2>
+            <p className="mt-1.5 max-w-md text-[1rem] text-ink-2">Ask about a car, a part exchange or anything else. Call, WhatsApp, or send a message.</p>
+            <div className="mt-6"><ContactMethods dealer={settings.dealer} /></div>
+          </div>
+          <div className="rounded-[20px] bg-surface p-5 md:p-7"><ContactForm /></div>
+        </div>
       </section>
     </>
   );
