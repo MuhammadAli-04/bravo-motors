@@ -40,10 +40,12 @@ export default async function Home() {
   const now = Date.now();
   const forSale = cars.filter(isForSale);
   const hero = forSale.find((c) => c.featured && c.status === "available" && c.images.length) ?? forSale[0];
-  // The hero car is already on screen, so the grid starts with the next newest: 8 fill two rows of four.
-  // With only one car in stock, it shows in the grid too rather than leaving the grid empty.
-  const rest = forSale.filter((c) => c.id !== hero?.id && c.images.length);
-  const arrived: CarLite[] = sortCars(rest.length ? rest : forSale, "newest").slice(0, 8);
+  // 8 fill two rows of four. The hero car is left out of the grid only when there are more than
+  // 8 cars to show; with fewer, every car belongs in the grid, the hero car included.
+  const GRID = 8;
+  const withPhotos = forSale.filter((c) => c.images.length);
+  const pool = withPhotos.length > GRID ? withPhotos.filter((c) => c.id !== hero?.id) : withPhotos.length ? withPhotos : forSale;
+  const arrived: CarLite[] = sortCars(pool, "newest").slice(0, GRID);
   const drops = sortCars(forSale.filter((c) => displayPrice(c, now).kind && c.status === "available"), "reduced").slice(0, 3);
   const sold = [...archived].sort((a, b) => (b.sold_at ?? "").localeCompare(a.sold_at ?? "")).slice(0, 6);
   const reducedWeek = forSale.filter((c) => c.price_reduced_at && now - new Date(c.price_reduced_at).getTime() < 7 * DAY).length
