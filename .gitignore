@@ -10,3 +10,13 @@ next-env.d.ts
 
 # Photos customers attach to the sell form (demo store only; Supabase keeps them in a private bucket)
 /public/uploads/leads/
+
+# Raw photos of stock cars (number plates, licence discs); upload them through Admin instead
+/references/
+
+# Database exports and backups of car data
+/exports/cars-*
+
+# Local tool settings and screenshots
+/.claude/
+/.taste-skill/
