@@ -40,6 +40,19 @@ export async function toggleFeatured(id: string, featured: boolean) {
   refresh();
 }
 
+/** Show or hide a car on the public site. A car can't go live without a price. */
+export async function setPublished(id: string, published: boolean): Promise<{ error?: string }> {
+  const actor = await requireActor();
+  if (published) {
+    const car = await repo.getCarById(id);
+    if (!car) return { error: "That car no longer exists." };
+    if (car.price < 1) return { error: `Add a price to the ${car.model} before showing it on the site` };
+  }
+  await repo.updateCar(id, { published }, actor);
+  refresh();
+  return {};
+}
+
 /** Discount: sets was_price to the current price and lowers price by pct. Toggling again removes it. */
 export async function toggleDiscount(id: string, pct = 5) {
   const actor = await requireActor();

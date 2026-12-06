@@ -132,7 +132,8 @@ export default async function CarPage({ params }: Props) {
         </nav>
 
         <Gallery carId={car.id} images={car.images} title={title} sold={sold} video={car.video_url} />
-        <p className="mt-2 text-[0.75rem] text-muted">Demo photos. Real photos of this car will replace these.</p>
+        {/* Only the licensed stand-in photos carry a credit; a car's own photos don't need the note. */}
+        {car.images.some((i) => i.credit) && <p className="mt-2 text-[0.75rem] text-muted">Demo photos. Real photos of this car will replace these.</p>}
 
         <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_25rem]">
           <aside aria-label="Price and actions" className="lg:col-start-2 lg:row-start-1">
