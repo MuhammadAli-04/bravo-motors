@@ -40,8 +40,20 @@ export function LeadsInbox({ leads }: { leads: Lead[] }) {
               {l.car_title && <p className="mt-1.5 text-[0.9375rem]"><Link href={`/cars/${l.car_slug}`} target="_blank" className="underline underline-offset-4">{l.car_title}</Link></p>}
               {l.message && <p className="mt-1.5 text-[0.9375rem] text-ink-2">“{l.message}”</p>}
               <p className="num mt-1.5 text-[0.8125rem] text-ink-2">
-                {[m.slot && `Slot: ${m.slot}`, m.registration && `Reg: ${m.registration}`, m.mileage && `Mileage: ${m.mileage}`, m.replyBy && `Prefers ${m.replyBy}`, m.label && `Search: ${m.label}`, l.phone, l.email].filter(Boolean).join(" · ")}
+                {[m.slot && `Slot: ${m.slot}`, m.registration && `Reg: ${m.registration}`, m.mileage && `Mileage: ${m.mileage}`, m.history && `Service history: ${m.history}`, m.replyBy && `Prefers ${m.replyBy}`, m.label && `Search: ${m.label}`, l.phone, l.email].filter(Boolean).join(" · ")}
               </p>
+              {l.photos && l.photos.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${l.photos.length} photos from the customer`}>
+                  {l.photos.map((u, i) => (
+                    <li key={u}>
+                      <a href={u} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg ring-1 ring-line hover:ring-ink">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URLs, not for the image optimiser */}
+                        <img src={u} alt={`Photo ${i + 1} from ${l.name ?? "the customer"}`} className="size-20 object-cover" loading="lazy" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {l.phone && <a href={whatsappLink(l.phone.replace(/^0/, "44"), reply)} target="_blank" rel="noopener" onClick={() => l.status === "new" && set(l.id, "contacted")} className="btn btn-primary h-10 min-h-10 text-[0.875rem]"><IconWhatsApp size={17} /> WhatsApp</a>}
                 {l.phone && <a href={`tel:${l.phone.replace(/\s/g, "")}`} className="btn btn-secondary h-10 min-h-10 text-[0.875rem]"><IconPhone size={17} /> Call</a>}

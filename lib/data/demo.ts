@@ -156,9 +156,20 @@ export const demoRepo: Repo = {
     await save(s);
   },
 
-  async createLead(input) {
+  async createLead(input, photos = []) {
     const s = await load();
-    const lead: Lead = { ...input, id: uid("lead"), status: "new", created_at: new Date().toISOString() };
+    const id = uid("lead");
+    // Demo only: files go under public/uploads/leads. With Supabase they go to a private bucket.
+    const urls: string[] = [];
+    if (photos.length) {
+      const dir = path.join(UPLOADS, "leads", id);
+      await fs.mkdir(dir, { recursive: true });
+      for (const p of photos) {
+        await fs.writeFile(path.join(dir, p.name), p.data);
+        urls.push(`/uploads/leads/${id}/${p.name}`);
+      }
+    }
+    const lead: Lead = { ...input, id, status: "new", created_at: new Date().toISOString(), ...(urls.length ? { photos: urls } : {}) };
     s.leads.unshift(lead);
     await save(s);
     return lead;

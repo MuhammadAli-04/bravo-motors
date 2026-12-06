@@ -78,12 +78,23 @@ Then open http://localhost:3000 and http://localhost:3001 in two tabs. To host b
 
 ## Environment variables
 
-See `.env.example`. The demo needs none. `ADMIN_PASSCODE` and `ADMIN_SESSION_SECRET` change the demo login.
+See `.env.example`. The demo needs none. The database needs the three Supabase variables (see Database below). `ADMIN_PASSCODE` and `ADMIN_SESSION_SECRET` set the admin login.
+
+## Database (Supabase)
+
+With no keys the site runs on the demo store (`lib/data/demo.ts`). Set `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` and everything (stock, leads, settings, activity, photos) is read from and written to Supabase instead (`lib/data/supabase.ts`, picked in `lib/data/active.ts`).
+
+1. Create a project at supabase.com (region near your customers, e.g. London `eu-west-2`).
+2. SQL editor → paste `supabase/setup.sql` → Run. (Or run `supabase/migrations/0001` to `0004` in order, or `supabase db push` with the CLI.) This creates the tables, Row Level Security, the public `car-images` bucket and the private `lead-photos` bucket.
+3. Project Settings → API: copy the Project URL, the anon key and the service_role key into `.env.local` (see `.env.example`).
+4. `npm run seed` loads the demo cars (`-- --reset` replaces existing cars). Skip it to start empty and add cars in Admin.
+5. Restart `npm run dev`. On Vercel, add the same variables under Project → Settings → Environment Variables and redeploy.
+
+Tables: `cars`, `car_images`, `makes`, `models`, `tags`, `car_tags`, `price_history`, `leads`, `lead_photos`, `settings`, `audit_log`, `staff`, plus the read view `car_listing`. Photos sent with "Sell your car" are resized in the browser, re-encoded on the server and stored in `lead-photos`; staff see them in Admin → Leads through links that expire after an hour.
 
 ## Going live (next phase)
 
-- `supabase/migrations/` holds the schema, RLS policies and storage bucket. Swap `lib/data/index.ts` to a Supabase repo implementing `lib/data/repo.ts`. Add `condition` (jsonb) and `keys` (int) columns for the new detail-page fields.
-- Replace the passcode login in `lib/auth.ts` with Supabase magic links.
+- Replace the passcode login in `lib/auth.ts` with Supabase magic links (the `staff` table and `0003_first_owner.sql` are ready for it). Until then set `ADMIN_PASSCODE` and `ADMIN_SESSION_SECRET`.
 - Replace the placeholder dealer details, trust claims (including "Warranty available"), the finance representative example and the legal pages.
 
 ## Honesty rules built in

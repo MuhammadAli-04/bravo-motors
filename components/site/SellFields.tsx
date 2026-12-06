@@ -5,33 +5,71 @@ import { IconCamera, IconClose } from "@/components/ui/icons";
 const MAX_PHOTOS = 10;
 const MAX_MB = 10;
 
-type Photo = { id: string; file: File; url: string };
+const MAX_EDGE = 1600;
+
+type Photo = { id: string; file: File; upload: File; url: string };
 
 /**
- * Photo picker for the sell form. UI only for now: photos are previewed in the
- * browser and are not uploaded or sent with the form yet (the input has no name).
+ * Shrinks a photo in the browser before it is sent: at most 1600px on the long edge, JPEG.
+ * Phone photos of 5 to 10 MB become a few hundred KB, so ten fit in one request.
+ * Browsers that can't decode a format (HEIC outside Safari) send the original.
+ */
+async function shrink(file: File): Promise<File> {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const scale = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext("2d")!.drawImage(bmp, 0, 0, w, h);
+    bmp.close();
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.82));
+    return blob ? new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, { type: "image/jpeg" }) : file;
+  } catch {
+    return file;
+  }
+}
+
+/**
+ * Photo picker for the sell form. Photos are previewed here, shrunk, and sent with the
+ * form as "photos" (a hidden file input kept in step with the list). The server re-encodes
+ * them and stores them privately with the lead (app/api/leads/route.ts).
  */
 export function PhotoPicker() {
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [note, setNote] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const outbox = useRef<HTMLInputElement>(null);
   const urls = useRef<string[]>([]);
 
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
-  function add(list: FileList | null) {
+  // The form reads files from this hidden input, so keep it matching the list.
+  useEffect(() => {
+    if (!outbox.current || typeof DataTransfer === "undefined") return;
+    const dt = new DataTransfer();
+    photos.forEach((p) => dt.items.add(p.upload));
+    outbox.current.files = dt.files;
+  }, [photos]);
+
+  async function add(list: FileList | null) {
     if (!list) return;
     const images = Array.from(list).filter((f) => f.type.startsWith("image/"));
     const fits = images.filter((f) => f.size <= MAX_MB * 1024 * 1024);
     const room = MAX_PHOTOS - photos.length;
     const taken = fits.slice(0, Math.max(0, room));
-    const next = taken.map((file) => {
+    if (input.current) input.current.value = "";
+    setBusy(true);
+    const next = await Promise.all(taken.map(async (file) => {
       const url = URL.createObjectURL(file);
       urls.current.push(url);
-      return { id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`, file, url };
-    });
-    setPhotos((p) => [...p, ...next]);
+      return { id: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`, file, upload: await shrink(file), url };
+    }));
+    setBusy(false);
+    setPhotos((p) => [...p, ...next].slice(0, MAX_PHOTOS));
     const skipped = list.length - taken.length;
     setNote(
       skipped > 0
@@ -42,7 +80,6 @@ export function PhotoPicker() {
             : `You can add up to ${MAX_PHOTOS} photos.`
         : null,
     );
-    if (input.current) input.current.value = "";
   }
 
   function remove(id: string) {
@@ -70,9 +107,10 @@ export function PhotoPicker() {
       >
         <input ref={input} type="file" accept="image/*" multiple disabled={full} aria-labelledby="f-photos-label" aria-describedby="f-photos-hint" className="sr-only" onChange={(e) => add(e.currentTarget.files)} />
         <span className="grid size-10 place-items-center rounded-full bg-bg text-brand shadow-[0_1px_2px_rgb(14_17_22/0.12)]"><IconCamera size={20} /></span>
-        <span className="font-semibold text-ink">{full ? "Photo limit reached" : photos.length ? "Add more photos" : "Add photos"}</span>
+        <span className="font-semibold text-ink">{busy ? "Preparing photos…" : full ? "Photo limit reached" : photos.length ? "Add more photos" : "Add photos"}</span>
         <span className="text-[0.8125rem] text-muted">Drag them here or tap to choose</span>
       </label>
+      <input ref={outbox} type="file" name="photos" multiple hidden tabIndex={-1} aria-hidden />
       <p id="f-photos-hint" className="text-[0.8125rem] text-muted">
         Up to {MAX_PHOTOS}. All four sides, the dashboard with the engine running, and any damage.
       </p>

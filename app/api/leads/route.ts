@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
+import sharp from "sharp";
 import { z } from "zod";
 import { repo } from "@/lib/data";
+import type { Upload } from "@/lib/data/repo";
 import { LEAD_KINDS } from "@/lib/types";
 
 const hits = new Map<string, number[]>();
@@ -24,11 +26,45 @@ const Schema = z.object({
   meta: z.record(z.string(), z.unknown()).optional(),
 });
 
+/** Photos are resized in the browser first (components/site/SellFields.tsx), so each arrives well under this. */
+const PHOTO_KINDS = new Set(["sell", "part_exchange"]);
+const MAX_PHOTOS = 10;
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
+
+/** JSON from most forms; multipart (a "payload" JSON field plus "photos" files) from the sell form. */
+async function readBody(req: Request): Promise<{ raw: unknown; files: File[] }> {
+  if ((req.headers.get("content-type") ?? "").startsWith("multipart/form-data")) {
+    const fd = await req.formData().catch(() => null);
+    if (!fd) return { raw: null, files: [] };
+    let raw: unknown = null;
+    try { raw = JSON.parse(String(fd.get("payload") ?? "null")); } catch { /* invalid payload */ }
+    const files = fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+    return { raw, files };
+  }
+  return { raw: await req.json().catch(() => null), files: [] };
+}
+
+/** Re-encode each photo on the server: auto-rotate, at most 1600px, WebP, location data dropped. */
+async function preparePhotos(files: File[]): Promise<Upload[]> {
+  const out: Upload[] = [];
+  for (const f of files.slice(0, MAX_PHOTOS)) {
+    if (!f.type.startsWith("image/") || f.size > MAX_PHOTO_BYTES) continue;
+    try {
+      const data = await sharp(Buffer.from(await f.arrayBuffer())).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      out.push({ name: `${String(out.length + 1).padStart(2, "0")}-${Math.random().toString(36).slice(2, 8)}.webp`, data, contentType: "image/webp" });
+    } catch {
+      /* not a readable image: skip it */
+    }
+  }
+  return out;
+}
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (limited(ip)) return NextResponse.json({ error: "Too many messages in a short time. Please call us instead." }, { status: 429 });
 
-  const parsed = Schema.safeParse(await req.json().catch(() => null));
+  const { raw, files } = await readBody(req);
+  const parsed = Schema.safeParse(raw);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
     for (const i of parsed.error.issues) fields[String(i.path[0])] = i.message;
@@ -46,6 +82,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Add your name.", fields: { name: "Add your name so we know who to ask for." } }, { status: 400 });
   }
 
+  if (files.length > MAX_PHOTOS) return NextResponse.json({ error: `Add up to ${MAX_PHOTOS} photos.` }, { status: 400 });
+  const photos = PHOTO_KINDS.has(d.kind) && files.length ? await preparePhotos(files) : [];
+
   const car = d.carId ? await repo.getCarById(d.carId) : null;
   await repo.createLead({
     kind: d.kind,
@@ -57,6 +96,6 @@ export async function POST(req: Request) {
     car_slug: car?.slug ?? null,
     car_title: car ? `${car.year} ${car.make} ${car.model} ${car.variant}` : null,
     meta: Object.fromEntries(Object.entries(d.meta ?? {}).slice(0, 20).map(([k, v]) => [k, typeof v === "string" ? v.slice(0, 300) : v])),
-  });
+  }, photos);
   return NextResponse.json({ ok: true });
 }

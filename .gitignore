@@ -7,3 +7,6 @@ node_modules
 next-env.d.ts
 .impeccable/tmp
 .impeccable/config.local.json
+
+# Photos customers attach to the sell form (demo store only; Supabase keeps them in a private bucket)
+/public/uploads/leads/

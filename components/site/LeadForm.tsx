@@ -28,15 +28,25 @@ export function LeadForm({
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const body: Record<string, unknown> = { kind, carId: carId ?? null, meta: { ...(meta ?? {}) } };
+    const files: File[] = [];
     for (const [k, v] of fd.entries()) {
+      if (v instanceof File) { if (v.size > 0) files.push(v); continue; }
       if (k.startsWith("meta.")) (body.meta as Record<string, unknown>)[k.slice(5)] = v;
       else body[k] = v;
+    }
+    // Photos (sell form) go as multipart; everything else stays JSON.
+    let init: RequestInit = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) };
+    if (files.length) {
+      const out = new FormData();
+      out.set("payload", JSON.stringify(body));
+      for (const f of files) out.append("photos", f, f.name);
+      init = { method: "POST", body: out };
     }
     setState("sending");
     setError(null);
     setFieldErrors({});
     try {
-      const res = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const res = await fetch("/api/leads", init);
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setFieldErrors(json.fields ?? {});
