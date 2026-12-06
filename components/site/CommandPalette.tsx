@@ -6,6 +6,8 @@ import { formatMoney, plateNo } from "@/lib/format";
 import { IconArrow, IconSearch } from "@/components/ui/icons";
 import { siteConfig } from "@/site.config";
 
+const STATUS_LABEL: Record<string, string> = { reserved: "Reserved", coming_soon: "Coming soon" };
+
 export interface PaletteCar { id: string; slug: string; title: string; variant: string; price: number; stock_no: number; status: string; image: string | null; keywords: string }
 
 const PAGES = [
@@ -19,7 +21,7 @@ const PAGES = [
   { label: "Sell or part exchange", href: "/sell", keywords: "valuation trade in" },
   { label: "Finance calculator", href: "/finance", keywords: "monthly payment apr" },
   { label: "Recently sold", href: "/sold", keywords: "archive" },
-  { label: "Opening hours and directions", href: "/#visit", keywords: "address map visit contact phone" },
+  { label: "Opening hours and directions", href: "/visit", keywords: "address map visit contact phone" },
 ];
 
 export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
@@ -102,15 +104,16 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
               className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-start ${i === active ? "bg-surface" : ""}`}>
               {r.type === "car" ? (
                 <>
-                  <span className={`relative h-10 w-14 shrink-0 overflow-hidden rounded-md bg-surface ${r.car.status === "sold" ? "is-sold" : ""}`}>
+                  <span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-md bg-surface">
                     {r.car.image && <Image src={r.car.image} alt="" fill sizes="60px" className="object-cover" />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{r.car.title}</span>
                     <span className="num block truncate text-[0.8125rem] text-muted">Ref {plateNo(r.car.stock_no)} · {r.car.variant}</span>
                   </span>
-                  <span className={`num text-[0.9375rem] font-semibold ${r.car.status === "sold" ? "text-muted" : "text-ink"}`}>
-                    {r.car.status === "sold" ? "Sold" : formatMoney(r.car.price)}
+                  <span className="num shrink-0 text-end text-[0.9375rem] font-semibold text-ink">
+                    {formatMoney(r.car.price)}
+                    {r.car.status !== "available" && <span className="block text-[0.75rem] font-medium text-muted">{STATUS_LABEL[r.car.status] ?? ""}</span>}
                   </span>
                 </>
               ) : (

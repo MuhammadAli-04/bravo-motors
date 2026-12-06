@@ -9,13 +9,14 @@ import { IconPhone, IconWhatsApp } from "@/components/ui/icons";
 
 const COLS = [
   { title: "Stock", links: [["All used cars", "/cars"], ["Just arrived", "/cars?c=just-landed"], ["Reduced", "/cars?c=price-drops"], ["Electric & hybrid", "/cars?c=electric-hybrid"], ["Recently sold", "/sold"]] },
-  { title: "Buying", links: [["Finance calculator", "/finance"], ["Saved cars", "/saved"], ["Compare cars", "/compare"], ["Visit us", "/#visit"]] },
-  { title: "Selling", links: [["Value my car", "/sell"], ["Part exchange", "/sell"]] },
-  { title: "Legal", links: [["Privacy", "/privacy"], ["Terms", "/terms"], ["Cookies", "/privacy#cookies"], ["Photo credits", "/credits"]] },
+  { title: "Buying", links: [["Finance calculator", "/finance"], ["Saved cars", "/saved"], ["Compare cars", "/compare"], ["Value my car", "/sell"]] },
+  { title: "Us", links: [["Visit us", "/visit"], ["Contact us", "/contact"], ["Part exchange", "/sell"]] },
+  { title: "Legal", links: [["Terms and conditions", "/terms"], ["Privacy", "/privacy"], ["Cookies", "/privacy#cookies"], ["Photo credits", "/credits"]] },
 ];
 
 export function Footer({ settings }: { settings: Settings }) {
   const d = settings.dealer;
+  const L = siteConfig.legal;
   return (
     <footer className="mt-auto bg-surface pb-28 md:pb-10">
       <div className="wrap grid gap-12 pt-14 lg:grid-cols-[1.1fr_2fr] lg:gap-16 lg:pt-16">
@@ -56,8 +57,12 @@ export function Footer({ settings }: { settings: Settings }) {
         </div>
       </div>
       <div className="wrap mt-12 flex flex-col gap-1.5 border-t border-line pt-6 text-[0.75rem] leading-relaxed text-muted">
-        <p className="font-medium text-ink-2">Demo photos. Real photos of each car will replace these.{d.isDemo ? " Address, phone numbers and stock are placeholders." : ""}</p>
-        <p>© {new Date().getFullYear()} {siteConfig.name}. Company number and FCA permission details go here. [Legal text placeholder]</p>
+        {d.isDemo && <p className="font-medium text-ink-2">Demo photos. Real photos of each car will replace these. Address, phone numbers and stock are placeholders.</p>}
+        <p>
+          © {new Date().getFullYear()} {siteConfig.name} is a trading name of {L.companyName}, registered in England and Wales, company number {L.companyNumber}.
+          Registered office: {L.registeredOffice}. VAT {L.vatNumber}.
+          {siteConfig.finance.enabled && <> Authorised and regulated by the Financial Conduct Authority, FRN {L.fcaNumber}.</>}
+        </p>
         <p>Photos used under the Unsplash licence; photographers are listed on the <Link href="/credits" className="underline">photo credits</Link> page.</p>
       </div>
     </footer>

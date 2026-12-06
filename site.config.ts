@@ -93,12 +93,26 @@ export const siteConfig = {
     delivery: process.env.NEXT_PUBLIC_FLAG_DELIVERY === "true",
   },
 
+  /* ── Legal details (footer and Terms). Replace every [bracket] before going live ─ */
+  legal: {
+    companyName: "[Company name] Ltd",
+    companyNumber: "[company number]",
+    /** Registered office as on Companies House, on one line. */
+    registeredOffice: "[registered office address]",
+    vatNumber: "[VAT number]",
+    icoNumber: "[ICO registration number]",
+    /** FCA firm reference number; only shown while finance is enabled. */
+    fcaNumber: "[FCA firm reference number]",
+    /** Shown at the top of the Terms page. Change it whenever the terms change. */
+    termsUpdated: "7 December 2026",
+  },
+
   /* ── Trust bar (only claims the dealer can back; editable in Settings) ─ */
   trust: [
     { key: "history", label: "History checked", detail: "Every car is checked for finance, write-off and mileage records before it goes on sale." },
     { key: "inspected", label: "Inspected before sale", detail: "A written inspection sheet comes with the car." },
     { key: "partex", label: "Part exchange welcome", detail: "Send your registration and mileage for a valuation." },
-    { key: "warranty", label: "Warranty available", detail: "Three months included, with longer cover if you want it. Placeholder: edit in Settings." },
+    { key: "warranty", label: "Warranty available", detail: "Three months included, with longer cover if you want it." },
   ],
 
   social: { instagram: "", facebook: "" },
