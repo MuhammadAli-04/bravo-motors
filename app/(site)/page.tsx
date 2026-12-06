@@ -9,7 +9,6 @@ import { BodyTiles, PriceDrops, SectionHead, SoldRow } from "@/components/home/S
 import { FinanceTeaser } from "@/components/home/Interactive";
 import { typicalPrice } from "@/lib/finance";
 import { Visit } from "@/components/home/Visit";
-import { CarCard } from "@/components/cars/CarCard";
 import { ContactForm, ContactMethods } from "@/components/site/ContactBlock";
 import { PhotoPicker } from "@/components/site/SellFields";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -40,12 +39,9 @@ export default async function Home() {
   const now = Date.now();
   const forSale = cars.filter(isForSale);
   const hero = forSale.find((c) => c.featured && c.status === "available" && c.images.length) ?? forSale[0];
-  // 8 fill two rows of four. The hero car is left out of the grid only when there are more than
-  // 8 cars to show; with fewer, every car belongs in the grid, the hero car included.
-  const GRID = 8;
-  const withPhotos = forSale.filter((c) => c.images.length);
-  const pool = withPhotos.length > GRID ? withPhotos.filter((c) => c.id !== hero?.id) : withPhotos.length ? withPhotos : forSale;
-  const arrived: CarLite[] = sortCars(pool, "newest").slice(0, GRID);
+  // Used cars, inside the hero's scroll moment: the hero car first (its photo travels into that box),
+  // then the newest. Desktop shows them as rows of four; 8 fill two rows.
+  const usedCars: CarLite[] = hero ? [hero, ...sortCars(forSale.filter((c) => c.id !== hero.id && c.images.length), "newest")].slice(0, 8) : [];
   const drops = sortCars(forSale.filter((c) => displayPrice(c, now).kind && c.status === "available"), "reduced").slice(0, 3);
   const sold = [...archived].sort((a, b) => (b.sold_at ?? "").localeCompare(a.sold_at ?? "")).slice(0, 6);
   const reducedWeek = forSale.filter((c) => c.price_reduced_at && now - new Date(c.price_reduced_at).getTime() < 7 * DAY).length
@@ -68,6 +64,8 @@ export default async function Home() {
     <>
       <HeroStage
         hero={hero}
+        cars={usedCars}
+        total={forSale.length}
         headline={forSale.length ? <>{forSale.length} {forSale.length === 1 ? "car" : "cars"}. Every price on show.</> : <>New stock arriving soon.</>}
         sub={`An independent used car dealer in ${settings.dealer.city}. Real photos, full prices and an honest condition report on every car.`}
         search={<SearchCard />}
@@ -81,18 +79,8 @@ export default async function Home() {
         }
       />
 
-      <section aria-labelledby="used-h" className="wrap mt-14 md:mt-20">
-        {forSale.length > 0 ? (
-          <>
-            <SectionHead id="used-h" title="Used cars" note="The newest cars on the forecourt." href="/cars" linkLabel={`See all ${forSale.length} ${forSale.length === 1 ? "car" : "cars"}`} />
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {arrived.map((c, i) => (
-                <li key={c.id} className={i > 3 ? "hidden sm:block" : ""}><CarCard car={c} variant="tile" priority={i < 2} /></li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <>
+      {forSale.length === 0 && (
+        <section aria-labelledby="used-h" className="wrap mt-14 md:mt-20">
             <SectionHead id="used-h" title="Used cars" />
             <div className="mt-6 rounded-[20px] border border-line p-6 md:p-8">
               <p className="text-[1.125rem] font-semibold">No cars on the forecourt right now.</p>
@@ -102,9 +90,8 @@ export default async function Home() {
                 <Link href="/sell" className="btn btn-secondary">Sell us your car</Link>
               </div>
             </div>
-          </>
-        )}
-      </section>
+        </section>
+      )}
 
       {settings.trust.length > 0 && (
         <section aria-label="Why buy here" className="wrap mt-10 md:mt-14">
