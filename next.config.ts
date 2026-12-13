@@ -5,6 +5,8 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
   : null;
 
 const config: NextConfig = {
+  /** Dev only: lets the page run its scripts when opened as 127.0.0.1 instead of localhost. */
+  allowedDevOrigins: ["127.0.0.1"],
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],

@@ -5,12 +5,12 @@ import { telLink, whatsappLink } from "@/lib/format";
 import { hoursRows } from "@/lib/hours";
 import { siteConfig } from "@/site.config";
 import { LeadForm } from "./LeadForm";
-import { IconPhone, IconWhatsApp } from "@/components/ui/icons";
+import { IconArrow, IconMail, IconPhone, IconWhatsApp } from "@/components/ui/icons";
 
 const COLS = [
   { title: "Stock", links: [["All used cars", "/cars"], ["Just arrived", "/cars?c=just-landed"], ["Reduced", "/cars?c=price-drops"], ["Electric & hybrid", "/cars?c=electric-hybrid"], ["Recently sold", "/sold"]] },
   { title: "Buying", links: [["Finance calculator", "/finance"], ["Saved cars", "/saved"], ["Compare cars", "/compare"], ["Value my car", "/sell"]] },
-  { title: "Us", links: [["Visit us", "/visit"], ["Contact us", "/contact"], ["Part exchange", "/sell"]] },
+  { title: "Company", links: [["Visit us", "/visit"], ["Contact us", "/contact"]] },
 ];
 const LEGAL = [["Terms and conditions", "/terms"], ["Privacy", "/privacy"], ["Cookies", "/privacy#cookies"], ["Photo credits", "/credits"]];
 
@@ -28,6 +28,7 @@ export function Footer({ settings, creditedPhotos = false }: { settings: Setting
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={telLink(d.phone)} className="btn btn-sm num bg-white/10 text-white hover:bg-white/20"><IconPhone size={16} /> {d.phone.replace("+44 ", "0")}</a>
               <a href={whatsappLink(d.whatsapp, "Hello Bravo Motors, I have a question.")} target="_blank" rel="noopener" className="btn btn-sm bg-white/10 text-white hover:bg-white/20"><IconWhatsApp size={16} /> WhatsApp</a>
+              {d.email && <a href={`mailto:${d.email}`} className="btn btn-sm bg-white/10 text-white hover:bg-white/20"><IconMail size={16} /> {d.email}</a>}
             </div>
             <div className="mt-10">
               <h2 className="heading-sm text-[1.0625rem]">New cars by email</h2>
@@ -62,15 +63,18 @@ export function Footer({ settings, creditedPhotos = false }: { settings: Setting
               <address className="mt-4 text-[0.875rem] not-italic text-white/65">
                 {d.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
               </address>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${d.geo.lat},${d.geo.lng}`} target="_blank" rel="noopener"
+                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-semibold text-white underline-offset-4 hover:underline">
+                Get directions <IconArrow size={15} />
+              </a>
             </div>
           </div>
         </div>
         <div className="wrap mt-14 flex flex-col gap-4 border-t border-white/10 pb-10 pt-7 text-[0.75rem] leading-relaxed text-white/55 lg:flex-row lg:justify-between lg:gap-10">
           <div className="max-w-3xl space-y-1.5">
-            {d.isDemo && <p className="font-medium text-white/75">{creditedPhotos ? "Demo photos. Real photos of each car will replace these. " : ""}The WhatsApp number and opening hours are placeholders.</p>}
             <p>
-              © {new Date().getFullYear()} {siteConfig.name} is a trading name of {L.companyName}, registered in England and Wales, company number {L.companyNumber}.
-              Registered office: {L.registeredOffice}. VAT {L.vatNumber}.
+              © {new Date().getFullYear()} {L.companyName}. Registered in England and Wales, company number {L.companyNumber}.
+              Registered office: {L.registeredOffice}.{L.vatNumber && <> VAT {L.vatNumber}.</>}
               {siteConfig.finance.enabled && <> Authorised and regulated by the Financial Conduct Authority, FRN {L.fcaNumber}.</>}
             </p>
             {creditedPhotos && <p>Demo photos used under the Unsplash licence; photographers are listed on the <Link href="/credits" className="underline hover:text-white">photo credits</Link> page.</p>}
