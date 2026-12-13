@@ -103,7 +103,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
         </nav>
 
         {banner && (
-          <div role="region" aria-label="Your last search" className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl bg-brand-soft px-4 py-3">
+          <div role="region" aria-label="Your last search" className="mt-5 flex flex-wrap items-center gap-3 rounded-[20px] bg-brand-soft px-4 py-3">
             <IconSearch size={18} className="text-brand" />
             <p className="min-w-0 flex-1 text-[0.9375rem]"><span className="font-semibold">Continue your last search:</span> <span className="text-ink-2">{banner.label}</span></p>
             <Link href={`/cars${banner.query}`} className="btn btn-primary btn-sm">Continue <IconArrow size={16} /></Link>
@@ -113,9 +113,9 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[17.5rem_1fr] lg:gap-8">
           <aside aria-label="Filters" className="hidden lg:block">
-            <div className="sticky top-[5.5rem] max-h-[calc(100svh-6.5rem)] overflow-y-auto rounded-2xl border border-line px-4 pb-2">
-              <div className="flex items-center justify-between pb-1 pt-4">
-                <h2 className="heading-sm text-[1.0625rem]">Filters</h2>
+            <div className="on-surface no-scrollbar sticky top-[6rem] max-h-[calc(100svh-7rem)] overflow-y-auto rounded-[24px] bg-surface px-5 pb-3">
+              <div className="flex items-center justify-between pb-1 pt-5">
+                <h2 className="heading-sm text-[1.25rem]">Filters</h2>
                 {active > 0 && <button type="button" onClick={clearAll} className="text-[0.875rem] font-semibold text-brand hover:underline">Clear all</button>}
               </div>
               <FilterPanel f={f} set={set} cars={cars} facets={facets} />
@@ -123,7 +123,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
           </aside>
 
           <div className="min-w-0">
-            <div className="sticky top-16 z-20 -mx-5 flex flex-wrap items-center gap-2 border-b border-line bg-bg/95 px-5 py-2.5 backdrop-blur-sm md:top-[4.25rem] md:mx-0 md:px-0">
+            <div className="sticky top-16 z-20 -mx-5 flex flex-wrap items-center gap-2 border-b border-line bg-bg/95 px-5 py-2.5 backdrop-blur-sm md:top-[4.75rem] md:mx-0 md:px-0">
               <button type="button" onClick={() => setSheet("filters")} className="btn btn-secondary btn-sm lg:hidden">
                 <IconFilter size={17} /> Filters {active > 0 && <span className="num grid min-w-5 place-items-center rounded-full bg-brand px-1.5 text-[0.75rem] leading-5 text-white">{active}</span>}
               </button>
@@ -158,7 +158,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
 
             {results.length === 0 ? (
               <div className="mt-8 grid gap-5 md:grid-cols-2">
-                <div className="rounded-2xl bg-surface p-6">
+                <div className="on-surface rounded-[24px] bg-surface p-6 md:p-8">
                   <h2 className="heading-sm text-[1.5rem]">Nothing matches all of that.</h2>
                   {relax.length > 0 ? (
                     <>
@@ -166,7 +166,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
                       <ul className="mt-4 space-y-2">
                         {relax.map(({ c, n }) => (
                           <li key={c.key}>
-                            <button type="button" onClick={() => set(c.remove(f))} className="flex min-h-12 w-full items-center justify-between rounded-xl bg-bg px-4 text-start ring-1 ring-line transition-shadow hover:ring-ink">
+                            <button type="button" onClick={() => set(c.remove(f))} className="flex min-h-12 w-full items-center justify-between rounded-full bg-bg px-5 text-start ring-1 ring-line transition-shadow hover:ring-ink">
                               <span>Remove “{c.label}”</span><span className="num font-semibold text-brand">{n} more car{n === 1 ? "" : "s"}</span>
                             </button>
                           </li>
@@ -175,7 +175,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
                     </>
                   ) : <p className="mt-2 text-ink-2">Clear the filters to see every car.</p>}
                 </div>
-                <div className="rounded-2xl border border-line p-6">
+                <div className="rounded-[24px] border border-line p-6 md:p-8">
                   <h2 className="heading-sm text-[1.25rem]">Tell me when a match arrives</h2>
                   <p className="mt-1.5 text-[0.9375rem] text-ink-2">One message when a car like this comes in. No newsletter.</p>
                   <LeadForm kind="notify" meta={{ search: query, label: chips.map((c) => c.label).join(", ") }} submitLabel="Notify me" done="Done. We'll message you when a match comes in." className="mt-4">
@@ -189,7 +189,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
             ) : (
               <>
                 <LayoutGroup>
-                  <ul className={view === "grid" ? "mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3" : "mt-5 grid gap-4"}>
+                  <ul className={view === "grid" ? "mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3" : "mt-5 grid gap-4"}>
                     <AnimatePresence initial={false} mode="popLayout">
                       {results.slice(0, shown).map((c, i) => (
                         <motion.li key={c.id} layout="position" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.98 }}

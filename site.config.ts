@@ -2,7 +2,7 @@
  * Bravo Motors — single source of truth for locale, money, units, brand and
  * business rules. Change values here; nothing else needs editing.
  *
- * Dealer details below are DEMO PLACEHOLDERS. The owner overrides them in
+ * Dealer details below are the defaults (the WhatsApp number is still a placeholder). The owner overrides them in
  * Admin → Settings (stored in the `settings` table), which wins over this file.
  */
 
@@ -26,16 +26,17 @@ export const siteConfig = {
     "Independent used car dealer. Every car in stock, with real prices, real mileage and its history laid out.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
-  /* ── Dealer details (demo placeholders, editable in Admin → Settings) ─ */
+  /* ── Dealer details (editable in Admin → Settings) ──────────────────── */
   dealer: {
+    /** Still true while the WhatsApp number, opening hours and history-check values are placeholders. */
     isDemo: true,
-    addressLines: ["Unit 4, Example Trade Park", "Sample Road", "Birmingham B00 0AA"],
-    city: "Birmingham",
+    addressLines: ["West 44, 44-60 Richardshaw Lane", "Stanningley, Pudsey", "Leeds LS28 7UR"],
+    city: "Pudsey, Leeds",
     country: "GB",
-    phone: "+44 121 496 0000", // Ofcom-reserved drama number, not a real line
-    whatsapp: "447700900000", // Ofcom-reserved drama number, not a real line
-    email: "sales@example.com",
-    geo: { lat: 52.4862, lng: -1.8904 },
+    phone: "+44 20 8508 8376",
+    whatsapp: "447700900000", // PLACEHOLDER: Ofcom-reserved drama number until the real WhatsApp number is given
+    email: "admin@bravomotors.co.uk",
+    geo: { lat: 53.800506, lng: -1.663807 }, // LS28 7UR (postcodes.io)
     /** Year the business started trading. null hides the "years trading" counter. */
     foundedYear: null as number | null,
     /** 0 = Sunday. null = closed. 24h "HH:MM". */
@@ -95,7 +96,7 @@ export const siteConfig = {
 
   /* ── Legal details (footer and Terms). Replace every [bracket] before going live ─ */
   legal: {
-    companyName: "[Company name] Ltd",
+    companyName: "Bravo Motors Ltd",
     companyNumber: "[company number]",
     /** Registered office as on Companies House, on one line. */
     registeredOffice: "[registered office address]",

@@ -20,6 +20,8 @@ import {
 
 type Props = { params: Promise<{ slug: string }> };
 
+
+const FACT_TINTS = ["bg-tint-blue text-tint-blue-ink", "bg-tint-green text-tint-green-ink", "bg-tint-orange text-tint-orange-ink", "bg-tint-rose text-tint-rose-ink"];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const car = await repo.getCarBySlug((await params).slug);
   if (!car) return { title: "Car not found" };
@@ -135,12 +137,12 @@ export default async function CarPage({ params }: Props) {
         {/* Only the licensed stand-in photos carry a credit; a car's own photos don't need the note. */}
         {car.images.some((i) => i.credit) && <p className="mt-2 text-[0.75rem] text-muted">Demo photos. Real photos of this car will replace these.</p>}
 
-        <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_25rem]">
-          <aside aria-label="Price and actions" className="lg:col-start-2 lg:row-start-1">
-            <div className="lg:sticky lg:top-[5.25rem]">
-              <div className="rounded-2xl border border-line p-5 lg:shadow-[var(--shadow-lift)]">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_25rem]">
+          <aside aria-label="Price and actions" className="min-w-0 lg:col-start-2 lg:row-start-1">
+            <div className="lg:sticky lg:top-[6rem]">
+              <div className="rounded-[24px] border border-line bg-bg p-5 md:p-6 lg:shadow-[var(--shadow-lift)]">
                 {badges.length > 0 && <div className="mb-3 flex flex-wrap gap-1.5">{badges.map((b) => <Badge key={b.kind} badge={b} />)}</div>}
-                <h1 className="heading text-[clamp(1.75rem,3vw,2.25rem)]">{car.make} {car.model}</h1>
+                <h1 className="heading text-[clamp(1.875rem,3vw,2.5rem)]">{car.make} {car.model}</h1>
                 <p className="mt-1.5 text-[1rem] text-ink-2">{car.variant}</p>
                 <p className="num mt-1 text-[0.9375rem] text-muted">{car.year} · {formatDistance(car.mileage)} · {LABELS.fuel[car.fuel]} · {LABELS.transmission[car.transmission]}</p>
                 <div className="mt-5 border-t border-line pt-5">
@@ -152,14 +154,14 @@ export default async function CarPage({ params }: Props) {
                     </p>
                   )}
                   {isDiscountActive(car) && car.discount_ends_at && <p className="mt-2 text-[0.875rem] font-medium text-danger">Reduced price until {formatDate(car.discount_ends_at, { day: "numeric", month: "long" })}</p>}
-                  {reserved && <p className="mt-3 rounded-xl bg-warning-soft p-3 text-[0.9375rem] text-warning">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
-                  {car.status === "coming_soon" && <p className="mt-3 rounded-xl bg-surface p-3 text-[0.9375rem] text-ink-2">Arriving shortly. Enquire to be first to see it.</p>}
+                  {reserved && <p className="mt-3 rounded-[16px] bg-warning-soft p-3.5 text-[0.9375rem] text-warning">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
+                  {car.status === "coming_soon" && <p className="mt-3 rounded-[16px] bg-surface p-3.5 text-[0.9375rem] text-ink-2">Arriving shortly. Enquire to be first to see it.</p>}
                 </div>
                 <div className="mt-5">
                   <PanelActions car={enquiryCar} url={url} phone={settings.dealer.phone} whatsapp={settings.dealer.whatsapp} sold={sold} reserved={reserved} />
                 </div>
                 {reduced && (
-                  <details className="group mt-4 rounded-xl bg-surface px-4 py-3">
+                  <details className="group mt-4 rounded-[16px] bg-surface px-4 py-3">
                     <summary className="flex cursor-pointer list-none items-center justify-between text-[0.9375rem] font-semibold">
                       Price history <span className="text-[0.8125rem] font-medium text-success">Reduced {(car.price_reduced_at ?? car.discount_starts_at) ? relativeDays((car.price_reduced_at ?? car.discount_starts_at)!) : ""}</span>
                     </summary>
@@ -176,23 +178,23 @@ export default async function CarPage({ params }: Props) {
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <DetailTabs tabs={tabs} />
 
-            <section id="overview" aria-labelledby="overview-h" className="scroll-mt-32 pt-8">
-              <h2 id="overview-h" className="heading-sm text-[1.5rem]">Overview</h2>
+            <section id="overview" aria-labelledby="overview-h" className="scroll-mt-36 pt-8">
+              <h2 id="overview-h" className="heading-sm text-[1.75rem]">Overview</h2>
               <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
-                {facts.map(([I, k, v]) => (
-                  <div key={k} className="rounded-xl bg-surface p-3.5">
-                    <I size={20} className="text-ink-2" />
-                    <dt className="label mt-2">{k}</dt>
+                {facts.map(([I, k, v], n) => (
+                  <div key={k} className="rounded-[18px] bg-surface p-4">
+                    <span className={`grid size-10 place-items-center rounded-full ${FACT_TINTS[n % FACT_TINTS.length]}`}><I size={19} /></span>
+                    <dt className="label mt-3">{k}</dt>
                     <dd className="num mt-0.5 text-[0.9375rem] font-semibold">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <h3 className="mt-8 text-[1.0625rem] font-semibold">From the dealer</h3>
+              <h3 className="heading-sm mt-9 text-[1.1875rem]">From the dealer</h3>
               <p className="mt-2 max-w-[68ch] text-[1rem] leading-relaxed text-ink-2">{car.description}</p>
             </section>
 
-            <section id="spec" aria-labelledby="spec-h" className="scroll-mt-32 pt-12">
-              <h2 id="spec-h" className="heading-sm text-[1.5rem]">Specification</h2>
+            <section id="spec" aria-labelledby="spec-h" className="scroll-mt-36 pt-12">
+              <h2 id="spec-h" className="heading-sm text-[1.75rem]">Specification</h2>
               <div className="mt-3 border-t border-line">
                 {spec.map((g, k) => (
                   <Accordion key={g.title} title={g.title} open={k === 0}>
@@ -208,14 +210,14 @@ export default async function CarPage({ params }: Props) {
               </div>
             </section>
 
-            <section id="features" aria-labelledby="features-h" className="scroll-mt-32 pt-12">
-              <h2 id="features-h" className="heading-sm text-[1.5rem]">Features</h2>
+            <section id="features" aria-labelledby="features-h" className="scroll-mt-36 pt-12">
+              <h2 id="features-h" className="heading-sm text-[1.75rem]">Features</h2>
               <div className="mt-5"><Features groups={groupFeatures(car.features)} /></div>
             </section>
 
-            <section id="checks" aria-labelledby="checks-h" className="scroll-mt-32 pt-12">
-              <h2 id="checks-h" className="heading-sm text-[1.5rem]">History & checks</h2>
-              <ul className="mt-4 divide-y divide-line rounded-2xl border border-line">
+            <section id="checks" aria-labelledby="checks-h" className="scroll-mt-36 pt-12">
+              <h2 id="checks-h" className="heading-sm text-[1.75rem]">History & checks</h2>
+              <ul className="mt-5 divide-y divide-line rounded-[24px] border border-line px-1">
                 {checks.map((c) => (
                   <li key={c.label} className="flex gap-3 p-4">
                     <IconCheckCircle size={22} className={c.ok ? "text-success" : "text-warning"} />
@@ -227,15 +229,15 @@ export default async function CarPage({ params }: Props) {
               <p className="mt-2 flex gap-2 text-[0.8125rem] text-muted"><IconKeys size={16} className="mt-0.5" /> Ask for the service folder and inspection sheet when you visit.</p>
             </section>
 
-            <section id="condition" aria-labelledby="condition-h" className="scroll-mt-32 pt-12">
-              <h2 id="condition-h" className="heading-sm text-[1.5rem]">Condition</h2>
+            <section id="condition" aria-labelledby="condition-h" className="scroll-mt-36 pt-12">
+              <h2 id="condition-h" className="heading-sm text-[1.75rem]">Condition</h2>
               <p className="mt-1.5 max-w-[60ch] text-ink-2">Every mark worth knowing about, photographed and pinned, so nothing surprises you on the forecourt.</p>
               <div className="mt-5"><ConditionReport images={car.images} notes={car.condition ?? []} demo={demo} /></div>
             </section>
 
             {!sold && siteConfig.finance.enabled && (
-              <section id="finance" aria-labelledby="finance-h" className="scroll-mt-32 pt-12">
-                <h2 id="finance-h" className="heading-sm text-[1.5rem]">Finance</h2>
+              <section id="finance" aria-labelledby="finance-h" className="scroll-mt-36 pt-12">
+                <h2 id="finance-h" className="heading-sm text-[1.75rem]">Finance</h2>
                 <p className="mt-1.5 text-ink-2">Based on {formatMoney(dp.price)}. Move the deposit, term and rate.</p>
                 <div className="mt-5"><FinanceCalculator price={dp.price} representative={settings.finance.representativeExample} /></div>
               </section>
@@ -243,12 +245,12 @@ export default async function CarPage({ params }: Props) {
 
             {!sold && (
               <div className="mt-12 grid gap-5 xl:grid-cols-2">
-                <section id="test-drive" aria-labelledby="td-h" className="min-w-0 scroll-mt-32 rounded-2xl border border-line p-5">
-                  <h2 id="td-h" className="heading-sm text-[1.25rem]">Book a test drive</h2>
+                <section id="test-drive" aria-labelledby="td-h" className="on-surface min-w-0 scroll-mt-36 rounded-[24px] bg-surface p-5 md:p-6">
+                  <h2 id="td-h" className="heading-sm text-[1.375rem]">Book a test drive</h2>
                   <div className="mt-4"><TestDrive car={enquiryCar} hours={settings.dealer.hours} /></div>
                 </section>
-                <section aria-labelledby="px-h" className="min-w-0 rounded-2xl border border-line p-5">
-                  <h2 id="px-h" className="heading-sm text-[1.25rem]">Part exchange your car</h2>
+                <section aria-labelledby="px-h" className="on-surface min-w-0 rounded-[24px] bg-surface p-5 md:p-6">
+                  <h2 id="px-h" className="heading-sm text-[1.375rem]">Part exchange your car</h2>
                   <p className="mt-1 text-[0.9375rem] text-ink-2">Tell us what you drive now and we'll take its value off this one.</p>
                   <div className="mt-4"><PartEx carId={car.id} /></div>
                 </section>
@@ -259,12 +261,12 @@ export default async function CarPage({ params }: Props) {
       </div>
 
       {similar.length > 0 && (
-        <section aria-labelledby="sim-h" className="mt-16 bg-surface pb-20 pt-12 md:mt-20">
+        <section aria-labelledby="sim-h" className="panel-bleed mt-16 bg-surface pb-16 pt-14 md:mt-24 md:pb-20 md:pt-20">
           <div className="wrap flex items-end justify-between gap-4">
-            <h2 id="sim-h" className="heading text-[clamp(1.5rem,3vw,2rem)]">{sold ? "Still for sale, and similar" : "Similar cars"}</h2>
-            <Link href={`/cars?body=${car.body}`} className="link text-[0.9375rem]">More {LABELS.body[car.body].toLowerCase()}s</Link>
+            <h2 id="sim-h" data-reveal className="title">{sold ? "Still for sale, and similar" : "Similar cars"}</h2>
+            <Link href={`/cars?body=${car.body}`} className="btn btn-primary btn-sm shrink-0">More {/^[A-Z]+$/.test(LABELS.body[car.body]) ? LABELS.body[car.body] : LABELS.body[car.body].toLowerCase()}s</Link>
           </div>
-          <ul className="no-scrollbar mx-auto mt-6 flex max-w-[80rem] snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:px-8 xl:px-12">
+          <ul className="no-scrollbar mx-auto mt-8 flex max-w-[80rem] snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mt-10 md:px-8 xl:px-12">
             {similar.map((c) => <li key={c.id} className="snap-start"><CarCard car={c} variant="scroller" /></li>)}
           </ul>
         </section>

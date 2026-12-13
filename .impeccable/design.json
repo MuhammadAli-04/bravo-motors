@@ -1,141 +1,787 @@
 {
- "schemaVersion": 2,
- "generatedAt": "2026-11-15T12:47:28.244977Z",
- "title": "Design System: Bravo Motors \u00b7 Template B \"Daylight\"",
- "extensions": {
-  "colorMeta": {
-   "bravo-blue": {
-    "role": "primary",
-    "displayName": "Bravo blue",
-    "canonical": "#1a47d6",
-    "tonalRamp": [
-     "#eaf0fd",
-     "#1a47d6",
-     "#1539ad"
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T21:59:29+00:00",
+  "title": "Design System: Bravo Motors · Soft Showroom",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Showroom Ink",
+        "canonical": "#0b0b0c",
+        "oklch": "oklch(15.0% 0.002 286.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9c9",
+          "#eeeeef"
+        ]
+      },
+      "brand": {
+        "role": "secondary",
+        "displayName": "Bravo Blue",
+        "canonical": "#1453ae",
+        "oklch": "oklch(46.0% 0.158 258.8)",
+        "tonalRamp": [
+          "#060b15",
+          "#132541",
+          "#1f4175",
+          "#2b5fae",
+          "#4c82d4",
+          "#7fa6e2",
+          "#b3cbef",
+          "#e5efff"
+        ]
+      },
+      "brand-hover": {
+        "role": "secondary",
+        "displayName": "Bravo Blue, pressed",
+        "canonical": "#0f428c",
+        "oklch": "oklch(39.4% 0.134 258.8)",
+        "tonalRamp": [
+          "#060b14",
+          "#16253d",
+          "#25426e",
+          "#3560a3",
+          "#5683c8",
+          "#86a7d9",
+          "#b6cbea",
+          "#e7effc"
+        ]
+      },
+      "brand-soft": {
+        "role": "secondary",
+        "displayName": "Blue Wash",
+        "canonical": "#e8effc",
+        "oklch": "oklch(95.1% 0.019 263.0)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232529",
+          "#3f4248",
+          "#5c616b",
+          "#7d838d",
+          "#a1a5ad",
+          "#c7c9ce",
+          "#edeef0"
+        ]
+      },
+      "brand-ink": {
+        "role": "secondary",
+        "displayName": "On Blue",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "tint-green": {
+        "role": "tertiary",
+        "displayName": "Mint Disc",
+        "canonical": "#ebfce4",
+        "oklch": "oklch(97.2% 0.036 136.4)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#222720",
+          "#3d4539",
+          "#596654",
+          "#7a8774",
+          "#9fa99b",
+          "#c5cbc3",
+          "#edefec"
+        ]
+      },
+      "tint-green-ink": {
+        "role": "tertiary",
+        "displayName": "Mint Disc Ink",
+        "canonical": "#2f6a1b",
+        "oklch": "oklch(46.7% 0.127 139.0)",
+        "tonalRamp": [
+          "#070d06",
+          "#192a14",
+          "#2b4c21",
+          "#3d702e",
+          "#5e9250",
+          "#8cb182",
+          "#bad1b4",
+          "#e8f2e6"
+        ]
+      },
+      "tint-orange": {
+        "role": "tertiary",
+        "displayName": "Apricot Disc",
+        "canonical": "#fde9da",
+        "oklch": "oklch(94.6% 0.030 59.3)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292420",
+          "#4a4038",
+          "#6d5e53",
+          "#8f7f73",
+          "#aea39a",
+          "#cfc8c2",
+          "#f1eeeb"
+        ]
+      },
+      "tint-orange-ink": {
+        "role": "tertiary",
+        "displayName": "Apricot Disc Ink",
+        "canonical": "#a2490c",
+        "oklch": "oklch(51.2% 0.135 47.7)",
+        "tonalRamp": [
+          "#120905",
+          "#381d0e",
+          "#653216",
+          "#95491b",
+          "#ba6a3f",
+          "#d19577",
+          "#e5c0ae",
+          "#fbebe3"
+        ]
+      },
+      "tint-blue": {
+        "role": "tertiary",
+        "displayName": "Sky Disc",
+        "canonical": "#e8effc",
+        "oklch": "oklch(95.1% 0.019 263.0)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232529",
+          "#3f4248",
+          "#5c616b",
+          "#7d838d",
+          "#a1a5ad",
+          "#c7c9ce",
+          "#edeef0"
+        ]
+      },
+      "tint-blue-ink": {
+        "role": "tertiary",
+        "displayName": "Sky Disc Ink",
+        "canonical": "#1453ae",
+        "oklch": "oklch(46.0% 0.158 258.8)",
+        "tonalRamp": [
+          "#060b15",
+          "#132541",
+          "#1f4175",
+          "#2b5fae",
+          "#4c82d4",
+          "#7fa6e2",
+          "#b3cbef",
+          "#e5efff"
+        ]
+      },
+      "tint-rose": {
+        "role": "tertiary",
+        "displayName": "Rose Disc",
+        "canonical": "#fde8ee",
+        "oklch": "oklch(94.9% 0.024 358.3)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#292325",
+          "#493f42",
+          "#6c5c61",
+          "#8e7d82",
+          "#ada1a5",
+          "#cec7c9",
+          "#f1edee"
+        ]
+      },
+      "tint-rose-ink": {
+        "role": "tertiary",
+        "displayName": "Rose Disc Ink",
+        "canonical": "#b3244a",
+        "oklch": "oklch(50.7% 0.178 11.7)",
+        "tonalRamp": [
+          "#150708",
+          "#3f151d",
+          "#702232",
+          "#a62f4a",
+          "#cd536a",
+          "#e18793",
+          "#f0b8be",
+          "#ffe8ea"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Page White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Grey",
+        "canonical": "#f5f6f7",
+        "oklch": "oklch(97.3% 0.002 247.8)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414242",
+          "#606162",
+          "#828283",
+          "#a4a5a6",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "canonical": "#eceef0",
+        "oklch": "oklch(94.8% 0.003 247.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e8eaed",
+        "oklch": "oklch(93.6% 0.005 258.3)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Drawn Edge",
+        "canonical": "#d3d7dc",
+        "oklch": "oklch(87.8% 0.008 253.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#404245",
+          "#5e6165",
+          "#7f8387",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Second Ink",
+        "canonical": "#4f4d4d",
+        "oklch": "oklch(42.2% 0.003 17.3)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#434242",
+          "#626161",
+          "#848282",
+          "#a6a4a4",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#686666",
+        "oklch": "oklch(51.2% 0.003 17.2)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#434242",
+          "#626161",
+          "#848282",
+          "#a6a4a4",
+          "#cac9c9",
+          "#efeeee"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "canonical": "#11804a",
+        "oklch": "oklch(52.9% 0.125 155.1)",
+        "tonalRamp": [
+          "#050e08",
+          "#102c1b",
+          "#174e2f",
+          "#1c7345",
+          "#449565",
+          "#7db490",
+          "#b3d3bc",
+          "#e5f2e9"
+        ]
+      },
+      "success-soft": {
+        "role": "status",
+        "displayName": "Success Wash",
+        "canonical": "#e7f5ee",
+        "oklch": "oklch(95.8% 0.017 164.7)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#222624",
+          "#3d4440",
+          "#5a645f",
+          "#7a8580",
+          "#9fa7a3",
+          "#c5cac8",
+          "#edefee"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Reserved Amber",
+        "canonical": "#b45309",
+        "oklch": "oklch(55.5% 0.146 49.0)",
+        "tonalRamp": [
+          "#130804",
+          "#391c0b",
+          "#67310e",
+          "#98460b",
+          "#be6836",
+          "#d49472",
+          "#e7c0ab",
+          "#fcebe2"
+        ]
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Reserved Wash",
+        "canonical": "#fef3c7",
+        "oklch": "oklch(96.2% 0.058 95.6)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#282519",
+          "#48422c",
+          "#6a6140",
+          "#8b8360",
+          "#aca58c",
+          "#cdc9ba",
+          "#f0eee8"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Reduced Red",
+        "canonical": "#c42020",
+        "oklch": "oklch(52.9% 0.198 27.4)",
+        "tonalRamp": [
+          "#160605",
+          "#421410",
+          "#761e1a",
+          "#ae2623",
+          "#d64e45",
+          "#e8857a",
+          "#f5b8b0",
+          "#ffe8e4"
+        ]
+      },
+      "danger-soft": {
+        "role": "status",
+        "displayName": "Danger Wash",
+        "canonical": "#fdecec",
+        "oklch": "oklch(95.7% 0.018 17.5)",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#282424",
+          "#484040",
+          "#6a5e5e",
+          "#8c7f7f",
+          "#aca2a2",
+          "#cdc7c7",
+          "#f0eeee"
+        ]
+      },
+      "sold": {
+        "role": "status",
+        "displayName": "Sold Black",
+        "canonical": "#0b0b0c",
+        "oklch": "oklch(15.0% 0.002 286.1)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9c9",
+          "#eeeeef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The dealer's name across the homepage hero only; decorative, aria-hidden."
+      },
+      "headline": {
+        "displayName": "Section title",
+        "purpose": "Every section title (.title), with one lede line under it."
+      },
+      "page-heading": {
+        "displayName": "Page heading",
+        "purpose": "The h1 of inner pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, tile, panel and sheet titles (.heading-sm); 1rem to 1.5rem by context."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Display prices in Figtree with proportional lining figures; 1.5rem on cards up to 3rem on the detail page."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons and nav links, in the display face."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one line under a title, Second Ink, 48 to 56ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading and UI text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Names a piece of data; tabular figures; never above a heading."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(11 11 12 / 0.04), 0 12px 32px -10px rgb(11 11 12 / 0.16)",
+        "purpose": "Cards on hover, chips floating over photos, the desktop price card."
+      },
+      {
+        "name": "header",
+        "value": "0 1px 2px rgb(11 11 12 / 0.04), 0 10px 30px -12px rgb(11 11 12 / 0.18)",
+        "purpose": "The header card once the page has scrolled past 24px."
+      },
+      {
+        "name": "overlay",
+        "value": "0 2px 6px rgb(11 11 12 / 0.05), 0 28px 56px -16px rgb(11 11 12 / 0.26)",
+        "purpose": "Sheets, the mobile menu, dialogs."
+      },
+      {
+        "name": "photo",
+        "value": "0 2px 4px rgb(11 11 12 / 0.06), 0 30px 60px -24px rgb(11 11 12 / 0.35)",
+        "purpose": "The hero car photo only."
+      },
+      {
+        "name": "button-primary-hover",
+        "value": "0 10px 22px -12px rgb(11 11 12 / 0.55)",
+        "purpose": "Primary button on hover; drops on press."
+      },
+      {
+        "name": "focus-field",
+        "value": "0 0 0 4px rgb(20 83 174 / 0.14)",
+        "purpose": "Field focus glow, with a blue border."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #1453ae; outline-offset: 3px",
+        "purpose": "Global :focus-visible ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All movement: entrances, reveals, photo zoom, sweep, sheets, view transitions."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Small state changes: button press and lift, card lift, pill press."
+      },
+      {
+        "name": "hero-enter",
+        "value": "rise-in 1000ms ease-out-expo; delay calc(var(--i) * 110ms + 80ms)",
+        "purpose": "Hero parts rise 22px out of a 12px blur, once on load ([data-enter])."
+      },
+      {
+        "name": "hero-photo-enter",
+        "value": "photo-in 1300ms ease-out-expo",
+        "purpose": "Hero car photo rises 18px and scales down from 1.05 out of a 10px blur."
+      },
+      {
+        "name": "title-reveal",
+        "value": "900ms ease-out-expo; stagger 90ms",
+        "purpose": "Section titles rise 20px out of a 10px blur the first time they enter view ([data-reveal], html.reveal-on)."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "transform scale(1.04) 900ms ease-out-expo",
+        "purpose": "Photos zoom inside their frames on hover (.zoom-photo)."
+      },
+      {
+        "name": "button-sweep",
+        "value": "background-position 700ms ease-out-expo",
+        "purpose": "Light band sweeps across the primary button on hover."
+      },
+      {
+        "name": "press",
+        "value": "transform scale(0.97)",
+        "purpose": "Buttons and pills on press."
+      },
+      {
+        "name": "card-lift",
+        "value": "translateY(-2px) 300ms ease-out-quart",
+        "purpose": "Cards rise and gain the lift shadow on hover."
+      },
+      {
+        "name": "header-frost",
+        "value": "background, shadow, border 500ms",
+        "purpose": "Header turns frosted (80% white, backdrop blur) on scroll."
+      },
+      {
+        "name": "ticker",
+        "value": "translateX(-50%) 38s linear infinite",
+        "purpose": "Makes ticker; pauses on hover, focus or its button."
+      },
+      {
+        "name": "view-transition",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Car photo morphs between card and detail page."
+      },
+      {
+        "name": "sheet",
+        "value": "340ms ease-out-expo",
+        "purpose": "Sheets slide up on phones, in from the side from 768px."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms; [data-enter] and ticker off",
+        "purpose": "Everything rests under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "26rem"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
     ]
-   },
-   "page-white": {
-    "role": "neutral",
-    "displayName": "Page white",
-    "canonical": "#ffffff"
-   },
-   "surface-grey": {
-    "role": "neutral",
-    "displayName": "Surface grey",
-    "canonical": "#f4f5f7",
-    "tonalRamp": [
-     "#f4f5f7",
-     "#e9ecf0",
-     "#e1e4e8",
-     "#c9ced6"
-    ]
-   },
-   "ink": {
-    "role": "neutral",
-    "displayName": "Ink",
-    "canonical": "#0e1116",
-    "tonalRamp": [
-     "#0e1116",
-     "#454c57",
-     "#5f6876"
-    ]
-   }
   },
-  "typographyMeta": {
-   "display": {
-    "displayName": "Display",
-    "purpose": "Hero headline only."
-   },
-   "heading": {
-    "displayName": "Heading",
-    "purpose": "Page and section titles, prices."
-   },
-   "heading-sm": {
-    "displayName": "Heading small",
-    "purpose": "Card, panel and sheet titles."
-   },
-   "body": {
-    "displayName": "Body",
-    "purpose": "UI and reading text."
-   },
-   "label": {
-    "displayName": "Label",
-    "purpose": "Names data, never above a heading."
-   }
-  },
-  "shadows": [
-   {
-    "name": "lift",
-    "value": "0 1px 2px rgb(14 17 22 / 0.06), 0 8px 24px -6px rgb(14 17 22 / 0.14)",
-    "purpose": "Card hover, sticky price panel."
-   },
-   {
-    "name": "overlay",
-    "value": "0 2px 6px rgb(14 17 22 / 0.06), 0 24px 48px -12px rgb(14 17 22 / 0.24)",
-    "purpose": "Search card, sheets, menus, compare tray."
-   },
-   {
-    "name": "header",
-    "value": "0 1px 0 #e1e4e8, 0 6px 18px -10px rgb(14 17 22 / 0.18)",
-    "purpose": "Header once scrolled."
-   }
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the one action that matters; light sweep on hover, 0.97 press.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">See all 3 cars <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 15px; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 180ms cubic-bezier(0.25,1,0.5,1), background-position 700ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms, transform 200ms cubic-bezier(0.25,1,0.5,1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--color-brand, #1453ae); outline-offset: 3px; } .ds-btn-primary { color: #fff; background-color: var(--color-ink, #0b0b0c); background-image: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%); background-size: 260% 100%; background-position: 120% 0; background-repeat: no-repeat; } .ds-btn-primary:hover { background-position: -20% 0; transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgb(11 11 12 / 0.55); } .ds-btn-primary:active { transform: scale(0.97); box-shadow: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Grey pill for the second choice on a white ground.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">View details</button>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 15px; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 180ms cubic-bezier(0.25,1,0.5,1), background-position 700ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms, transform 200ms cubic-bezier(0.25,1,0.5,1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--color-brand, #1453ae); outline-offset: 3px; } .ds-btn-secondary { background: var(--color-surface, #f5f6f7); color: var(--color-ink, #0b0b0c); } .ds-btn-secondary:hover { background: var(--color-surface-2, #eceef0); }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "White pill with a hairline for quiet actions on a grey panel.",
+      "html": "<div style=\"background:#f5f6f7;padding:16px;border-radius:24px;display:inline-block\"><button class=\"ds-btn ds-btn-light\">Just arrived</button></div>",
+      "css": ".ds-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 15px; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 180ms cubic-bezier(0.25,1,0.5,1), background-position 700ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms, transform 200ms cubic-bezier(0.25,1,0.5,1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--color-brand, #1453ae); outline-offset: 3px; } .ds-btn-light { background: var(--color-bg, #fff); color: var(--color-ink, #0b0b0c); box-shadow: inset 0 0 0 1px var(--color-line, #e8eaed); } .ds-btn-light:hover { box-shadow: inset 0 0 0 1px var(--color-line-strong, #d3d7dc), 0 8px 20px -14px rgb(11 11 12 / 0.4); transform: translateY(-1px); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Filled grey field that turns white with a blue edge and glow on focus.",
+      "html": "<input class=\"ds-field\" type=\"email\" placeholder=\"you@example.com\" aria-label=\"Email address\">",
+      "css": ".ds-field { width: 100%; max-width: 320px; min-height: 46px; background: var(--color-surface, #f5f6f7); border: 1px solid transparent; border-radius: 12px; padding: 10px 15px; color: var(--color-ink, #0b0b0c); font-size: 16px; font-family: inherit; transition: border-color 140ms, box-shadow 140ms, background-color 140ms; } .ds-field::placeholder { color: #787676; } .ds-field:hover { border-color: var(--color-line-strong, #d3d7dc); } .ds-field:focus, .ds-field:focus-visible { outline: none; background: var(--color-bg, #fff); border-color: var(--color-brand, #1453ae); box-shadow: 0 0 0 4px rgb(20 83 174 / 0.14); }"
+    },
+    {
+      "name": "Filter Pills",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Grey pills for collections and filters; the selected one is blue.",
+      "html": "<div class=\"ds-pills\"><button class=\"ds-pill\" aria-pressed=\"true\">Just arrived</button><button class=\"ds-pill\" aria-pressed=\"false\">Reduced</button><button class=\"ds-pill\" aria-pressed=\"false\">Electric &amp; hybrid</button></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 8px; } .ds-pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--color-surface, #f5f6f7); color: var(--color-ink, #0b0b0c); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 160ms, color 160ms, transform 160ms cubic-bezier(0.25,1,0.5,1); } .ds-pill:hover { background: var(--color-surface-2, #eceef0); } .ds-pill:active { transform: scale(0.97); } .ds-pill:focus-visible { outline: 2px solid #1453ae; outline-offset: 3px; } .ds-pill[aria-pressed=\"true\"] { background: var(--color-brand, #1453ae); color: #fff; }"
+    },
+    {
+      "name": "Badges and Tag",
+      "kind": "chip",
+      "refersTo": "badge-new",
+      "description": "Status badges on photos (blue New, red Reduced, amber Reserved, black Sold) and the grey body-type tag.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-new\">New</span><span class=\"ds-badge ds-reduced\">Reduced</span><span class=\"ds-badge ds-reserved\">Reserved</span><span class=\"ds-badge ds-sold\">Sold</span><span class=\"ds-tag\">SUV</span></div>",
+      "css": ".ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .ds-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-size: 13px; font-weight: 700; line-height: 1; box-shadow: 0 1px 2px rgb(11 11 12 / 0.12); } .ds-new { background: #1453ae; color: #fff; } .ds-reduced { background: #c42020; color: #fff; } .ds-reserved { background: #fef3c7; color: #b45309; } .ds-sold { background: #0b0b0c; color: #fff; } .ds-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: 999px; background: #f5f6f7; color: #4f4d4d; font-size: 13px; font-weight: 500; }"
+    },
+    {
+      "name": "Car Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with a hairline and a mounted photo inset 12px; lifts on hover while the photo zooms.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-photo\"><div class=\"ds-card-img\"></div><span class=\"ds-card-badge\">New</span></div><div class=\"ds-card-body\"><div class=\"ds-card-meta\"><span class=\"ds-card-tag\">SUV</span><b>2020</b></div><h3 class=\"ds-card-title\">Kia Niro</h3><p class=\"ds-card-facts\">41,200 miles · Hybrid · Automatic</p><p class=\"ds-card-price\">£11,500</p><span class=\"ds-card-cta\">View details</span></div></article>",
+      "css": ".ds-card { width: 300px; padding: 12px; background: #fff; border: 1px solid var(--color-line, #e8eaed); border-radius: 24px; transition: box-shadow 300ms cubic-bezier(0.25,1,0.5,1), transform 300ms cubic-bezier(0.25,1,0.5,1), border-color 300ms; } .ds-card:hover { box-shadow: 0 1px 2px rgb(11 11 12 / 0.04), 0 12px 32px -10px rgb(11 11 12 / 0.16); transform: translateY(-2px); border-color: transparent; } .ds-card-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #f5f6f7; } .ds-card-img { position: absolute; inset: 0; background: linear-gradient(160deg, #dfe3e8 0%, #c5ccd4 55%, #9aa3ad 100%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1); } .ds-card:hover .ds-card-img { transform: scale(1.04); } .ds-card-badge { position: absolute; top: 12px; left: 12px; height: 28px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; background: #1453ae; color: #fff; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-size: 13px; font-weight: 700; } .ds-card-body { padding: 16px 8px 4px; } .ds-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); } .ds-card-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: 999px; background: #f5f6f7; color: #4f4d4d; font-size: 13px; font-weight: 500; } .ds-card-title { margin: 12px 0 0; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 21px; letter-spacing: -0.015em; line-height: 1.15; } .ds-card-facts { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #4f4d4d; font-variant-numeric: tabular-nums; } .ds-card-price { margin: 16px 0 0; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1; } .ds-card-cta { margin-top: 16px; display: flex; justify-content: center; align-items: center; min-height: 46px; border-radius: 999px; background: #f5f6f7; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 15px; transition: background-color 180ms, color 160ms; } .ds-card:hover .ds-card-cta { background: #0b0b0c; color: #fff; }"
+    },
+    {
+      "name": "Reason Card with Tint Disc",
+      "kind": "card",
+      "refersTo": "disc-green",
+      "description": "White card on a grey panel: one pastel disc, one icon, one idea.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-reason\"><span class=\"ds-disc\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z\"/><path d=\"M9 12l2 2 4-4\"/></svg></span><h3>History checked</h3><p>One plain sentence about the check, read from the owner's own settings.</p></div></div>",
+      "css": ".ds-panel { background: #f5f6f7; border-radius: 32px; padding: 24px; } .ds-reason { max-width: 280px; background: #fff; border: 1px solid #e8eaed; border-radius: 24px; padding: 24px; } .ds-disc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: var(--color-tint-green, #ebfce4); color: var(--color-tint-green-ink, #2f6a1b); } .ds-reason h3 { margin: 24px 0 0; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.015em; line-height: 1.15; } .ds-reason p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #4f4d4d; }"
+    },
+    {
+      "name": "Floating Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "White header card inset from the edges; frosts with a soft shadow once the page scrolls.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-wordmark\">Bravo Motors<i></i></span><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Used cars <span class=\"ds-count\">3</span></a><a href=\"#\">Sell your car</a><a href=\"#\">Visit us</a></nav><span class=\"ds-search\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/></svg> Search</span><a class=\"ds-contact\" href=\"#\">Contact us</a></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 10px 0 24px; border: 1px solid #e8eaed; border-radius: 24px; background: #fff; transition: background-color 500ms, box-shadow 500ms, border-color 500ms; } .ds-header:hover { background: rgb(255 255 255 / 0.8); border-color: rgb(255 255 255 / 0.6); box-shadow: 0 1px 2px rgb(11 11 12 / 0.04), 0 10px 30px -12px rgb(11 11 12 / 0.18); backdrop-filter: blur(24px) saturate(1.5); } .ds-wordmark { font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 800; font-size: 21px; letter-spacing: -0.045em; line-height: 1; display: inline-flex; align-items: baseline; } .ds-wordmark i { width: 6px; height: 6px; margin-left: 2px; border-radius: 999px; background: #1453ae; } .ds-nav { flex: 1; display: flex; justify-content: center; gap: 4px; } .ds-nav a { position: relative; padding: 8px 14px; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; color: #0b0b0c; text-decoration: none; } .ds-nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: #0b0b0c; transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover::after, .ds-nav a[aria-current=\"page\"]::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2px solid #1453ae; outline-offset: 3px; border-radius: 999px; } .ds-count { margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: #f5f6f7; color: #4f4d4d; font-size: 12px; font-weight: 600; } .ds-search { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; background: #f5f6f7; color: #4f4d4d; font-size: 14px; } .ds-contact { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; background: #0b0b0c; color: #fff; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 14px; text-decoration: none; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Section title and one lede line, with the section's single action as a black pill on the right. The only block (with the hero) that rises out of blur.",
+      "html": "<div class=\"ds-head\"><div><h2>Just arrived</h2><p>The newest cars on the forecourt, each with its full price and real photos.</p></div><a class=\"ds-head-btn\" href=\"#\">See all 3 cars <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; animation: ds-rise 900ms cubic-bezier(0.16,1,0.3,1) both; } .ds-head h2 { margin: 0; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -0.032em; line-height: 1.02; } .ds-head p { margin: 12px 0 0; max-width: 56ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; color: #4f4d4d; } .ds-head-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #0b0b0c; color: #fff; font-family: var(--font-heading, Figtree, 'Helvetica Neue', Arial, sans-serif); font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 200ms cubic-bezier(0.25,1,0.5,1); } .ds-head-btn:hover { transform: translateY(-1px); } .ds-head-btn:active { transform: scale(0.97); } .ds-head-btn:focus-visible { outline: 2px solid #1453ae; outline-offset: 3px; } @keyframes ds-rise { from { opacity: 0; transform: translateY(20px); filter: blur(10px); } } @media (prefers-reduced-motion: reduce) { .ds-head { animation: none; } }"
+    }
   ],
-  "motion": [
-   {
-    "name": "ease-out-expo",
-    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "purpose": "All movement: hero scrub, view transitions, card reflow, sheets."
-   },
-   {
-    "name": "ui-fast",
-    "value": "150-250ms",
-    "purpose": "Hovers and state changes."
-   },
-   {
-    "name": "morph",
-    "value": "420ms",
-    "purpose": "Card photo to detail gallery view transition."
-   }
-  ],
-  "breakpoints": [
-   {
-    "name": "md",
-    "value": "768px"
-   },
-   {
-    "name": "lg",
-    "value": "1024px"
-   },
-   {
-    "name": "xl",
-    "value": "1280px"
-   }
-  ]
- },
- "components": [
-  {
-   "name": "Primary Button",
-   "kind": "button",
-   "refersTo": "button-primary",
-   "description": "The main action on any surface.",
-   "html": "<button class=\"ds-btn\">Show 15 cars</button>",
-   "css": ".ds-btn{background:#1a47d6;color:#fff;font:600 15px/1 Geist,system-ui;height:46px;padding:0 18px;border-radius:10px;border:0;box-shadow:0 1px 2px rgb(26 71 214/.25)}"
-  },
-  {
-   "name": "Pill",
-   "kind": "chip",
-   "refersTo": "pill",
-   "description": "Quick collections and filter options; selected fills ink.",
-   "html": "<span class=\"ds-pill\">Automatic</span><span class=\"ds-pill on\">Electric & hybrid</span>",
-   "css": ".ds-pill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #c9ced6;font:500 14px Geist,system-ui;margin-right:6px}.ds-pill.on{background:#0e1116;color:#fff;box-shadow:none}"
+  "narrative": {
+    "northStar": "The Soft Showroom",
+    "overview": "The site is a bright, quiet showroom rather than a classifieds page. A white page holds soft grey panels inset from the edge of the screen, each panel carrying one idea; inside them sit white cards with the car photo set into the card like a print in a mount. The only heavy things are the dealer's name, set huge in black Figtree at the top of the homepage with a real car from stock parked over its letters, and the black pill buttons. Everything else is light grey, hairline and white, so the photographs of the cars do the talking.\n\nDensity is calm on the public site and tighter in admin, which uses the same parts on a grey ground. Numbers (prices, mileage, counts) are set in tabular figures and come from the stock itself, so the interface can afford to be plain: its job is to make real stock legible, not to dress it up. The theme took its cue from the DriveNow Framer template and its small motion details from RoyalCar; both were references only, and no code, copy or imagery came from either.\n\nMotion is soft and once-only. The hero rises out of a blur on load, section titles do the same the first time they scroll in, photos zoom slightly inside their frames on hover, and the primary button sweeps a band of light. Nothing is scroll-linked and every sequence rests under reduced motion.",
+    "keyCharacteristics": [
+      "White page; grey panels (radius 32) inset from the viewport, never full-bleed.",
+      "White cards with a hairline and a photo inset 12px inside them.",
+      "Black pill primary buttons; blue kept for badges, active filters, links and focus.",
+      "Figtree bold/black for headings, buttons and prices; Geist for everything read.",
+      "Pastel tint discs carry one icon per idea.",
+      "Floating header card that frosts on scroll; black rounded footer panel.",
+      "Blur-rise motion on the hero (once) and section titles only."
+    ],
+    "rules": [
+      {
+        "name": "The Ink-Acts, Blue-Marks Rule",
+        "body": "Buttons that do something are ink (or grey/white). Blue marks state and navigation: a badge, a selected filter, a link, focus. A blue primary button is off-system.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status-Means-Something Rule",
+        "body": "Green, amber, red and sold-black appear only when they carry a car's real status or a form's real state, never as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One-Tint-Per-Idea Rule",
+        "body": "A tint appears only as a disc behind one icon that stands for one idea; tints never fill cards, panels or text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Face Rule",
+        "body": "Figtree is for things you scan (headings, buttons, nav, prices, the wordmark); Geist is for things you read. Neither borrows the other's job.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular-Numbers Rule",
+        "body": "Every price, mileage, count, year and phone number in running UI uses tabular lining figures; only big display prices switch to proportional figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Inset Panel Rule",
+        "body": "No section bleeds to the screen edge: grey panels and the footer always keep their inset margins and rounded corners at every width.",
+        "section": "layout"
+      },
+      {
+        "name": "The Small-Stock Rule",
+        "body": "The homepage must read well with three cars. The makes ticker only appears with three or more makes in stock; body-type tiles only appear when at least two tiles each hold fewer cars than the whole stock (tiles that all contain every car are not a choice); and no photo appears twice on the homepage: the hero's frame is claimed first and every later tile or section image takes an unused frame.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lift-On-Response Rule",
+        "body": "A card earns a shadow by being hovered; at rest it has a hairline and nothing else. On hover it rises 2px, the shadow arrives and the hairline goes transparent.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Frost-On-Scroll Rule",
+        "body": "The header is a solid white card with a hairline at the top of the page; past 24px of scroll it becomes 80% white with a heavy backdrop blur, a white edge and the header shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Mounted Photo Rule",
+        "body": "A car photo inside a card never touches the card's edge: it sits 12px in with its own 16px radius, like a print in a mount.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Titles-Only Reveal Rule",
+        "body": "Blur-rise belongs to the hero and to section titles. Cards, grids, photos and prices are never animated in; they are simply there.",
+        "section": "components"
+      },
+      {
+        "name": "The Once-Only Rule",
+        "body": "The hero plays its entrance a single time on load, and each title reveals once; nothing replays, loops on scroll or is tied to scroll position. The ticker is the only continuous motion, and it can be paused.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** make primary actions ink pills (46px, radius 999) and let the light sweep and 0.97 press be their only flourish.",
+      "**Do** reserve Bravo Blue (#1453ae) for badges, the active filter, links, chips and focus.",
+      "**Do** nest radii panel 32 > card 24 > mounted photo 16, with 12px of card around the photo.",
+      "**Do** keep grey panels and the footer inset from the viewport edge at every width.",
+      "**Do** flip fields and pills to white when they sit on a grey panel, and give admin fields a drawn edge.",
+      "**Do** set every price, mileage and count in tabular figures, and take every number from the stock.",
+      "**Do** put one tinted disc with one icon at the head of each reason card, cycling green, orange, blue, rose.",
+      "**Do** hide the ticker below three makes and the body-type tiles unless at least two of them split the stock, and never show the same photo twice on the homepage.",
+      "**Do** give every motion sequence a resting state under reduced motion."
+    ],
+    "donts": [
+      "**Don't** make a primary button blue, or use blue as a section or card background.",
+      "**Don't** animate cards, grids or photos into view; only the hero and section titles rise out of blur.",
+      "**Don't** run a full-bleed hero photo with a search form overlapping it (the rejected earlier look), or let any panel touch the screen edge.",
+      "**Don't** put a shadow on a card at rest; lift it on hover.",
+      "**Don't** use the tints or status colours as decoration.",
+      "**Don't** set body copy, ledes or labels in Figtree, or headings and buttons in Geist.",
+      "**Don't** link motion to scroll position or replay the hero entrance."
+    ]
   }
- ],
- "narrative": {
-  "northStar": "One car, one continuous object: the photo moves between views and never pops.",
-  "rules": [
-   "The price is ink.",
-   "One brand colour.",
-   "No eyebrows."
-  ]
- }
 }

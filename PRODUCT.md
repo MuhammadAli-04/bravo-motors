@@ -43,7 +43,7 @@ A single dealer's real stock, shown honestly: sold cars stay visible, price drop
 - Name: Bravo Motors (UK).
 - No logo or colours supplied: wordmark and palette are invented and held in design tokens for a quick swap.
 - Voice: direct and plain, specific to a car dealer. No filler slogans.
-- This repo is Template B "Daylight": a bright, photo-led, polished standard UK dealer site (quality bar: online car retailers, approved-used sites). Template A, the dark showroom build, lives in a separate repo and its look must not appear here.
+- This repo's look is the "soft showroom" world (December 2026 revamp, branch feat/revamp-drivenow): white page, inset rounded grey panels, white cards with inset photos, black pill buttons, Figtree headings. The client rejected the earlier "Daylight" look (full-bleed hero photo with an overlapping search card); the user pinned the DriveNow Framer template as the theme reference and RoyalCar as the motion reference. Template A, the dark showroom build, lives in a separate repo and its look must not appear here.
 
 ## Evidence on Hand
 

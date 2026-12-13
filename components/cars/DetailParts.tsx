@@ -226,7 +226,7 @@ export function DetailTabs({ tabs }: { tabs: { id: string; label: string }[] }) 
     return () => io.disconnect();
   }, [tabs]);
   return (
-    <nav aria-label="On this page" className="sticky top-16 z-20 -mx-5 border-b border-line bg-bg/95 px-5 backdrop-blur-sm md:top-[4.25rem] md:mx-0 md:px-0">
+    <nav aria-label="On this page" className="sticky top-16 z-20 -mx-5 border-b border-line bg-bg/95 px-5 backdrop-blur-sm md:top-[4.75rem] md:mx-0 md:px-0">
       <ul className="no-scrollbar flex gap-1 overflow-x-auto">
         {tabs.map((t) => (
           <li key={t.id} className="shrink-0">

@@ -8,7 +8,7 @@ import { siteConfig } from "@/site.config";
 export function Price({ car, size = "md", showMonthly = true, now, align = "start" }: { car: CarLite; size?: "sm" | "md" | "lg" | "xl"; showMonthly?: boolean; now?: number; align?: "start" | "end" }) {
   const dp = displayPrice(car, now);
   const sold = car.status === "sold";
-  const big = { sm: "text-[1.0625rem]", md: "text-[1.375rem]", lg: "text-[1.75rem]", xl: "text-[2.25rem] md:text-[2.75rem]" }[size];
+  const big = { sm: "text-[1.125rem]", md: "text-[1.5rem]", lg: "text-[1.875rem]", xl: "text-[2.5rem] md:text-[3rem]" }[size];
   return (
     <div className={`num leading-none ${align === "end" ? "text-end" : ""}`}>
       {dp.was && !sold && (

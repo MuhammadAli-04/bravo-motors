@@ -1,15 +1,13 @@
 import type { Badge as B } from "@/lib/status";
 
-/** Wordmark: "Bravo" heavy in the heading face, "Motors" lighter beside it. One component, swap here. */
+/** Wordmark: the name set in the display face, heavy and close, with a small blue full stop. One component, swap here. */
 export function Wordmark({ className = "", inverse = false }: { className?: string; inverse?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 select-none ${className}`} aria-label="Bravo Motors">
-      <span aria-hidden className={`heading grid size-8 place-items-center rounded-[9px] pb-px text-[1.125rem] ${inverse ? "bg-white text-brand" : "bg-brand text-white"}`}>
-        B
+    <span className={`inline-flex items-baseline select-none ${className}`} aria-label="Bravo Motors">
+      <span aria-hidden className={`font-[family-name:var(--font-heading)] text-[1.3125rem] font-extrabold leading-none tracking-[-0.045em] ${inverse ? "text-white" : "text-ink"}`}>
+        Bravo Motors
       </span>
-      <span aria-hidden className="heading text-[1.25rem] leading-none tracking-[-0.03em]">
-        Bravo<span className="font-semibold text-muted"> Motors</span>
-      </span>
+      <span aria-hidden className={`ms-0.5 size-[0.4rem] rounded-full ${inverse ? "bg-white/70" : "bg-brand"}`} />
     </span>
   );
 }
@@ -17,17 +15,17 @@ export function Wordmark({ className = "", inverse = false }: { className?: stri
 const BADGE_STYLES: Record<B["kind"], string> = {
   sold: "bg-sold text-white",
   reserved: "bg-warning-soft text-warning",
-  coming_soon: "bg-white text-ink ring-1 ring-line-strong",
+  coming_soon: "bg-white text-ink",
   discounted: "bg-danger text-white",
   price_drop: "bg-danger text-white",
   new: "bg-brand text-white",
-  featured: "bg-white text-ink ring-1 ring-line-strong",
+  featured: "bg-brand text-white",
 };
 
 /** One badge component everywhere. Max two per card, priority Sold > Reserved > Reduced > New (rule in lib/status). */
 export function Badge({ badge, className = "" }: { badge: B; className?: string }) {
   return (
-    <span className={`inline-flex h-6 items-center rounded-full px-2.5 text-[0.75rem] font-semibold leading-none ${BADGE_STYLES[badge.kind]} ${className}`}>
+    <span className={`inline-flex h-7 items-center rounded-full px-3 font-[family-name:var(--font-heading)] text-[0.8125rem] font-bold leading-none shadow-[0_1px_2px_rgb(11_11_12/0.12)] ${BADGE_STYLES[badge.kind]} ${className}`}>
       {badge.kind === "price_drop" ? "Reduced" : badge.label}
     </span>
   );

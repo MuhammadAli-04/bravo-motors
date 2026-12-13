@@ -6,8 +6,8 @@ import { carTitle, formatDistance, formatMoney, plateNo, specLine } from "@/lib/
 import { badgesFor, displayPrice } from "@/lib/status";
 import { LABELS, type Car } from "@/lib/types";
 
-/** Template B daylight palette. ground = page, paper = ink text, accent = brand blue. */
-const C = { ground: "#ffffff", paper: "#0e1116", paper2: "#454c57", muted: "#5f6876", accent: "#1a47d6", ink: "#ffffff", line: "#e1e4e8", danger: "#c42020", success: "#11804a" };
+/** Soft showroom palette. ground = page, paper = ink text, accent = brand blue. */
+const C = { ground: "#ffffff", paper: "#0b0b0c", paper2: "#4f4d4d", muted: "#686666", accent: "#1453ae", ink: "#ffffff", line: "#e8eaed", danger: "#c42020", success: "#11804a" };
 
 async function fonts() {
   const f = (n: string) => readFile(path.join(process.cwd(), "lib/og-fonts", n));

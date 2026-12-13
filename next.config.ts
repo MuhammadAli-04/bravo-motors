@@ -9,9 +9,11 @@ const config: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75, 85],
     deviceSizes: [390, 640, 768, 1024, 1440, 1920],
-    remotePatterns: supabaseHost
-      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
-      : [],
+    remotePatterns: [
+      ...(supabaseHost ? [{ protocol: "https" as const, hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : []),
+      // The hero's stand-in car until public/hero/suv.png is saved locally (components/home/Hero.tsx).
+      { protocol: "https" as const, hostname: "cdn.pixabay.com", pathname: "/photo/2026/01/23/16/43/**" },
+    ],
   },
   experimental: { optimizePackageImports: ["motion", "gsap"] },
   async headers() {

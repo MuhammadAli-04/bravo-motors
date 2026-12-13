@@ -54,7 +54,7 @@ export function Gallery({ carId, images, title, sold, video }: { carId: string; 
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
   };
 
-  if (!n) return <div className="aspect-[3/2] rounded-2xl bg-surface" />;
+  if (!n) return <div className="aspect-[3/2] rounded-[24px] bg-surface" />;
   const [cover, ...rest] = images;
   const small = rest.slice(0, 4);
   const img = images[i];
@@ -62,21 +62,21 @@ export function Gallery({ carId, images, title, sold, video }: { carId: string; 
   return (
     <div>
       {/* Desktop mosaic */}
-      <div className={`relative hidden gap-2 md:grid ${small.length ? "md:grid-cols-[2fr_1fr] lg:grid-cols-[1.75fr_1fr]" : ""}`}>
-        <button type="button" onClick={() => show(0)} className={`group relative overflow-hidden rounded-2xl bg-surface ${small.length ? "aspect-[3/2] md:rounded-e-md" : "aspect-[16/9]"} ${sold ? "is-sold" : ""}`} aria-label={`Open photo 1 of ${n} full screen`}>
+      <div className={`relative hidden gap-3 md:grid ${small.length ? "md:grid-cols-[2fr_1fr] lg:grid-cols-[1.75fr_1fr]" : ""}`}>
+        <button type="button" onClick={() => show(0)} className={`group relative overflow-hidden rounded-[24px] bg-surface ${small.length ? "aspect-[3/2]" : "aspect-[16/9]"} ${sold ? "is-sold" : ""}`} aria-label={`Open photo 1 of ${n} full screen`}>
           <ViewTransition name={`car-${carId}`} share="morph" default="none">
             <div className="absolute inset-0">
               <Image src={cover.url} alt={cover.alt} fill priority sizes="(min-width:1280px) 760px, (min-width:768px) 62vw, 100vw" quality={85}
-                className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.015]" style={{ objectPosition: pos(cover) }} />
+                className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" style={{ objectPosition: pos(cover) }} />
             </div>
           </ViewTransition>
           {sold && <SoldBand large />}
         </button>
         {small.length > 0 && (
-          <div className={`grid gap-2 overflow-hidden rounded-e-2xl rounded-s-md ${small.length >= 3 ? "grid-cols-2 grid-rows-2" : small.length === 2 ? "grid-rows-2" : ""}`}>
+          <div className={`grid gap-3 ${small.length >= 3 ? "grid-cols-2 grid-rows-2" : small.length === 2 ? "grid-rows-2" : ""}`}>
             {small.map((im, k) => (
               <button key={im.id} type="button" onClick={() => show(k + 1)} aria-label={`Open photo ${k + 2} of ${n} full screen`}
-                className={`group relative overflow-hidden rounded-md bg-surface ${small.length === 3 && k === 2 ? "col-span-2" : ""} ${sold ? "is-sold" : ""}`}>
+                className={`group relative overflow-hidden rounded-[20px] bg-surface ${small.length === 3 && k === 2 ? "col-span-2" : ""} ${sold ? "is-sold" : ""}`}>
                 <Image src={im.url} alt={im.alt} fill sizes="(min-width:1280px) 220px, 18vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" style={{ objectPosition: pos(im) }} />
               </button>
             ))}

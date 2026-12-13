@@ -106,7 +106,7 @@ export function PhotoPicker() {
         className={`flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[var(--radius-control)] border-2 border-dashed px-4 py-5 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${over ? "border-brand bg-brand-soft" : "border-line-strong bg-surface hover:border-brand"} ${full ? "pointer-events-none opacity-50" : ""}`}
       >
         <input ref={input} type="file" accept="image/*" multiple disabled={full} aria-labelledby="f-photos-label" aria-describedby="f-photos-hint" className="sr-only" onChange={(e) => add(e.currentTarget.files)} />
-        <span className="grid size-10 place-items-center rounded-full bg-bg text-brand shadow-[0_1px_2px_rgb(14_17_22/0.12)]"><IconCamera size={20} /></span>
+        <span className="grid size-10 place-items-center rounded-full bg-bg text-brand shadow-[0_1px_2px_rgb(11_11_12/0.12)]"><IconCamera size={20} /></span>
         <span className="font-semibold text-ink">{busy ? "Preparing photos…" : full ? "Photo limit reached" : photos.length ? "Add more photos" : "Add photos"}</span>
         <span className="text-[0.8125rem] text-muted">Drag them here or tap to choose</span>
       </label>
@@ -125,7 +125,7 @@ export function PhotoPicker() {
                 type="button"
                 onClick={() => remove(p.id)}
                 aria-label={`Remove photo ${i + 1}`}
-                className="absolute end-1 top-1 grid size-7 place-items-center rounded-full bg-bg/95 text-ink shadow-[0_1px_3px_rgb(14_17_22/0.25)] hover:bg-bg"
+                className="absolute end-1 top-1 grid size-7 place-items-center rounded-full bg-bg/95 text-ink shadow-[0_1px_3px_rgb(11_11_12/0.25)] hover:bg-bg"
               >
                 <IconClose size={14} />
               </button>
@@ -146,7 +146,7 @@ export function HistorySwitch({ name = "meta.history" }: { name?: string }) {
       <label className="field flex cursor-pointer items-center justify-between gap-3">
         <span className={on ? "text-ink" : "text-muted"}>{on ? "Yes" : "No"}</span>
         <input type="checkbox" role="switch" aria-label="Service history" className="peer sr-only" checked={on} onChange={() => setOn((v) => !v)} />
-        <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-surface-2 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-[0_1px_2px_rgb(14_17_22/0.3)] after:transition-transform peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand rtl:peer-checked:after:-translate-x-5" />
+        <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-surface-2 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-[0_1px_2px_rgb(11_11_12/0.3)] after:transition-transform peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand rtl:peer-checked:after:-translate-x-5" />
       </label>
       <input type="hidden" name={name} value={on ? "Yes" : "No"} />
     </div>
