@@ -1,17 +1,13 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Bravo Motors · Template B "Daylight" design tokens.
-   Re-brand in five minutes: change --color-brand (and its two tints) and the
-   two font files below. Components read only from these tokens.
+   Bravo Motors · "Showroom Daylight" design tokens.
+   A light, soft-grey showroom: white floating cards on cool grey panels,
+   black pill buttons, one blue for links and status. Display face Figtree
+   (loaded in app/layout.tsx), body Geist (self-hosted below).
+   Re-brand: change --color-brand and its tints; components read tokens only.
    ─────────────────────────────────────────────────────────────────────────── */
 
-@font-face {
-  font-family: "Bravo Heading";
-  src: url("./fonts/schibsted-grotesk-var.woff2") format("woff2-variations");
-  font-weight: 400 900;
-  font-display: swap;
-}
 @font-face {
   font-family: "Bravo UI";
   src: url("./fonts/geist-var.woff2") format("woff2-variations");
@@ -26,21 +22,31 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Daylight neutrals, very slightly cool. */
+  /* Showroom neutrals: white cards on cool grey panels, near-black ink. */
   --color-bg: #ffffff;
-  --color-surface: #f4f5f7;
-  --color-surface-2: #e9ecf0;
-  --color-line: #e1e4e8;
-  --color-line-strong: #c9ced6;
-  --color-ink: #0e1116;
-  --color-ink-2: #454c57;
-  --color-muted: #5f6876;
+  --color-surface: #f5f6f7;
+  --color-surface-2: #eceef0;
+  --color-line: #e8eaed;
+  --color-line-strong: #d3d7dc;
+  --color-ink: #0b0b0c;
+  --color-ink-2: #4f4d4d;
+  --color-muted: #686666;
 
-  /* The one brand colour: actions, links, focus, New in. */
-  --color-brand: #1a47d6;
-  --color-brand-hover: #1539ad;
-  --color-brand-soft: #eaf0fd;
+  /* Blue: links, focus, badges and the active filter. Primary buttons are ink. */
+  --color-brand: #1453ae;
+  --color-brand-hover: #0f428c;
+  --color-brand-soft: #e8effc;
   --color-brand-ink: #ffffff;
+
+  /* Soft tints for icon discs (one per idea, never decoration on its own). */
+  --color-tint-green: #ebfce4;
+  --color-tint-green-ink: #2f6a1b;
+  --color-tint-orange: #fde9da;
+  --color-tint-orange-ink: #a2490c;
+  --color-tint-blue: #e8effc;
+  --color-tint-blue-ink: #1453ae;
+  --color-tint-rose: #fde8ee;
+  --color-tint-rose-ink: #b3244a;
 
   /* Status colours carry meaning only. */
   --color-success: #11804a;
@@ -49,17 +55,19 @@
   --color-warning-soft: #fef3c7;
   --color-danger: #c42020;
   --color-danger-soft: #fdecec;
-  --color-sold: #0e1116;
+  --color-sold: #0b0b0c;
 
-  --font-heading: "Bravo Heading", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
   --font-sans: "Bravo UI", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-card: 14px;
-  --radius-control: 10px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-control: 12px;
 
-  --shadow-lift: 0 1px 2px rgb(14 17 22 / 0.06), 0 8px 24px -6px rgb(14 17 22 / 0.14);
-  --shadow-overlay: 0 2px 6px rgb(14 17 22 / 0.06), 0 24px 48px -12px rgb(14 17 22 / 0.24);
-  --shadow-header: 0 1px 0 var(--color-line), 0 6px 18px -10px rgb(14 17 22 / 0.18);
+  --shadow-lift: 0 1px 2px rgb(11 11 12 / 0.04), 0 12px 32px -10px rgb(11 11 12 / 0.16);
+  --shadow-overlay: 0 2px 6px rgb(11 11 12 / 0.05), 0 28px 56px -16px rgb(11 11 12 / 0.26);
+  --shadow-header: 0 1px 2px rgb(11 11 12 / 0.04), 0 10px 30px -12px rgb(11 11 12 / 0.18);
+  --shadow-photo: 0 2px 4px rgb(11 11 12 / 0.06), 0 30px 60px -24px rgb(11 11 12 / 0.35);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -81,13 +89,13 @@
   body {
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.5;
+    line-height: 1.55;
     min-height: 100dvh;
   }
-  ::selection { background: var(--color-brand); color: var(--color-brand-ink); }
-  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-ink); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 8px; }
   input, textarea, select { caret-color: var(--color-brand); }
-  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -96,19 +104,22 @@
 }
 
 @layer components {
-  /* Headings: Schibsted Grotesk, heavy and tight. */
+  /* Headings: Figtree, bold and close-set. */
   .heading {
     font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     line-height: 1.04;
   }
   .heading-sm {
     font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.015em;
     line-height: 1.15;
   }
+  /* Section title and its one-line note, used on every page. */
+  .title { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.032em; line-height: 1.02; font-size: clamp(2rem, 4.4vw, 3.25rem); }
+  .lede { font-size: clamp(1rem, 1.3vw, 1.125rem); color: var(--color-ink-2); line-height: 1.5; }
   /* Numbers that line up: prices, mileage, specs, counts. */
   .num {
     font-variant-numeric: tabular-nums lining-nums;
@@ -123,75 +134,98 @@
     font-weight: 500;
   }
 
-  /* ── Buttons ── */
+  /* ── Buttons: pills in the display face. Primary is ink with a light sweep on hover. ── */
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 2.875rem;
-    padding: 0 1.125rem;
-    border-radius: var(--radius-control);
-    font-weight: 600;
+    padding: 0 1.375rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-weight: 700;
     font-size: 0.9375rem;
+    letter-spacing: -0.005em;
     line-height: 1;
     white-space: nowrap;
-    transition: background-color 160ms var(--ease-out-quart), border-color 160ms, color 160ms, box-shadow 160ms, transform 160ms var(--ease-out-quart);
+    transition: background-color 180ms var(--ease-out-quart), background-position 700ms var(--ease-out-expo), color 160ms, box-shadow 200ms, transform 200ms var(--ease-out-quart);
     user-select: none;
   }
-  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
-  .btn-sm { min-height: 2.5rem; padding: 0 0.875rem; font-size: 0.875rem; }
-  .btn-lg { min-height: 3.25rem; padding: 0 1.5rem; font-size: 1rem; }
+  .btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.875rem; }
+  .btn-lg { min-height: 3.25rem; padding: 0 1.75rem; font-size: 1rem; }
 
-  .btn-primary { background: var(--color-brand); color: var(--color-brand-ink); box-shadow: 0 1px 2px rgb(26 71 214 / 0.25); }
-  .btn-primary:hover:not(:disabled) { background: var(--color-brand-hover); }
+  .btn-primary {
+    color: #fff;
+    background-color: var(--color-ink);
+    background-image: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.22) 50%, transparent 62%);
+    background-size: 260% 100%;
+    background-position: 120% 0;
+    background-repeat: no-repeat;
+  }
+  .btn-primary:hover:not(:disabled) { background-position: -20% 0; transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgb(11 11 12 / 0.55); }
+  .btn-primary:active:not(:disabled) { transform: scale(0.97); box-shadow: none; }
   .btn-primary:disabled, .btn-primary[aria-disabled="true"] { background: var(--color-surface-2); color: var(--color-muted); box-shadow: none; }
 
-  .btn-secondary { background: var(--color-bg); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
-  .btn-secondary:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-  .btn-secondary:disabled, .btn-secondary[aria-disabled="true"] { color: var(--color-muted); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .btn-secondary { background: var(--color-surface); color: var(--color-ink); }
+  .btn-secondary:hover:not(:disabled) { background: var(--color-surface-2); }
+  .btn-secondary:disabled, .btn-secondary[aria-disabled="true"] { color: var(--color-muted); }
+
+  /* On a grey panel the quiet button needs a white ground. */
+  .btn-light { background: var(--color-bg); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .btn-light:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--color-line-strong), 0 8px 20px -14px rgb(11 11 12 / 0.4); transform: translateY(-1px); }
 
   .btn-ghost { color: var(--color-ink-2); }
   .btn-ghost:hover:not(:disabled) { background: var(--color-surface); color: var(--color-ink); }
   .btn-ghost:disabled { opacity: 0.45; }
 
-  .btn-icon { width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: 999px; color: var(--color-ink); }
+  .btn-icon { width: 2.75rem; min-height: 2.75rem; padding: 0; color: var(--color-ink); }
   .btn-icon:hover:not(:disabled) { background: var(--color-surface); }
 
-  .link { color: var(--color-brand); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(26 71 214 / 0.3); }
+  .link { color: var(--color-brand); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(20 83 174 / 0.3); }
   .link:hover { text-decoration-color: currentColor; }
 
-  /* ── Inputs ── */
+  /* Round arrow that slides on hover of its group. */
+  .arrow-dot { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--color-surface); color: var(--color-ink); flex: none; transition: background-color 200ms, color 200ms, transform 300ms var(--ease-out-expo); }
+  .group:hover .arrow-dot { background: var(--color-ink); color: #fff; transform: translateX(3px); }
+
+  /* ── Inputs: filled grey, white on focus ── */
   .field {
     width: 100%;
     min-height: 2.875rem;
-    background: var(--color-bg);
-    border: 1px solid var(--color-line-strong);
+    background-color: var(--color-surface);
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
-    padding: 0.65rem 0.85rem;
+    padding: 0.65rem 0.95rem;
     color: var(--color-ink);
     font-size: 1rem;
-    transition: border-color 140ms, box-shadow 140ms;
+    transition: border-color 140ms, box-shadow 140ms, background-color 140ms;
   }
-  .field::placeholder { color: #8a929e; }
-  .field:hover:not(:disabled) { border-color: #9aa2ad; }
-  .field:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(26 71 214 / 0.16); }
-  .field:disabled { background: var(--color-surface); color: var(--color-muted); cursor: not-allowed; }
-  .field[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: 0 0 0 3px rgb(196 32 32 / 0.12); }
-  .field-fill { background: var(--color-surface); border-color: transparent; }
-  .field-fill:hover:not(:disabled) { border-color: var(--color-line-strong); }
+  .field::placeholder { color: #787676; }
+  .field:hover:not(:disabled) { border-color: var(--color-line-strong); }
+  .field:focus { outline: none; background-color: var(--color-bg); border-color: var(--color-brand); box-shadow: 0 0 0 4px rgb(20 83 174 / 0.14); }
+  .field:disabled { color: var(--color-muted); cursor: not-allowed; opacity: 0.7; }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); box-shadow: 0 0 0 4px rgb(196 32 32 / 0.12); }
+  .field-fill { background-color: var(--color-surface); border-color: transparent; }
+  /* A field sitting on a grey panel turns white so it still reads as a field. */
+  .on-surface .field { background-color: var(--color-bg); }
+  /* Admin sits on the grey surface with white cards: its fields are white with a drawn edge everywhere. */
+  .admin .field { background-color: var(--color-bg); border-color: var(--color-line-strong); }
+  .admin .field:focus { border-color: var(--color-brand); }
   select.field {
     appearance: none;
     padding-inline-end: 2.4rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23454c57' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234f4d4d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 0.9rem center;
+    background-position: right 0.95rem center;
     cursor: pointer;
   }
-  [dir="rtl"] select.field { background-position: left 0.9rem center; }
+  [dir="rtl"] select.field { background-position: left 0.95rem center; }
 
-  /* Range slider with a brand fill. Set --fill on the element. */
+  /* Range slider with an ink fill. Set --fill on the element. */
   .range {
     -webkit-appearance: none;
     appearance: none;
@@ -204,31 +238,31 @@
   .range::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 4px;
-    background: linear-gradient(to right, var(--color-brand) var(--fill), var(--color-surface-2) var(--fill));
+    background: linear-gradient(to right, var(--color-ink) var(--fill), var(--color-surface-2) var(--fill));
   }
   .range::-moz-range-track { height: 4px; border-radius: 4px; background: var(--color-surface-2); }
-  .range::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--color-brand); }
+  .range::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--color-ink); }
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 1.375rem; height: 1.375rem; margin-top: -0.53rem;
     border-radius: 999px; background: var(--color-bg);
-    border: 2px solid var(--color-brand);
-    box-shadow: 0 1px 3px rgb(14 17 22 / 0.2);
+    border: 2px solid var(--color-ink);
+    box-shadow: 0 1px 3px rgb(11 11 12 / 0.2);
     transition: transform 140ms;
   }
   .range:active::-webkit-slider-thumb { transform: scale(1.12); }
-  .range::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 999px; background: var(--color-bg); border: 2px solid var(--color-brand); }
+  .range::-moz-range-thumb { width: 1.25rem; height: 1.25rem; border-radius: 999px; background: var(--color-bg); border: 2px solid var(--color-ink); }
   .range:focus-visible { outline: none; }
-  .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(26 71 214 / 0.22); }
+  .range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(20 83 174 / 0.22); }
   [dir="rtl"] .range::-webkit-slider-runnable-track {
-    background: linear-gradient(to left, var(--color-brand) var(--fill), var(--color-surface-2) var(--fill));
+    background: linear-gradient(to left, var(--color-ink) var(--fill), var(--color-surface-2) var(--fill));
   }
 
   /* Checkbox and radio. */
   .check {
     appearance: none;
     width: 1.25rem; height: 1.25rem;
-    border: 1.5px solid #9aa2ad;
+    border: 1.5px solid #a3a1a1;
     border-radius: 6px;
     display: inline-grid; place-content: center;
     flex: none;
@@ -238,7 +272,7 @@
   }
   .check[type="radio"] { border-radius: 999px; }
   .check:hover:not(:disabled) { border-color: var(--color-ink-2); }
-  .check:checked { background: var(--color-brand); border-color: var(--color-brand); }
+  .check:checked { background: var(--color-ink); border-color: var(--color-ink); }
   .check:checked::after {
     content: ""; width: 0.6rem; height: 0.34rem;
     border-left: 2px solid #fff; border-bottom: 2px solid #fff;
@@ -247,20 +281,21 @@
   .check[type="radio"]:checked::after { width: 0.45rem; height: 0.45rem; border: 0; border-radius: 999px; background: #fff; transform: none; }
   .check:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* Pills and chips. */
+  /* Pills: quick collections and filter options. Selected = blue, as in the showroom filters. */
   .pill {
     display: inline-flex; align-items: center; gap: 0.375rem;
     min-height: 2.5rem; padding: 0 1rem;
     border-radius: 999px;
-    background: var(--color-bg);
-    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+    background: var(--color-surface);
     font-size: 0.875rem; font-weight: 500; color: var(--color-ink);
     white-space: nowrap;
-    transition: background-color 140ms, box-shadow 140ms, color 140ms;
+    transition: background-color 160ms, color 160ms, transform 160ms var(--ease-out-quart);
   }
-  .pill:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
-  .pill[aria-pressed="true"], .pill[aria-checked="true"] { background: var(--color-ink); color: #fff; box-shadow: none; }
+  .pill:hover:not(:disabled) { background: var(--color-surface-2); }
+  .pill:active:not(:disabled) { transform: scale(0.97); }
+  .pill[aria-pressed="true"], .pill[aria-checked="true"] { background: var(--color-brand); color: #fff; }
   .pill:disabled { opacity: 0.4; cursor: not-allowed; }
+  .on-surface .pill { background: var(--color-bg); }
 
   .chip {
     display: inline-flex; align-items: center; gap: 0.25rem;
@@ -270,23 +305,35 @@
     font-size: 0.8125rem; font-weight: 600;
     transition: background-color 140ms;
   }
-  .chip:hover { background: #d9e4fb; }
+  .chip:hover { background: #d8e4fa; }
 
-  /* Cards: flat, 1px line, lift on hover. */
+  /* Small grey tag: condition, year, fuel. */
+  .tag { display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 0.7rem; border-radius: 999px; background: var(--color-surface); color: var(--color-ink-2); font-size: 0.8125rem; font-weight: 500; }
+
+  /* Cards: white, a hairline, generous radius; lift on hover. */
   .card {
     background: var(--color-bg);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    transition: box-shadow 220ms var(--ease-out-quart), transform 220ms var(--ease-out-quart), border-color 220ms;
+    transition: box-shadow 300ms var(--ease-out-quart), transform 300ms var(--ease-out-quart), border-color 300ms;
   }
   .card-hover:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); border-color: transparent; }
 
+  /* Panels: the grey rounded sections that hold a page's main blocks. */
+  .panel { background: var(--color-surface); border-radius: var(--radius-panel); }
+  .panel-bleed { margin-inline: 0.5rem; border-radius: 24px; }
+  @media (min-width: 768px) { .panel-bleed { margin-inline: 1rem; border-radius: var(--radius-panel); } }
+  @media (min-width: 1280px) { .panel-bleed { margin-inline: 2rem; } }
+
+  /* Icon disc in one of the four tints. */
+  .disc { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; flex: none; }
+
   /* Segmented control. */
-  .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; gap: 2px; border-radius: 12px; background: var(--color-surface); }
-  .segmented > button { min-height: 2.5rem; border-radius: 9px; font-weight: 600; font-size: 0.875rem; color: var(--color-ink-2); transition: background-color 140ms, color 140ms, box-shadow 140ms; }
+  .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; gap: 2px; border-radius: 999px; background: var(--color-surface); }
+  .segmented > button { min-height: 2.5rem; border-radius: 999px; font-weight: 600; font-size: 0.875rem; color: var(--color-ink-2); transition: background-color 140ms, color 140ms, box-shadow 140ms; }
   .segmented > button:hover { color: var(--color-ink); }
   .segmented > button[aria-checked="true"], .segmented > button[aria-pressed="true"], .segmented > button[aria-selected="true"] {
-    background: var(--color-bg); color: var(--color-ink); box-shadow: 0 1px 2px rgb(14 17 22 / 0.1), 0 0 0 1px var(--color-line);
+    background: var(--color-bg); color: var(--color-ink); box-shadow: 0 1px 2px rgb(11 11 12 / 0.1), 0 0 0 1px var(--color-line);
   }
 
   /* Skeleton loader. */
@@ -294,7 +341,7 @@
     background: linear-gradient(100deg, var(--color-surface) 30%, var(--color-surface-2) 50%, var(--color-surface) 70%);
     background-size: 300% 100%;
     animation: shimmer 1.5s linear infinite;
-    border-radius: 8px;
+    border-radius: 12px;
   }
   @keyframes shimmer { to { background-position: -150% 0; } }
 
@@ -303,13 +350,49 @@
 }
 
 @layer utilities {
-  .wrap { margin-inline: auto; max-width: 80rem; padding-inline: 1.25rem; }
+  .wrap { margin-inline: auto; max-width: 77rem; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
-  @media (min-width: 1280px) { .wrap { padding-inline: 3rem; } }
+  @media (min-width: 1280px) { .wrap { padding-inline: 2.5rem; } }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  /* Height of the floating header plus its gap, for sticky offsets and scroll margins. */
+  .top-header { top: 4.5rem; }
+  @media (min-width: 768px) { .top-header { top: 5.25rem; } }
 }
+
+/* ── Motion ─────────────────────────────────────────────────────────────────
+   1. Entrance: hero parts rise out of a soft blur once, on load ([data-enter], --i staggers).
+   2. Reveal: section titles do the same when they first scroll into view ([data-reveal]).
+      Content is visible by default; only html.reveal-on (set by script) hides what is below the fold.
+   3. Hover: photos zoom inside their frame, cards lift, the primary button sweeps.
+   4. Ticker: the makes in stock run sideways, pausable. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: translateY(18px) scale(1.05); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+[data-enter] { animation: rise-in 1000ms var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+[data-enter="photo"] { animation-name: photo-in; animation-duration: 1300ms; }
+/* The hero car rolls in from the right and settles, once. */
+@keyframes car-in {
+  from { opacity: 0; transform: translateX(9%) scale(0.98); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+[data-enter="car"] { animation-name: car-in; animation-duration: 1500ms; }
+
+html.reveal-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(20px); filter: blur(10px); }
+html.reveal-on [data-reveal] { transition: opacity 900ms var(--ease-out-expo), transform 900ms var(--ease-out-expo), filter 900ms var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 90ms); }
+
+.zoom-photo img { transition: transform 900ms var(--ease-out-expo); }
+.group:hover .zoom-photo img, .zoom-photo:hover img { transform: scale(1.04); }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 38s linear infinite; }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker[data-paused="true"] .ticker-track { animation-play-state: paused; }
 
 /* View transitions: the car photo travels between pages. */
 ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
@@ -322,6 +405,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  [data-enter] { animation: none !important; }
+  .ticker-track { animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 160ms !important; }
 }
 

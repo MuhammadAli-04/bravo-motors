@@ -7,6 +7,7 @@ import { CommandPalette, type PaletteCar } from "@/components/site/CommandPalett
 import { EnquiryDialog } from "@/components/site/EnquiryDialog";
 import { CompareDrawer } from "@/components/site/CompareDrawer";
 import { SiteData } from "@/components/site/SiteData";
+import { Reveal } from "@/components/site/Reveal";
 import { carTitle } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import { LABELS } from "@/lib/types";
@@ -25,14 +26,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-3 focus:py-2 focus:text-white">
           Skip to content
         </a>
-        <Header stockCount={cars.filter((c) => c.status !== "sold").length} phone={settings.dealer.phone} />
+        <Header phone={settings.dealer.phone} />
         <main id="main" className="flex-1">{children}</main>
-        <Footer settings={settings} />
+        <Footer settings={settings} creditedPhotos={all.some((c) => c.images.some((i) => i.credit))} />
       </div>
       <MobileBar phone={settings.dealer.phone} whatsapp={settings.dealer.whatsapp} />
       <CompareDrawer />
       <CommandPalette cars={palette} />
       <EnquiryDialog />
+      <Reveal />
     </SiteData>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/ui/brand";
-import { IconCommand, IconHeart, IconMenu, IconClose, IconSearch, IconPhone } from "@/components/ui/icons";
+import { IconCommand, IconHeart, IconMenu, IconClose, IconSearch, IconPhone, IconArrow } from "@/components/ui/icons";
 import { siteConfig } from "@/site.config";
 import { useHydrated, useSaved } from "@/lib/client/store";
 import { telLink } from "@/lib/format";
@@ -15,11 +15,14 @@ const NAV = [
   { href: "/finance", label: "Finance" },
   { href: "/sold", label: "Recently sold" },
   { href: "/visit", label: "Visit us" },
-  { href: "/contact", label: "Contact" },
 ].filter((n) => siteConfig.finance.enabled || n.href !== "/finance");
 
-export function Header({ stockCount, phone }: { stockCount: number; phone: string }) {
-  const [condensed, setCondensed] = useState(false);
+/**
+ * A floating white bar, inset from the page edges. At the top of the page it sits solid on
+ * whatever is behind it; once the page scrolls it turns to frosted glass with a soft shadow.
+ */
+export function Header({ phone }: { phone: string }) {
+  const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const path = usePathname();
   const hydrated = useHydrated();
@@ -28,7 +31,7 @@ export function Header({ stockCount, phone }: { stockCount: number; phone: strin
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
-    const on = () => setCondensed(window.scrollY > 40);
+    const on = () => setScrolled(window.scrollY > 24);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -36,29 +39,39 @@ export function Header({ stockCount, phone }: { stockCount: number; phone: strin
   useEffect(() => setMenu(false), [path]);
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
 
+  const phoneLabel = phone.replace("+44 ", "0");
+
   return (
-    <header className={`sticky top-0 z-40 bg-bg transition-shadow duration-300 ${condensed || menu ? "shadow-[var(--shadow-header)]" : "shadow-[0_1px_0_var(--color-line)]"}`}>
-      <div className="wrap flex h-16 items-center gap-4 md:h-[4.25rem] lg:gap-8">
+    <header className="pointer-events-none sticky top-0 z-40 px-2 pt-2 md:px-4 md:pt-3 xl:px-8 [&>*]:pointer-events-auto">
+      <div
+        className={`mx-auto flex h-14 max-w-[75rem] items-center gap-3 rounded-[20px] border ps-4 pe-2 transition-[background-color,box-shadow,border-color] duration-500 md:h-16 md:rounded-[24px] md:ps-6 md:pe-2.5 lg:gap-6 ${
+          scrolled || menu
+            ? "border-white/60 bg-white/80 shadow-[var(--shadow-header)] backdrop-blur-xl backdrop-saturate-150"
+            : "border-line bg-bg"
+        }`}
+      >
         <Link href="/" className="shrink-0 rounded-lg" aria-label="Bravo Motors, home">
           <Wordmark />
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 lg:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-1 lg:flex">
           {NAV.map((n) => {
             const active = n.href === "/cars" ? path.startsWith("/cars") : path === n.href;
             return (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                className={`relative rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-surface ${active ? "bg-surface text-ink" : "text-ink-2 hover:text-ink"}`}>
-                {n.label}
-                {n.href === "/cars" && <span className="num ms-1.5 rounded-full bg-surface px-1.5 py-0.5 text-[0.75rem] font-semibold text-ink-2">{stockCount}</span>}
+                className="group relative rounded-full px-3.5 py-2 font-[family-name:var(--font-heading)] text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">
+                <span className="relative">
+                  {n.label}
+                  <span aria-hidden className={`absolute inset-x-0 -bottom-1 h-[2px] origin-left rounded-full bg-ink transition-transform duration-300 ease-[var(--ease-out-expo)] ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+                </span>
               </Link>
             );
           })}
         </nav>
         <div className="ms-auto flex items-center gap-1 lg:ms-0">
           <button type="button" onClick={openPalette}
-            className="hidden h-10 items-center gap-2.5 rounded-full bg-surface ps-3.5 pe-2 text-[0.875rem] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink md:flex">
-            <IconSearch size={17} /> Search cars
-            <kbd className="ms-3 hidden items-center gap-0.5 lg:inline-flex rounded-md bg-bg px-1.5 py-0.5 text-[0.6875rem] font-semibold text-muted shadow-[0_0_0_1px_var(--color-line)]">
+            className="hidden h-11 items-center gap-2 rounded-full bg-surface ps-3.5 pe-2 text-[0.875rem] text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink md:flex">
+            <IconSearch size={17} /> Search
+            <kbd className="ms-2 hidden font-[inherit] items-center gap-0.5 rounded-full bg-bg px-2 py-0.5 text-[0.6875rem] font-semibold text-muted xl:inline-flex">
               {isMac ? <IconCommand size={11} /> : "Ctrl"} K
             </kbd>
           </button>
@@ -69,28 +82,30 @@ export function Header({ stockCount, phone }: { stockCount: number; phone: strin
               <span className="num absolute end-1 top-1 grid min-w-[1.125rem] place-items-center rounded-full bg-danger px-1 text-[0.625rem] font-bold leading-[1.125rem] text-white">{saved.ids.length}</span>
             )}
           </Link>
-          <a href={telLink(phone)} className="num hidden items-center gap-2 rounded-full ps-2 pe-1 text-[0.9375rem] font-semibold text-ink hover:text-brand xl:flex">
-            <span className="grid size-9 place-items-center rounded-full bg-brand-soft text-brand"><IconPhone size={17} /></span>{phone.replace("+44 ", "0")}
+          <a href={telLink(phone)} className="num hidden h-11 items-center rounded-full bg-surface px-4 text-[0.9375rem] font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink xl:inline-flex">
+            {phoneLabel}
           </a>
+          <Link href="/contact" className="btn btn-primary btn-sm ms-1 hidden h-11 sm:inline-flex">Contact us</Link>
           <button type="button" className="btn btn-icon lg:hidden" aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
             {menu ? <IconClose /> : <IconMenu />}
           </button>
         </div>
       </div>
       {menu && (
-        <nav id="mobile-nav" aria-label="Main" className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-5 pb-10 pt-2 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-2 bottom-2 top-[4.5rem] overflow-y-auto rounded-[24px] border border-line bg-bg px-5 pb-8 pt-3 shadow-[var(--shadow-overlay)] md:inset-x-4 md:top-[5.5rem] lg:hidden">
           <ul>
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="heading-sm flex min-h-14 items-center justify-between border-b border-line text-[1.375rem]">
+                <Link href={n.href} className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">
                   {n.label}
-                  {n.href === "/cars" && <span className="num text-[0.9375rem] font-medium text-muted">{stockCount} cars</span>}
+                  <IconArrow size={20} className="text-muted" />
                 </Link>
               </li>
             ))}
-            <li><Link href="/saved" className="heading-sm flex min-h-14 items-center border-b border-line text-[1.375rem]">Saved cars</Link></li>
+            <li><Link href="/saved" className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">Saved cars <IconArrow size={20} className="text-muted" /></Link></li>
+            <li><Link href="/contact" className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">Contact <IconArrow size={20} className="text-muted" /></Link></li>
           </ul>
-          <a href={telLink(phone)} className="btn btn-primary btn-lg mt-6 w-full"><IconPhone size={18} /> Call {phone.replace("+44 ", "0")}</a>
+          <a href={telLink(phone)} className="btn btn-primary btn-lg mt-6 w-full"><IconPhone size={18} /> Call {phoneLabel}</a>
         </nav>
       )}
     </header>

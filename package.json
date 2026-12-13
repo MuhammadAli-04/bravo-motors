@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "sync:dealer": "tsx scripts/sync-dealer.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",

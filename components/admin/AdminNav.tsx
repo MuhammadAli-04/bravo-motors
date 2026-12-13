@@ -33,7 +33,7 @@ export function AdminNav({ newLeads, part = "top" }: { newLeads: number; part?: 
           return (
             <Link key={i.href} href={i.href} aria-current={active(i.href) ? "page" : undefined}
               className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold ${active(i.href) ? "text-ink" : "text-ink-2"}`}>
-              <span className={add ? "grid size-10 place-items-center rounded-full bg-brand text-white shadow-[0_2px_8px_rgb(26_71_214/0.35)]" : ""}><I size={add ? 20 : 22} /></span>
+              <span className={add ? "grid size-10 place-items-center rounded-full bg-brand text-white shadow-[0_2px_8px_rgb(20_83_174/0.35)]" : ""}><I size={add ? 20 : 22} /></span>
               {!add && i.label}
               {i.label === "Leads" && newLeads > 0 && <span className="num absolute end-[22%] top-2 rounded-full bg-danger px-1.5 text-[0.625rem] text-white">{newLeads}</span>}
             </Link>

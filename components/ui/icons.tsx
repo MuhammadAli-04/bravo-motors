@@ -2,7 +2,7 @@ import type { ComponentType, SVGProps } from "react";
 import {
   ArrowLeft, ArrowRight, Armchair, Award, BadgePercent, Calendar, CalendarDays, Camera, Car, Check, ChevronDown, ChevronLeft, ChevronRight,
   CircleCheck, ClipboardCheck, Clock, Cog, Command, Copy, Download, ExternalLink, Expand, Eye, FileText, Fuel, Gauge, GitCompareArrows, GripVertical,
-  Heart, Images, Inbox, Info, Key, KeyRound, LayoutGrid, Leaf, Link2, List, LogOut, Mail, MapPin, Menu, Minus, Navigation, Palette, Pencil, Phone,
+  Heart, Images, Pause, Inbox, Info, Key, KeyRound, LayoutGrid, Leaf, Link2, List, LogOut, Mail, MapPin, Menu, Minus, Navigation, Palette, Pencil, Phone,
   Play, Plus, Repeat, RotateCw, Route, Rows3, Search, Settings, Share2, ShieldCheck, SlidersHorizontal, Sparkles, Star, Trash2, TriangleAlert,
   Undo2, Upload, Users, Wrench, X, Zap, Activity, ChartColumn,
 } from "lucide-react";
@@ -41,6 +41,7 @@ export const IconCheckCircle = wrap(CircleCheck);
 export const IconExpand = wrap(Expand);
 export const IconRotate = wrap(RotateCw);
 export const IconPlay = wrap(Play);
+export const IconPause = wrap(Pause);
 export const IconCalendar = wrap(CalendarDays);
 export const IconCalendarSimple = wrap(Calendar);
 export const IconKey = wrap(KeyRound);

@@ -16,7 +16,7 @@ export const metadata = { title: "Terms and conditions", description: `Terms of 
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28">
       <h2 id={`${id}-h`} className="heading-sm text-[1.375rem] text-ink">{title}</h2>
       <div className="mt-3 space-y-3">{children}</div>
     </section>
@@ -165,8 +165,8 @@ export default async function Terms() {
     <div className={pageWrap}>
       <PageHead title="Terms and conditions" intro={<>Last updated {L.termsUpdated}. Plain English terms for buying from us, selling to us and using this website.</>} />
       <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-16">
-        <nav aria-label="Contents" className="lg:sticky lg:top-24 lg:self-start">
-          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-muted">Contents</p>
+        <nav aria-label="Contents" className="lg:sticky lg:top-28 lg:self-start">
+          <p className="heading-sm text-[1rem]">Contents</p>
           <ol className="mt-3 space-y-1.5 text-[0.9375rem]">
             {sections.map((s, i) => (
               <li key={s.id}><a href={`#${s.id}`} className="text-ink-2 hover:text-ink hover:underline"><span className="num me-1.5 text-muted">{i + 1}.</span>{s.title}</a></li>

@@ -8,10 +8,10 @@ import { IconArrow, IconCalendar, IconClose, IconHeart, IconPhone, IconSearch, I
 export const metadata = { title: "Style guide", robots: { index: false, follow: false } };
 
 const COLORS: [string, string, string][] = [
-  ["bg", "#ffffff", "Page"], ["surface", "#f4f5f7", "Alternate sections, fills"], ["surface-2", "#e9ecf0", "Hover, skeleton"], ["line", "#e1e4e8", "Borders"],
-  ["line-strong", "#c9ced6", "Control outlines"], ["ink", "#0e1116", "Headings, prices, body"], ["ink-2", "#454c57", "Secondary text"], ["muted", "#5f6876", "Labels, meta"],
-  ["brand", "#1a47d6", "Actions, links, focus, New in"], ["brand-soft", "#eaf0fd", "Chips, icon discs"], ["success", "#11804a", "Saving, available"], ["warning", "#b45309", "Reserved (on #fef3c7)"],
-  ["danger", "#c42020", "Reduced, was-price strike"], ["sold", "#0e1116", "SOLD band"],
+  ["bg", "#ffffff", "Page"], ["surface", "#f5f6f7", "Inset panels, fills"], ["surface-2", "#eceef0", "Hover, skeleton"], ["line", "#e8eaed", "Borders"],
+  ["line-strong", "#d3d7dc", "Control outlines"], ["ink", "#0b0b0c", "Headings, prices, primary buttons"], ["ink-2", "#4f4d4d", "Secondary text"], ["muted", "#686666", "Labels, meta"],
+  ["brand", "#1453ae", "Badges, active filters, links, focus"], ["brand-soft", "#e8effc", "Soft badges, blue disc"], ["success", "#11804a", "Saving, available"], ["warning", "#b45309", "Reserved (on #fef3c7)"],
+  ["danger", "#c42020", "Reduced, was-price strike"], ["sold", "#0b0b0c", "SOLD band"],
 ];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
