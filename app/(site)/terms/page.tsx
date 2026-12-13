@@ -26,7 +26,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
 export default async function Terms() {
   const { dealer } = await repo.getSettings();
   const L = siteConfig.legal;
-  const name = siteConfig.name;
   const deposit = formatMoney(siteConfig.reserve.depositAmount);
   const finance = siteConfig.finance.enabled;
 
@@ -34,7 +33,7 @@ export default async function Terms() {
     {
       id: "about", title: "About us",
       body: <>
-        <p>{name} is the trading name of {L.companyName}, a company registered in England and Wales with company number {L.companyNumber}. Our registered office is {L.registeredOffice}. Our VAT number is {L.vatNumber}.</p>
+        <p>{L.companyName} is a company registered in England and Wales with company number {L.companyNumber}. Our registered office is {L.registeredOffice}.{L.vatNumber && <> Our VAT number is {L.vatNumber}.</>}</p>
         <p>You can reach us on {dealer.phone.replace("+44 ", "0")}, by email at {dealer.email}, or at our premises: {dealer.addressLines.join(", ")}.</p>
         <p>These terms apply when you buy a car from us, sell or part exchange a car to us, or use this website. Please read them before you buy. If you are buying as a business, see <a href="#business" className="link">Business customers</a>.</p>
       </>,

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { calcFinance } from "@/lib/finance";
-import { formatMoney } from "@/lib/format";
-import { EMPTY_FILTERS, filtersToQuery, matches, type Filters } from "@/lib/filters";
+import { formatMoney, formatNumber } from "@/lib/format";
+import { EMPTY_FILTERS, filtersToQuery, matches, type CarLite, type Filters } from "@/lib/filters";
 import { siteConfig } from "@/site.config";
 import { useAllCars } from "@/components/site/SiteData";
-import { IconArrow, IconArrowLeft, IconCheck } from "@/components/ui/icons";
+import { IconArrow, IconArrowLeft, IconCheck, IconSearch } from "@/components/ui/icons";
+import Image from "next/image";
 
 /* ── Animated number: eases toward its target ── */
 export function useTween(target: number, ms = 450) {
@@ -118,6 +119,29 @@ function answersToFilters(a: Answer): Filters {
   return f;
 }
 
+const BUDGETS = STEPS[0].options.map(([, v]) => v);
+
+/** Ways to loosen one answer, each with the cars it lets in. Budget steps up one band at a time until a car fits. */
+function loosenings(a: Answer, pool: CarLite[]) {
+  const ways: { id: string; label: string; a: Answer }[] = [];
+  if (a.budget != null) {
+    for (const b of BUDGETS.slice(BUDGETS.indexOf(a.budget) + 1)) {
+      const next = { ...a, budget: b };
+      if (b === null || pool.some((c) => matches(c, answersToFilters(next)))) {
+        ways.push({ id: "budget", label: b === null ? "Any budget" : `Up to ${formatMoney(b)}`, a: next });
+        break;
+      }
+    }
+  }
+  if (a.fuel && a.fuel !== "any") ways.push({ id: "fuel", label: "Any fuel", a: { ...a, fuel: "any" } });
+  if (a.size) ways.push({ id: "size", label: "Any size", a: { ...a, size: undefined } });
+  if (a.use === "work" || a.use === "family" || (a.use === "motorway" && !a.fuel)) ways.push({ id: "use", label: "Any use", a: { ...a, use: undefined } });
+  return ways
+    .map((w) => ({ ...w, cars: pool.filter((c) => matches(c, answersToFilters(w.a))) }))
+    .filter((w) => w.cars.length)
+    .sort((x, y) => y.cars.length - x.cars.length);
+}
+
 export function Matcher({ onDone }: { onDone?: () => void }) {
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Answer>({});
@@ -129,6 +153,16 @@ export function Matcher({ onDone }: { onDone?: () => void }) {
   const done = step >= STEPS.length;
   const s = STEPS[Math.min(step, STEPS.length - 1)];
   const choose = (v: unknown) => { setA((x) => ({ ...x, [s.key]: v })); setStep((n) => n + 1); };
+  const ways = useMemo(() => (done && count === 0 ? loosenings(a, forSale) : []), [done, count, a, forSale]);
+  const [pick, setPick] = useState<string | null>(null);
+  const way = ways.find((w) => w.id === pick) ?? ways[0];
+  // Nothing loosens into a match: show what is in stock, nearest the budget first.
+  const fallback = useMemo(() => (done && count === 0 && !ways.length
+    ? [...forSale].sort((x, y) => Math.abs(x.price - (a.budget ?? x.price)) - Math.abs(y.price - (a.budget ?? y.price)))
+    : []), [done, count, ways.length, forSale, a.budget]);
+  const close = way?.cars ?? fallback;
+  const go = (filters: Filters) => { router.push(`/cars${filtersToQuery(filters)}`); onDone?.(); };
+  const restart = () => { setA({}); setStep(0); setPick(null); };
 
   return (
     <div>
@@ -156,14 +190,68 @@ export function Matcher({ onDone }: { onDone?: () => void }) {
               <span className="num">{count} car{count === 1 ? "" : "s"} still match</span>
             </div>
           </fieldset>
-        ) : (
+        ) : count > 0 ? (
           <div>
             <span className="grid size-12 place-items-center rounded-full bg-success-soft text-success"><IconCheck size={24} /></span>
             <p className="heading-sm mt-4 text-[1.5rem]"><span className="num">{count}</span> car{count === 1 ? "" : "s"} fit what you told us.</p>
-            <p className="mt-2 text-ink-2">{count ? "See them side by side, or start again with different answers." : "Nothing in stock fits all four right now. Loosen one answer, or ask us to tell you when a match arrives."}</p>
+            <p className="mt-2 text-ink-2">See them side by side, or start again with different answers.</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <button type="button" className="btn btn-primary" onClick={() => { router.push(`/cars${filtersToQuery(f)}`); onDone?.(); }}>{count ? `Show ${count} car${count === 1 ? "" : "s"}` : "See the closest cars"} <IconArrow size={18} /></button>
-              <button type="button" className="btn btn-secondary" onClick={() => { setA({}); setStep(0); }}>Start again</button>
+              <button type="button" className="btn btn-primary" onClick={() => go(f)}>{count === 1 ? "Show the car" : "Show these cars"} <IconArrow size={18} /></button>
+              <button type="button" className="btn btn-secondary" onClick={restart}>Start again</button>
+            </div>
+          </div>
+        ) : !forSale.length ? (
+          <div>
+            <p className="heading-sm text-[1.5rem]">New stock is on its way.</p>
+            <p className="mt-2 text-ink-2">Every car has just sold. Leave your email in the footer and we&apos;ll tell you when the next ones land.</p>
+            <button type="button" className="btn btn-secondary mt-6" onClick={restart}>Start again</button>
+          </div>
+        ) : (
+          <div>
+            <span className="grid size-12 place-items-center rounded-full bg-surface text-ink"><IconSearch size={22} /></span>
+            <p className="heading-sm mt-4 text-[1.5rem]">Nothing matches all four answers.</p>
+            <p className="mt-2 text-ink-2">
+              {ways.length > 1 ? "Loosen one answer and these come close."
+                : way ? <>With {way.label.toLowerCase()}, {close.length === 1 ? "this one comes" : "these come"} close.</>
+                : "Here's what's in stock now, nearest your budget first."}
+            </p>
+
+            {ways.length > 1 && (
+              <div role="group" aria-label="Loosen one answer" className="mt-4 flex flex-wrap gap-2">
+                {ways.map((w) => {
+                  const on = w.id === way?.id;
+                  return (
+                    <button key={w.id} type="button" aria-pressed={on} onClick={() => setPick(w.id)}
+                      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.875rem] font-medium transition-colors ${on ? "bg-ink text-white" : "bg-surface text-ink hover:bg-surface-2"}`}>
+                      {w.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <ul className="mt-4 grid grid-cols-1 gap-2" aria-live="polite">
+              {close.slice(0, 3).map((c) => (
+                <li key={c.id} className="min-w-0">
+                  <Link href={`/cars/${c.slug}`} onClick={() => onDone?.()} className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface">
+                    <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-surface">
+                      {c.images[0] && <Image src={c.images[0].url} alt="" fill sizes="80px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium text-ink">{c.year} {c.make} {c.model}</span>
+                      <span className="num block truncate text-[0.8125rem] text-muted">{formatNumber(c.mileage)} {siteConfig.distanceUnit === "miles" ? "miles" : "km"} · {c.variant}</span>
+                    </span>
+                    <span className="num shrink-0 font-semibold text-ink">{formatMoney(c.price)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button type="button" className="btn btn-primary" onClick={() => go(way ? answersToFilters(way.a) : EMPTY_FILTERS)}>
+                {close.length > 3 ? "See all close matches" : close.length === 1 ? "See this car" : "See these cars"} <IconArrow size={18} />
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={restart}>Start again</button>
             </div>
           </div>
         )}

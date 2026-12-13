@@ -2,7 +2,7 @@
  * Bravo Motors — single source of truth for locale, money, units, brand and
  * business rules. Change values here; nothing else needs editing.
  *
- * Dealer details below are the defaults (the WhatsApp number is still a placeholder). The owner overrides them in
+ * Dealer details below are the defaults. The owner overrides them in
  * Admin → Settings (stored in the `settings` table), which wins over this file.
  */
 
@@ -23,18 +23,18 @@ export const siteConfig = {
   shortName: "Bravo",
   tagline: "Used cars, plainly described.",
   description:
-    "Independent used car dealer. Every car in stock, with real prices, real mileage and its history laid out.",
+    "Independent used car dealer, trading since 2008. Every car in stock, with real prices, real mileage and its history laid out.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   /* ── Dealer details (editable in Admin → Settings) ──────────────────── */
   dealer: {
-    /** Still true while the WhatsApp number, opening hours and history-check values are placeholders. */
+    /** Still true while the opening hours and the history-check values on car pages are placeholders. */
     isDemo: true,
     addressLines: ["West 44, 44-60 Richardshaw Lane", "Stanningley, Pudsey", "Leeds LS28 7UR"],
     city: "Pudsey, Leeds",
     country: "GB",
     phone: "+44 20 8508 8376",
-    whatsapp: "447700900000", // PLACEHOLDER: Ofcom-reserved drama number until the real WhatsApp number is given
+    whatsapp: "442085088376", // same number as the phone line
     email: "admin@bravomotors.co.uk",
     geo: { lat: 53.800506, lng: -1.663807 }, // LS28 7UR (postcodes.io)
     /** Year the business started trading. null hides the "years trading" counter. */
@@ -94,13 +94,14 @@ export const siteConfig = {
     delivery: process.env.NEXT_PUBLIC_FLAG_DELIVERY === "true",
   },
 
-  /* ── Legal details (footer and Terms). Replace every [bracket] before going live ─ */
+  /* ── Legal details (footer and Terms). Replace any [bracket] left before going live ─ */
   legal: {
-    companyName: "Bravo Motors Ltd",
-    companyNumber: "[company number]",
+    companyName: "Bravo Motors Limited",
+    companyNumber: "06781400", // Companies House, incorporated 31 December 2008
     /** Registered office as on Companies House, on one line. */
-    registeredOffice: "[registered office address]",
-    vatNumber: "[VAT number]",
+    registeredOffice: "West 44, 44-60 Richardshaw Lane, Stanningley, Pudsey, LS28 7UR",
+    /** Empty hides the VAT line (footer and Terms). */
+    vatNumber: "",
     icoNumber: "[ICO registration number]",
     /** FCA firm reference number; only shown while finance is enabled. */
     fcaNumber: "[FCA firm reference number]",
