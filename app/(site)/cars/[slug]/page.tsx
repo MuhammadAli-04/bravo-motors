@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getSimilar, repo } from "@/lib/data";
-import { absoluteUrl, carFullTitle, carTitle, formatDate, formatDistance, formatMoney, partialVin, whatsappLink, relativeDays } from "@/lib/format";
+import { allCars, getCar, getSimilar, siteSettings } from "@/lib/data";
+import { absoluteUrl, carFullTitle, carTitle, formatDate, formatDistance, formatMoney, mailLink, plateNo, relativeDays } from "@/lib/format";
 import { badgesFor, displayPrice, isDiscountActive } from "@/lib/status";
 import { monthlyEstimate } from "@/lib/finance";
 import { LABELS } from "@/lib/types";
@@ -15,15 +15,20 @@ import { Price } from "@/components/cars/Price";
 import { Badge } from "@/components/ui/brand";
 import { MobileCarBar } from "@/components/cars/MobileCarBar";
 import {
-  IconCalendarSimple, IconCar, IconCheckCircle, IconChevronRight, IconDoc, IconFuel, IconGauge, IconGearbox, IconInfo, IconKeys, IconPalette, IconUsers, IconWrench, IconBolt, IconShield,
+  IconCalendarSimple, IconCar, IconChevronRight, IconFuel, IconGauge, IconGearbox, IconPalette, IconWrench, IconBolt, IconShield,
 } from "@/components/ui/icons";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Every car page is built ahead and refreshed at most once a minute. Cars added later are built on their first visit; admin edits refresh at once. */
+export const revalidate = 60;
+export async function generateStaticParams() {
+  return (await allCars()).map((c) => ({ slug: c.slug }));
+}
 
 const FACT_TINTS = ["bg-tint-blue text-tint-blue-ink", "bg-tint-green text-tint-green-ink", "bg-tint-orange text-tint-orange-ink", "bg-tint-rose text-tint-rose-ink"];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const car = await repo.getCarBySlug((await params).slug);
+  const car = await getCar((await params).slug);
   if (!car) return { title: "Car not found" };
   const dp = displayPrice(car);
   const title = `${carFullTitle(car)}${car.status === "sold" ? " (sold)" : ` for ${formatMoney(dp.price)}`}`;
@@ -41,9 +46,9 @@ function groupFeatures(list: string[]) {
 }
 
 export default async function CarPage({ params }: Props) {
-  const car = await repo.getCarBySlug((await params).slug);
+  const car = await getCar((await params).slug);
   if (!car || !car.published) notFound();
-  const [settings, similar] = await Promise.all([repo.getSettings(), getSimilar(car, 8)]);
+  const [settings, similar] = await Promise.all([siteSettings(), getSimilar(car, 8)]);
   const lite = toLite(car);
   const dp = displayPrice(car);
   const sold = car.status === "sold";
@@ -52,6 +57,10 @@ export default async function CarPage({ params }: Props) {
   const url = absoluteUrl(`/cars/${car.slug}`);
   const badges = badgesFor(car, { max: 2 });
   const enquiryCar = { id: car.id, slug: car.slug, year: car.year, make: car.make, model: car.model, variant: car.variant, stock_no: car.stock_no, status: car.status };
+  const name = carFullTitle(car);
+  const email = settings.dealer.email
+    ? mailLink(settings.dealer.email, `${name} (Ref ${plateNo(car.stock_no)})`, `Hello,\n\nI'm interested in the ${name}.\n${url}\n\n`)
+    : null;
   const reduced = dp.kind != null && car.price_history.length > 1;
   const demo = settings.dealer.isDemo;
 
@@ -64,22 +73,11 @@ export default async function CarPage({ params }: Props) {
     [IconWrench, "Power", car.power_bhp ? `${car.power_bhp} bhp` : "Not recorded"],
     [IconCar, "Body", LABELS.body[car.body]],
     [IconPalette, "Colour", car.colour],
-    [IconUsers, "Owners", car.owners != null ? `${car.owners} previous` : "Not recorded"],
-    [IconDoc, "MOT until", car.mot_until ? formatDate(car.mot_until, { month: "short", year: "numeric" }) : car.year >= new Date().getFullYear() - 3 ? "Not yet due" : "Not recorded"],
   ];
 
   const spec: { title: string; rows: [string, string][] }[] = [
-    { title: "Engine and performance", rows: [["Engine", car.engine_cc ? `${car.engine_label} (${car.engine_cc.toLocaleString("en-GB")} cc)` : car.engine_label], ["Power", car.power_bhp ? `${car.power_bhp} bhp` : "Not recorded"], ["Fuel", LABELS.fuel[car.fuel]], ["Gearbox", LABELS.transmission[car.transmission]], ["Drivetrain", LABELS.drivetrain[car.drivetrain]], ["ULEZ", car.ulez ? "Compliant" : "Not compliant"]] },
+    { title: "Engine and performance", rows: [["Engine", car.engine_cc ? `${car.engine_label} (${car.engine_cc.toLocaleString("en-GB")} cc)` : car.engine_label], ["Power", car.power_bhp ? `${car.power_bhp} bhp` : "Not recorded"], ["Fuel", LABELS.fuel[car.fuel]], ["Gearbox", LABELS.transmission[car.transmission]], ["Drivetrain", LABELS.drivetrain[car.drivetrain]]] },
     { title: "Body and dimensions", rows: [["Body", LABELS.body[car.body]], ["Doors", String(car.doors)], ["Seats", String(car.seats)], ["Colour", car.colour]] },
-    { title: "Registration and history", rows: [["First registered", formatDate(car.registration_date)], ["Previous owners", car.owners != null ? String(car.owners) : "Not recorded"], ["MOT until", car.mot_until ? formatDate(car.mot_until) : "Not yet due"], ["VIN", partialVin(car.vin)], ["VAT", car.vat_qualifying ? "VAT qualifying" : "Margin scheme (no VAT to reclaim)"]] },
-  ];
-
-  const checks: { label: string; detail: string; ok: boolean }[] = [
-    { label: "History check clear", detail: "No outstanding finance, not recorded as stolen or written off.", ok: true },
-    { label: "Mileage verified", detail: `${formatDistance(car.mileage)}, checked against MOT and service records.`, ok: true },
-    { label: "Service records", detail: car.service_history, ok: !/no history|none/i.test(car.service_history) },
-    { label: "Keys supplied", detail: `${car.keys ?? 2} keys.`, ok: (car.keys ?? 2) >= 2 },
-    { label: "MOT", detail: car.mot_until ? `Valid until ${formatDate(car.mot_until)}. Full MOT history on GOV.UK.` : "Not yet due on a car this new.", ok: true },
   ];
 
   const jsonLd = {
@@ -94,7 +92,6 @@ export default async function CarPage({ params }: Props) {
     vehicleTransmission: LABELS.transmission[car.transmission],
     bodyType: LABELS.body[car.body],
     color: car.colour,
-    numberOfPreviousOwners: car.owners ?? undefined,
     vehicleEngine: { "@type": "EngineSpecification", name: car.engine_label },
     image: car.images.map((i) => absoluteUrl(i.url)),
     url,
@@ -112,7 +109,6 @@ export default async function CarPage({ params }: Props) {
     { id: "overview", label: "Overview" },
     { id: "spec", label: "Spec" },
     { id: "features", label: "Features" },
-    { id: "checks", label: "History & checks" },
     { id: "condition", label: "Condition" },
     ...(!sold && siteConfig.finance.enabled ? [{ id: "finance", label: "Finance" }] : []),
   ];
@@ -154,11 +150,11 @@ export default async function CarPage({ params }: Props) {
                     </p>
                   )}
                   {isDiscountActive(car) && car.discount_ends_at && <p className="mt-2 text-[0.875rem] font-medium text-danger">Reduced price until {formatDate(car.discount_ends_at, { day: "numeric", month: "long" })}</p>}
-                  {reserved && <p className="mt-3 rounded-[16px] bg-warning-soft p-3.5 text-[0.9375rem] text-warning">Reserved by another buyer. Enquire to go on the list if it comes back.</p>}
-                  {car.status === "coming_soon" && <p className="mt-3 rounded-[16px] bg-surface p-3.5 text-[0.9375rem] text-ink-2">Arriving shortly. Enquire to be first to see it.</p>}
+                  {reserved && <p className="mt-3 rounded-[16px] bg-warning-soft p-3.5 text-[0.9375rem] text-warning">Reserved by another buyer. Call or email to go on the list if it comes back.</p>}
+                  {car.status === "coming_soon" && <p className="mt-3 rounded-[16px] bg-surface p-3.5 text-[0.9375rem] text-ink-2">Arriving shortly. Call or email to be first to see it.</p>}
                 </div>
                 <div className="mt-5">
-                  <PanelActions car={enquiryCar} url={url} phone={settings.dealer.phone} whatsapp={settings.dealer.whatsapp} sold={sold} reserved={reserved} />
+                  <PanelActions car={enquiryCar} phone={settings.dealer.phone} email={email} sold={sold} />
                 </div>
                 {reduced && (
                   <details className="group mt-4 rounded-[16px] bg-surface px-4 py-3">
@@ -180,7 +176,7 @@ export default async function CarPage({ params }: Props) {
 
             <section id="overview" aria-labelledby="overview-h" className="scroll-mt-36 pt-8">
               <h2 id="overview-h" className="heading-sm text-[1.75rem]">Overview</h2>
-              <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+              <dl className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {facts.map(([I, k, v], n) => (
                   <div key={k} className="rounded-[18px] bg-surface p-4">
                     <span className={`grid size-10 place-items-center rounded-full ${FACT_TINTS[n % FACT_TINTS.length]}`}><I size={19} /></span>
@@ -213,20 +209,6 @@ export default async function CarPage({ params }: Props) {
             <section id="features" aria-labelledby="features-h" className="scroll-mt-36 pt-12">
               <h2 id="features-h" className="heading-sm text-[1.75rem]">Features</h2>
               <div className="mt-5"><Features groups={groupFeatures(car.features)} /></div>
-            </section>
-
-            <section id="checks" aria-labelledby="checks-h" className="scroll-mt-36 pt-12">
-              <h2 id="checks-h" className="heading-sm text-[1.75rem]">History & checks</h2>
-              <ul className="mt-5 divide-y divide-line rounded-[24px] border border-line px-1">
-                {checks.map((c) => (
-                  <li key={c.label} className="flex gap-3 p-4">
-                    <IconCheckCircle size={22} className={c.ok ? "text-success" : "text-warning"} />
-                    <div><p className="font-semibold">{c.label}</p><p className="mt-0.5 text-[0.9375rem] text-ink-2">{c.detail}</p></div>
-                  </li>
-                ))}
-              </ul>
-              {demo && <p className="mt-3 flex gap-2 text-[0.8125rem] text-muted"><IconInfo size={16} className="mt-0.5" /> Demo values. The real check results are added per car in Admin.</p>}
-              <p className="mt-2 flex gap-2 text-[0.8125rem] text-muted"><IconKeys size={16} className="mt-0.5" /> Ask for the service folder and inspection sheet when you visit.</p>
             </section>
 
             <section id="condition" aria-labelledby="condition-h" className="scroll-mt-36 pt-12">
@@ -277,7 +259,7 @@ export default async function CarPage({ params }: Props) {
         sold={sold}
         car={enquiryCar}
         phone={settings.dealer.phone}
-        whatsapp={whatsappLink(settings.dealer.whatsapp, `Hello, I'm interested in the ${carFullTitle(car)}: ${url}`)}
+        email={email}
       />
     </>
   );

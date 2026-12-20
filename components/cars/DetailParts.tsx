@@ -2,24 +2,18 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { calcFinance } from "@/lib/finance";
-import { formatDate, formatMoney, telLink, whatsappLink } from "@/lib/format";
+import { formatDate, formatMoney, telLink } from "@/lib/format";
 import { siteConfig } from "@/site.config";
 import type { CarImage, PricePoint } from "@/lib/types";
 import { Slider, TermPicker, useTween } from "@/components/home/Interactive";
 import { openEnquiry, type EnquiryCar } from "@/components/site/events";
 import { useHydrated, useSaved, useCompare } from "@/lib/client/store";
-import { IconCalendar, IconCheck, IconChevron, IconHeart, IconKey, IconLink, IconPhone, IconShare, IconWhatsApp, IconCompare, IconInfo } from "@/components/ui/icons";
+import { IconCheck, IconChevron, IconCompare, IconHeart, IconInfo, IconMail, IconPhone } from "@/components/ui/icons";
 import { Field, LeadForm } from "@/components/site/LeadForm";
 import { RegInput } from "@/components/home/SearchCard";
 
-/* ── Action buttons in the sticky price panel ── */
-export function PanelActions({ car, url, phone, whatsapp, sold, reserved }: { car: EnquiryCar; url: string; phone: string; whatsapp: string; sold: boolean; reserved: boolean }) {
-  const title = `${car.year} ${car.make} ${car.model} ${car.variant}`;
-  const hydrated = useHydrated();
-  const saved = useSaved();
-  const compare = useCompare();
-  const isSaved = hydrated && saved.has(car.id);
-  const inCompare = hydrated && compare.has(car.id);
+/* ── Action buttons in the sticky price panel: Call and Email only ── */
+export function PanelActions({ car, phone, email, sold }: { car: EnquiryCar; phone: string; email: string | null; sold: boolean }) {
   useEffect(() => {
     const k = `bravo:viewed:${car.id}`;
     if (sessionStorage.getItem(k)) return;
@@ -27,7 +21,31 @@ export function PanelActions({ car, url, phone, whatsapp, sold, reserved }: { ca
     void fetch("/api/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: car.id, kind: "view" }) }).catch(() => {});
   }, [car.id]);
 
-  const secondary = (
+  return (
+    <div>
+      {sold ? (
+        <>
+          <p className="rounded-xl bg-surface p-3.5 text-[0.9375rem] text-ink-2">This car has been sold. We keep its page up so you can see what we sell and what it went for.</p>
+          <button type="button" className="btn btn-primary btn-lg mt-3 w-full" onClick={() => openEnquiry(car, "similar")}>Find me one like this</button>
+        </>
+      ) : (
+        <div className="grid gap-2">
+          <a className="btn btn-primary btn-lg w-full" href={telLink(phone)}><IconPhone size={18} /> Call <span className="num">{phone.replace("+44 ", "0")}</span></a>
+          {email && <a className="btn btn-secondary btn-lg w-full" href={email}><IconMail size={18} /> Email about this car</a>}
+        </div>
+      )}
+      {siteConfig.flags.savedAndCompare && <SaveCompare car={car} sold={sold} />}
+    </div>
+  );
+}
+
+function SaveCompare({ car, sold }: { car: EnquiryCar; sold: boolean }) {
+  const hydrated = useHydrated();
+  const saved = useSaved();
+  const compare = useCompare();
+  const isSaved = hydrated && saved.has(car.id);
+  const inCompare = hydrated && compare.has(car.id);
+  return (
     <div className="mt-3 flex items-center gap-1 border-t border-line pt-3 text-[0.875rem]">
       <button type="button" onClick={() => saved.toggle(car.id)} aria-pressed={isSaved} className={`btn btn-ghost btn-sm ${isSaved ? "!text-danger" : ""}`}>
         <IconHeart size={18} filled={isSaved} /> {isSaved ? "Saved" : "Save"}
@@ -36,57 +54,6 @@ export function PanelActions({ car, url, phone, whatsapp, sold, reserved }: { ca
         <button type="button" onClick={() => compare.toggle(car.id)} aria-pressed={inCompare} disabled={!inCompare && compare.full} className={`btn btn-ghost btn-sm ${inCompare ? "!text-brand" : ""}`}>
           <IconCompare size={18} /> {inCompare ? "In compare" : "Compare"}
         </button>
-      )}
-      <Share url={url} title={title} />
-    </div>
-  );
-
-  if (sold) {
-    return (
-      <div>
-        <p className="rounded-xl bg-surface p-3.5 text-[0.9375rem] text-ink-2">This car has been sold. We keep its page up so you can see what we sell and what it went for.</p>
-        <button type="button" className="btn btn-primary btn-lg mt-3 w-full" onClick={() => openEnquiry(car, "similar")}>Find me one like this</button>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <button type="button" disabled className="btn btn-secondary" title="Not available for a sold car"><IconKey size={18} /> Reserve</button>
-          <button type="button" disabled className="btn btn-secondary" title="Not available for a sold car"><IconCalendar size={18} /> Test drive</button>
-        </div>
-        {secondary}
-      </div>
-    );
-  }
-  return (
-    <div>
-      <button type="button" className="btn btn-primary btn-lg w-full" onClick={() => openEnquiry(car)}>Enquire about this car</button>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <a className="btn btn-secondary" href={whatsappLink(whatsapp, `Hello, I'm interested in the ${title}: ${url}`)} target="_blank" rel="noopener"><IconWhatsApp size={18} className="text-[#128c4a]" /> WhatsApp</a>
-        <a className="btn btn-secondary" href={telLink(phone)}><IconPhone size={18} /> Call</a>
-        <button type="button" className="btn btn-secondary" onClick={() => document.getElementById("test-drive")?.scrollIntoView({ behavior: "smooth", block: "start" })}><IconCalendar size={18} /> Test drive</button>
-        <button type="button" className="btn btn-secondary" disabled={reserved} aria-disabled={reserved} onClick={() => openEnquiry(car, "reserve")} title={reserved ? "Already reserved by another buyer" : undefined}>
-          <IconKey size={18} /> {reserved ? "Reserved" : `Reserve for ${formatMoney(siteConfig.reserve.depositAmount)}`}
-        </button>
-      </div>
-      {secondary}
-    </div>
-  );
-}
-
-export function Share({ url, title }: { url: string; title: string }) {
-  const [copied, setCopied] = useState(false);
-  const [open, setOpen] = useState(false);
-  const share = async () => {
-    if (navigator.share) { try { await navigator.share({ title, url }); return; } catch { return; } }
-    setOpen((o) => !o);
-  };
-  return (
-    <div className="relative ms-auto">
-      <button type="button" onClick={share} aria-expanded={open} className="btn btn-ghost btn-sm"><IconShare size={18} /> Share</button>
-      {open && (
-        <div className="absolute bottom-11 end-0 z-20 w-56 rounded-xl border border-line bg-bg p-1.5 shadow-[var(--shadow-overlay)]">
-          <a href={`https://wa.me/?text=${encodeURIComponent(`${title}: ${url}`)}`} target="_blank" rel="noopener" className="flex h-10 items-center gap-2.5 rounded-lg px-2.5 hover:bg-surface"><IconWhatsApp size={18} /> Send on WhatsApp</a>
-          <button type="button" onClick={async () => { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="flex h-10 w-full items-center gap-2.5 rounded-lg px-2.5 hover:bg-surface">
-            {copied ? <IconCheck size={18} className="text-success" /> : <IconLink size={18} />} {copied ? "Link copied" : "Copy link"}
-          </button>
-        </div>
       )}
     </div>
   );
@@ -157,7 +124,7 @@ export function TestDrive({ car, hours }: { car: EnquiryCar; hours: ({ open: str
   useEffect(() => {
     const out: typeof days = [];
     const d = new Date();
-    for (let k = 1; out.length < 7 && k < 14; k++) {
+    for (let k = 1; out.length < 8 && k < 14; k++) {
       const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
       const h = hours[x.getDay()];
       if (!h) continue;
@@ -176,25 +143,25 @@ export function TestDrive({ car, hours }: { car: EnquiryCar; hours: ({ open: str
   if (!days.length) return <div className="skeleton h-40" />;
   return (
     <div>
-      <div role="radiogroup" aria-label="Day" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
+      <div role="radiogroup" aria-label="Day" className="grid grid-cols-4 gap-2">
         {days.map((d, k) => (
           <button key={d.iso} type="button" role="radio" aria-checked={k === day} onClick={() => { setDay(k); setSlot(null); }}
-            className={`num flex h-16 min-w-[4.75rem] shrink-0 flex-col items-center justify-center rounded-xl text-[0.875rem] transition-colors ${k === day ? "bg-ink text-white" : "bg-bg ring-1 ring-line-strong hover:ring-ink"}`}>
+            className={`num flex h-16 min-w-0 flex-col items-center justify-center rounded-xl text-[0.875rem] transition-colors ${k === day ? "bg-ink text-white" : "bg-bg ring-1 ring-line-strong hover:ring-ink"}`}>
             <span className={k === day ? "text-white/70" : "text-muted"}>{d.wd}</span>
             <span className="font-semibold">{d.dm}</span>
           </button>
         ))}
       </div>
-      <div role="radiogroup" aria-label="Time" className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+      <div role="radiogroup" aria-label="Time" className="mt-3 grid grid-cols-3 gap-2">
         {days[day].slots.map((s) => (
           <button key={s} type="button" role="radio" aria-checked={slot === s} onClick={() => setSlot(s)}
             className={`num h-11 rounded-xl text-[0.9375rem] font-semibold transition-colors ${slot === s ? "bg-brand text-white" : "bg-bg ring-1 ring-line-strong hover:ring-ink"}`}>{s}</button>
         ))}
       </div>
-      <button type="button" className="btn btn-primary mt-4" disabled={!slot} onClick={() => openEnquiry(car, "test_drive", { slot: `${days[day].label} ${slot}` })}>
+      <button type="button" className="btn btn-primary mt-4 w-full" disabled={!slot} onClick={() => openEnquiry(car, "test_drive", { slot: `${days[day].label} ${slot}` })}>
         {slot ? `Request ${days[day].label}, ${slot}` : "Pick a time"}
       </button>
-      <p className="mt-2 text-[0.8125rem] text-muted">We confirm every slot by phone or WhatsApp. Bring your driving licence.</p>
+      <p className="mt-2 text-[0.8125rem] text-muted">We confirm every slot by phone. Bring your driving licence.</p>
     </div>
   );
 }

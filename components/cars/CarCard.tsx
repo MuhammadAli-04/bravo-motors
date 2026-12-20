@@ -76,6 +76,7 @@ function SaveButton({ car, className = "" }: { car: CarLite; className?: string 
   const hydrated = useHydrated();
   const saved = useSaved();
   const on = hydrated && saved.has(car.id);
+  if (!siteConfig.flags.savedAndCompare) return null;
   return (
     <button type="button" onClick={() => saved.toggle(car.id)} aria-pressed={on} aria-label={on ? `Remove ${carTitle(car)} from saved` : `Save ${carTitle(car)}`}
       className={`grid size-9 place-items-center rounded-full bg-white/95 shadow-[0_1px_3px_rgb(11_11_12/0.18)] transition-transform hover:scale-105 active:scale-95 ${on ? "text-danger" : "text-ink"} ${className}`}>
@@ -88,7 +89,7 @@ function CompareToggle({ car }: { car: CarLite }) {
   const hydrated = useHydrated();
   const compare = useCompare();
   const on = hydrated && compare.has(car.id);
-  if (car.status === "sold") return null;
+  if (!siteConfig.flags.savedAndCompare || car.status === "sold") return null;
   return (
     <label className={`relative z-10 -ms-1 inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg px-1 text-[0.8125rem] font-medium text-ink-2 hover:text-ink ${!on && compare.full ? "opacity-50" : ""}`}>
       <input type="checkbox" className="check size-[1.125rem]" checked={on} disabled={!on && compare.full} onChange={() => compare.toggle(car.id)} aria-label={`Compare ${carTitle(car)}`} />

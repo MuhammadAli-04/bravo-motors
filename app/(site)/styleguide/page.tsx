@@ -3,7 +3,7 @@ import { CarCard } from "@/components/cars/CarCard";
 import { Price } from "@/components/cars/Price";
 import { Badge, SoldBand, Wordmark } from "@/components/ui/brand";
 import { RegInput } from "@/components/home/SearchCard";
-import { IconArrow, IconCalendar, IconClose, IconHeart, IconPhone, IconSearch, IconWhatsApp } from "@/components/ui/icons";
+import { IconArrow, IconCalendar, IconClose, IconHeart, IconPhone, IconSearch } from "@/components/ui/icons";
 
 export const metadata = { title: "Style guide", robots: { index: false, follow: false } };
 
@@ -66,7 +66,6 @@ export default async function Styleguide() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button className="btn btn-secondary"><IconPhone size={18} /> Call</button>
-          <button className="btn btn-secondary"><IconWhatsApp size={18} className="text-[#128c4a]" /> WhatsApp</button>
           <button className="btn btn-secondary" disabled><IconCalendar size={18} /> Test drive</button>
           <button className="btn btn-ghost"><IconHeart size={18} /> Save</button>
           <button className="btn btn-icon bg-surface" aria-label="Close"><IconClose /></button>

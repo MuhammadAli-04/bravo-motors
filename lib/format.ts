@@ -72,3 +72,4 @@ export function whatsappLink(number: string, text: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 export const telLink = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+export const mailLink = (email: string, subject: string, body: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;

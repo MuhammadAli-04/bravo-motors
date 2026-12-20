@@ -7,8 +7,7 @@ import type { EnquiryCar, EnquiryKind } from "./events";
 
 const COPY: Record<EnquiryKind, { title: string; submit: string; done: string }> = {
   enquiry: { title: "Ask about this car", submit: "Send enquiry", done: "Sent. We reply to every enquiry the same working day, usually within the hour." },
-  test_drive: { title: "Book a test drive", submit: "Request test drive", done: "Request received. We'll confirm the slot by phone or WhatsApp." },
-  reserve: { title: "Reserve this car", submit: "Request reservation", done: "Request received. We'll call to take the deposit and hold the car for you." },
+  test_drive: { title: "Book a test drive", submit: "Request test drive", done: "Request received. We'll confirm the slot by phone." },
   notify: { title: "Tell me when a match arrives", submit: "Notify me", done: "Done. We'll message you when a car matching this search comes in." },
   similar: { title: "Tell me about similar cars", submit: "Send", done: "Thanks. We'll be in touch when something similar comes in." },
 };
@@ -56,7 +55,7 @@ export function EnquiryDialog() {
           <LeadForm key={state.n} kind={kind} carId={car?.id} meta={extra} submitLabel={c.submit} done={c.done}>
             <div className="grid gap-4">
               <Field label="Name" name="name" required autoComplete="name" />
-              <Field label="Mobile" name="phone" type="tel" inputMode="tel" required autoComplete="tel" hint="We'll reply by WhatsApp or a call, whichever you prefer." />
+              <Field label="Mobile" name="phone" type="tel" inputMode="tel" required autoComplete="tel" hint="We'll call or email, whichever you prefer." />
               <Field label="Email" name="email" type="email" inputMode="email" autoComplete="email" />
               {kind === "test_drive" && (
                 <Field label="Preferred day and time" name="meta.slot" required placeholder="e.g. Saturday morning" defaultValue={String(extra?.slot ?? "")} />
@@ -69,17 +68,12 @@ export function EnquiryDialog() {
               />
               <fieldset className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem]">
                 <legend className="mb-2 text-[0.875rem] font-medium text-ink-2">Reply by</legend>
-                {["WhatsApp", "Phone call", "Email"].map((v, i) => (
+                {["Phone call", "Email"].map((v, i) => (
                   <label key={v} className="flex min-h-10 items-center gap-2"><input type="radio" name="meta.replyBy" value={v} defaultChecked={i === 0} className="check" />{v}</label>
                 ))}
               </fieldset>
             </div>
           </LeadForm>
-          {kind === "reserve" && (
-            <p className="mt-6 rounded-xl bg-surface p-3.5 text-[0.8125rem] text-ink-2">
-              Online deposits are switched off in this demo. We take a refundable holding deposit by phone and hold the car for 48 hours.
-            </p>
-          )}
         </div>
       </div>
     </dialog>

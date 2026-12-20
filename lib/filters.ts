@@ -39,7 +39,6 @@ export interface Filters {
   miles: [number | null, number | null];
   price: [number | null, number | null];
   engine: [number | null, number | null];
-  vat: boolean;
   c: string | null;
   sort: SortKey;
   view: ViewMode;
@@ -48,7 +47,7 @@ export interface Filters {
 export const EMPTY_FILTERS: Filters = {
   q: "", make: [], model: [], body: [], fuel: [], gearbox: [], colour: [], drive: [], seats: [], tag: [],
   year: [null, null], miles: [null, null], price: [null, null], engine: [null, null],
-  vat: false, c: null, sort: "newest", view: "grid",
+  c: null, sort: "newest", view: "grid",
 };
 
 /* ── Quick collections (preset filters) ─────────────────────────────── */
@@ -107,7 +106,6 @@ export function parseFilters(sp: ParamSource): Filters {
     miles: range(sp.get("miles")),
     price: range(sp.get("price")),
     engine: range(sp.get("engine")),
-    vat: sp.get("vat") === "1",
     c: getCollection(sp.get("c"))?.id ?? null,
     sort: sort && sort in SORTS ? sort : "newest",
     view: view && (VIEWS as readonly string[]).includes(view) ? view : "grid",
@@ -122,7 +120,6 @@ export function filtersToParams(f: Filters): URLSearchParams {
   for (const k of ["make", "model", "body", "fuel", "gearbox", "colour", "drive", "tag"] as const) set(k, f[k].join(",") || null);
   set("seats", f.seats.join(",") || null);
   for (const k of ["year", "miles", "price", "engine"] as const) set(k, rangeStr(f[k]));
-  if (f.vat) p.set("vat", "1");
   if (f.sort !== "newest") p.set("sort", f.sort);
   if (f.view !== "grid") p.set("view", f.view);
   return p;
@@ -155,7 +152,6 @@ export function matches(c: CarLite, f: Filters, now = Date.now()): boolean {
   if (!inRange(c.mileage, f.miles)) return false;
   if (!inRange(effectivePrice(c, now), f.price)) return false;
   if ((f.engine[0] != null || f.engine[1] != null) && (c.engine_cc == null || !inRange(c.engine_cc / 1000, f.engine))) return false;
-  if (f.vat && !c.vat_qualifying) return false;
   if (f.tag.length) {
     const all = new Set([...c.tags, ...systemTags(c, now)]);
     if (!f.tag.every((t) => all.has(t))) return false;
@@ -273,7 +269,6 @@ export function activeChips(f: Filters, facets: Facets): Chip[] {
   r("year", String, "");
   r("miles", formatNumber, ` ${siteConfig.distanceUnit}`);
   r("engine", (n) => n.toFixed(1), " litres");
-  if (f.vat) chips.push({ key: "vat", label: "VAT qualifying", remove: (x) => ({ ...x, vat: false }) });
   return chips;
 }
 

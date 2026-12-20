@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { repo } from "@/lib/data";
+import { locations } from "@/lib/locations";
 import { hoursRows } from "@/lib/hours";
 import { PageHead, pageWrap } from "@/components/site/Page";
 import { ContactForm, ContactMethods } from "@/components/site/ContactBlock";
 
-export const metadata = { title: "Contact us", description: "Call, WhatsApp or send us a message about a car, a part exchange or anything else." };
+export const metadata = { title: "Contact us", description: "Call, email or send us a message about a car, a part exchange or anything else." };
 
 export default async function ContactPage() {
   const { dealer } = await repo.getSettings();
@@ -16,11 +17,13 @@ export default async function ContactPage() {
           <ContactMethods dealer={dealer} />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <div>
-              <h2 className="font-semibold">Address</h2>
-              <address className="mt-2 not-italic leading-relaxed text-ink-2">
-                {dealer.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
-              </address>
-              <Link href="/visit" className="link mt-2 inline-block text-[0.9375rem]">Directions and map</Link>
+              <h2 className="font-semibold">Addresses</h2>
+              {locations(dealer).map((l) => (
+                <address key={l.name} className="mt-2 not-italic leading-relaxed text-ink-2 [&+address]:mt-4">
+                  {l.addressLines.map((x) => <span key={x} className="block">{x}</span>)}
+                </address>
+              ))}
+              <Link href="/visit" className="link mt-2 inline-block text-[0.9375rem]">Directions and maps</Link>
             </div>
             <div>
               <h2 className="font-semibold">Opening hours</h2>

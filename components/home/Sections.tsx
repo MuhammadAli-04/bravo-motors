@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
-import { carTitle, formatDistance, formatMoney, relativeDays } from "@/lib/format";
+import { formatDistance, formatMoney, relativeDays } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import type { CarLite } from "@/lib/filters";
-import { SoldBand } from "@/components/ui/brand";
 import { IconArrow } from "@/components/ui/icons";
 
 /* ── Section header: big title and one line under it; the section's action as a pill on the right. ── */
@@ -77,26 +76,6 @@ export function PriceDrops({ cars }: { cars: CarLite[] }) {
           </li>
         );
       })}
-    </ul>
-  );
-}
-
-/* ── Recently sold: a compact row with a SOLD band and the sale date ── */
-export function SoldRow({ cars }: { cars: CarLite[] }) {
-  return (
-    <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
-      {cars.slice(0, 4).map((c) => (
-        <li key={c.id} className="w-[46vw] shrink-0 snap-start md:w-auto">
-          <Link href={`/cars/${c.slug}`} className="group block">
-            <div className="is-sold relative aspect-[4/3] overflow-hidden rounded-[16px] bg-surface md:rounded-[20px]">
-              {c.images[0] && <Image src={c.images[0].url} alt={c.images[0].alt} fill sizes="(min-width:1024px) 280px, (min-width:768px) 25vw, 46vw" className="object-cover" style={{ objectPosition: c.images[0].focus ?? "50% 55%" }} />}
-              <SoldBand />
-            </div>
-            <p className="heading-sm mt-3 truncate text-[1rem] md:text-[1.0625rem]">{carTitle(c)}</p>
-            <p className="num text-[0.8125rem] text-ink-2">Sold {c.sold_at ? relativeDays(c.sold_at) : ""} · {formatDistance(c.mileage)}</p>
-          </Link>
-        </li>
-      ))}
     </ul>
   );
 }

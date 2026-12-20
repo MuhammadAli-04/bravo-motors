@@ -20,9 +20,8 @@ const PAGES = [
   { label: "Compare cars", href: "/compare", keywords: "side by side" },
   { label: "Sell or part exchange", href: "/sell", keywords: "valuation trade in" },
   { label: "Finance calculator", href: "/finance", keywords: "monthly payment apr" },
-  { label: "Recently sold", href: "/sold", keywords: "archive" },
-  { label: "Opening hours and directions", href: "/visit", keywords: "address map visit contact phone" },
-];
+  { label: "Opening hours and directions", href: "/visit", keywords: "address map visit contact phone leeds romford" },
+].filter((x) => (siteConfig.finance.enabled || x.href !== "/finance") && (siteConfig.flags.savedAndCompare || !["/saved", "/compare"].includes(x.href)));
 
 export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -57,7 +56,7 @@ export function CommandPalette({ cars }: { cars: PaletteCar[] }) {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const hit = (s: string) => words.every((w) => s.toLowerCase().includes(w));
     const c = cars.filter((x) => !words.length || hit(`${x.title} ${x.variant} ${x.keywords} ${plateNo(x.stock_no)}`)).slice(0, words.length ? 8 : 5);
-    const p = PAGES.filter((x) => siteConfig.finance.enabled || x.href !== "/finance").filter((x) => !words.length || hit(`${x.label} ${x.keywords}`)).slice(0, words.length ? 6 : 4);
+    const p = PAGES.filter((x) => !words.length || hit(`${x.label} ${x.keywords}`)).slice(0, words.length ? 6 : 4);
     return [
       ...c.map((x) => ({ type: "car" as const, key: x.id, href: `/cars/${x.slug}`, car: x })),
       ...p.map((x) => ({ type: "page" as const, key: x.href, href: x.href, label: x.label })),

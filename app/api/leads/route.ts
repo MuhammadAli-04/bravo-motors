@@ -14,7 +14,7 @@ function limited(ip: string) {
   return list.length > 8;
 }
 
-const phone = z.string().trim().regex(/^[+\d][\d\s()-]{6,}$/, "Enter a phone number we can call or WhatsApp.");
+const phone = z.string().trim().regex(/^[+\d][\d\s()-]{6,}$/, "Enter a phone number we can call.");
 const Schema = z.object({
   kind: z.enum(LEAD_KINDS),
   carId: z.string().max(64).nullable().optional(),

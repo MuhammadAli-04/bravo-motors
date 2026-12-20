@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { repo } from "@/lib/data";
+import { locations } from "@/lib/locations";
 import { PageHead, pageWrap } from "@/components/site/Page";
 import { Visit } from "@/components/home/Visit";
 import { IconCheck } from "@/components/ui/icons";
 
-export const metadata = { title: "Visit us", description: "Address, opening hours and directions to our forecourt." };
+export const metadata = { title: "Visit us", description: "Addresses, opening hours and directions to Bravo Motors." };
 
 const BEFORE = [
   { title: "Check the car is still here", body: <>Cars can sell quickly. <Link href="/contact" className="link">Message us</Link> or call before a long trip and we'll keep it ready.</> },
@@ -16,7 +17,7 @@ export default async function VisitPage() {
   const settings = await repo.getSettings();
   return (
     <div className={pageWrap}>
-      <PageHead title="Visit us" intro={`Come and see the cars on our forecourt in ${settings.dealer.city}.`} />
+      <PageHead title="Visit us" intro={`Come and see us in ${locations(settings.dealer).map((l) => l.name).join(" or ")}.`} />
       <div className="mt-8"><Visit dealer={settings.dealer} /></div>
       <section aria-labelledby="before-h" className="mt-16">
         <h2 id="before-h" className="heading text-[clamp(1.5rem,2.6vw,2rem)]">Before you come</h2>
