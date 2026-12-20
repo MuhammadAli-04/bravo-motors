@@ -1,10 +1,10 @@
 "use client";
 import { telLink } from "@/lib/format";
-import { IconPhone, IconWhatsApp } from "@/components/ui/icons";
+import { IconMail, IconPhone } from "@/components/ui/icons";
 import { openEnquiry, type EnquiryCar } from "@/components/site/events";
 
-/** Phone-only sticky bar on a car page: Call, WhatsApp and Enquire, with the price kept in view. */
-export function MobileCarBar({ price, sold, car, whatsapp, phone }: { price: string; sold: boolean; car: EnquiryCar; whatsapp: string; phone: string }) {
+/** Phone-only sticky bar on a car page: Call and Email, with the price kept in view. */
+export function MobileCarBar({ price, sold, car, email, phone }: { price: string; sold: boolean; car: EnquiryCar; email: string | null; phone: string }) {
   return (
     <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 px-3 pt-2 backdrop-blur-md lg:hidden">
       <div className="flex items-center gap-2">
@@ -16,9 +16,8 @@ export function MobileCarBar({ price, sold, car, whatsapp, phone }: { price: str
           <button type="button" className="btn btn-primary" onClick={() => openEnquiry(car, "similar")}>Find me one like this</button>
         ) : (
           <>
-            <a href={telLink(phone)} className="btn btn-secondary w-12 px-0" aria-label="Call about this car"><IconPhone size={19} /></a>
-            <a href={whatsapp} target="_blank" rel="noopener" className="btn btn-secondary w-12 px-0" aria-label="WhatsApp about this car"><IconWhatsApp size={20} className="text-[#128c4a]" /></a>
-            <button type="button" className="btn btn-primary px-5" onClick={() => openEnquiry(car)}>Enquire</button>
+            {email && <a href={email} className="btn btn-secondary px-4"><IconMail size={18} /> Email</a>}
+            <a href={telLink(phone)} className="btn btn-primary px-5"><IconPhone size={18} /> Call</a>
           </>
         )}
       </div>

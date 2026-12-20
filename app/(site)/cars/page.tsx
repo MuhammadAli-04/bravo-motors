@@ -6,7 +6,7 @@ import { Inventory } from "@/components/cars/Inventory";
 
 export const metadata: Metadata = {
   title: "Used cars in stock",
-  description: "Every car on the Bravo Motors forecourt, with price, mileage and history. Filter by make, body, fuel, price and more.",
+  description: "Every car on the Bravo Motors forecourt, with full price and mileage. Filter by make, body, fuel, price and more.",
   alternates: { canonical: "/cars" },
 };
 

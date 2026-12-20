@@ -91,11 +91,11 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
 
         <nav aria-label="Quick collections" className="-mx-5 mt-5 overflow-x-auto px-5 no-scrollbar md:mx-0 md:px-0">
           <ul className="flex gap-2 pb-1">
-            {COLLECTIONS.map((c) => {
+            {COLLECTIONS.filter((c) => c.id !== "just-landed").map((c) => {
               const on = f.c === c.id;
               return (
                 <li key={c.id} className="shrink-0">
-                  <button type="button" aria-pressed={on} onClick={() => set({ ...f, c: on ? null : c.id })} className="pill">{c.id === "just-landed" ? "Just arrived" : c.id === "price-drops" ? "Reduced" : c.label}</button>
+                  <button type="button" aria-pressed={on} onClick={() => set({ ...f, c: on ? null : c.id })} className="pill">{c.id === "price-drops" ? "Reduced" : c.label}</button>
                 </li>
               );
             })}
@@ -180,7 +180,7 @@ export function Inventory({ cars, facets }: { cars: CarLite[]; facets: Facets })
                   <p className="mt-1.5 text-[0.9375rem] text-ink-2">One message when a car like this comes in. No newsletter.</p>
                   <LeadForm kind="notify" meta={{ search: query, label: chips.map((c) => c.label).join(", ") }} submitLabel="Notify me" done="Done. We'll message you when a match comes in." className="mt-4">
                     <div className="grid gap-3">
-                      <Field label="Mobile for WhatsApp" name="phone" type="tel" autoComplete="tel" />
+                      <Field label="Mobile" name="phone" type="tel" autoComplete="tel" />
                       <Field label="Or email" name="email" type="email" autoComplete="email" />
                     </div>
                   </LeadForm>

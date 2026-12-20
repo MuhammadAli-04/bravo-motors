@@ -18,6 +18,9 @@ const config: NextConfig = {
     ],
   },
   experimental: { optimizePackageImports: ["motion", "gsap"] },
+  async redirects() {
+    return [{ source: "/sold", destination: "/cars", permanent: false }];
+  },
   async headers() {
     return [
       {

@@ -23,7 +23,7 @@ export const siteConfig = {
   shortName: "Bravo",
   tagline: "Used cars, plainly described.",
   description:
-    "Independent used car dealer, trading since 2008. Every car in stock, with real prices, real mileage and its history laid out.",
+    "Independent used car dealer, trading since 2008. Every car in stock, with real prices, real mileage and real photos.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   /* ── Dealer details (editable in Admin → Settings) ──────────────────── */
@@ -50,6 +50,14 @@ export const siteConfig = {
       { open: "10:00", close: "16:00" },
     ] as ({ open: string; close: string } | null)[],
   },
+
+  /**
+   * Places to visit besides dealer.addressLines. Same phone line and opening hours.
+   * Read straight from this file, not from the settings table.
+   */
+  extraLocations: [
+    { name: "Romford", addressLines: ["7 Mill Lane", "Romford RM6 6TT"], geo: { lat: 51.572848, lng: 0.136007 } }, // postcodes.io
+  ],
 
   /* ── Stock rules ────────────────────────────────────────────────────── */
   stock: {
@@ -89,6 +97,8 @@ export const siteConfig = {
 
   /* ── Feature flags ──────────────────────────────────────────────────── */
   flags: {
+    /** Off for now: hides every Save heart, Compare tick, their links and pages. Set true to bring it all back. */
+    savedAndCompare: false as boolean,
     reserveStripe: process.env.NEXT_PUBLIC_FLAG_RESERVE_STRIPE === "true",
     aiFinder: process.env.NEXT_PUBLIC_FLAG_AI_FINDER === "true",
     delivery: process.env.NEXT_PUBLIC_FLAG_DELIVERY === "true",

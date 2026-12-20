@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getListing, repo } from "@/lib/data";
 import { displayPrice, isForSale } from "@/lib/status";
@@ -6,7 +5,7 @@ import { sortCars, type CarLite } from "@/lib/filters";
 import { siteConfig } from "@/site.config";
 import { Hero } from "@/components/home/Hero";
 import { MakeTicker } from "@/components/home/MakeTicker";
-import { BodyTiles, PriceDrops, SectionHead, SoldRow, TrustGrid } from "@/components/home/Sections";
+import { BodyTiles, PriceDrops, SectionHead, TrustGrid } from "@/components/home/Sections";
 import { FinanceTeaser } from "@/components/home/Interactive";
 import { typicalPrice } from "@/lib/finance";
 import { Visit } from "@/components/home/Visit";
@@ -24,11 +23,6 @@ const BODY_TILES: { key: string; label: string; href: string; test: (c: CarLite)
   { key: "estate", label: "Estate", href: "/cars?body=estate", test: (c) => c.body === "estate" },
 ];
 const TRUST_ICONS = { history: IconShield, inspected: IconClipboard, partex: IconSwap, warranty: IconAward } as const;
-const SELL_POINTS = [
-  ["Send the registration and mileage", "Photos help, but they're optional."],
-  ["A figure back, usually the same day", "By phone or WhatsApp, whichever you prefer."],
-  ["Part exchange or a straight sale", "You don't have to buy a car from us."],
-];
 const DAY = 86_400_000;
 const makeSlug = (m: string) => m.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -38,7 +32,6 @@ export default async function Home() {
   const forSale = cars.filter(isForSale);
   const arrivals = sortCars(forSale.filter((c) => c.images.length), "newest").slice(0, 6);
   const drops = sortCars(forSale.filter((c) => displayPrice(c, now).kind && c.status === "available"), "reduced").slice(0, 3);
-  const sold = [...archived].sort((a, b) => (b.sold_at ?? "").localeCompare(a.sold_at ?? "")).slice(0, 4);
   const reducedWeek = forSale.filter((c) => c.price_reduced_at && now - new Date(c.price_reduced_at).getTime() < 7 * DAY).length
     + forSale.filter((c) => !c.price_reduced_at && displayPrice(c, now).kind === "discount" && c.discount_starts_at && now - new Date(c.discount_starts_at).getTime() < 7 * DAY).length;
   const soldMonth = archived.filter((c) => c.sold_at && now - new Date(c.sold_at).getTime() < 30 * DAY).length;
@@ -67,8 +60,6 @@ export default async function Home() {
     .map(([name, count]) => ({ name, count, href: `/cars?make=${makeSlug(name)}` }));
 
   const trust = settings.trust.map((t) => ({ ...t, Icon: TRUST_ICONS[t.key as keyof typeof TRUST_ICONS] ?? IconShield }));
-  // The valuation section shows a real car from the forecourt, not a frame used above it.
-  const sellPhoto = freshPhoto(forSale);
 
   const live = [
     reducedWeek ? `${reducedWeek} reduced this week` : null,
@@ -135,39 +126,11 @@ export default async function Home() {
       {trust.length > 0 && (
         <section aria-labelledby="why-h" className="panel-bleed mt-16 bg-surface py-16 md:mt-28 md:py-24">
           <div className="wrap">
-            <SectionHead id="why-h" title="Why buy from Bravo" note="What every car on the forecourt has been through before it gets a price." />
+            <SectionHead id="why-h" title="Why buy from Bravo Motors" note="What every car on the forecourt has been through before it gets a price." />
             <div className="mt-10 md:mt-14"><TrustGrid items={trust} /></div>
           </div>
         </section>
       )}
-
-      <section aria-labelledby="sell-h" className="wrap mt-16 md:mt-28">
-        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
-          {sellPhoto && (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-surface md:aspect-[5/6] md:rounded-[28px]">
-              <Image src={sellPhoto.url} alt="" fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" style={{ objectPosition: sellPhoto.focus ?? "50% 55%" }} />
-            </div>
-          )}
-          <div className={sellPhoto ? "" : "md:col-span-2 md:max-w-2xl"}>
-            <div data-reveal>
-              <h2 id="sell-h" className="title">What&apos;s your car worth?</h2>
-              <p className="lede mt-4 max-w-[46ch]">Selling outright or part exchanging, the price is a real figure from the people who would buy it.</p>
-            </div>
-            <ul className="mt-8 space-y-5">
-              {SELL_POINTS.map(([a, b]) => (
-                <li key={a} className="flex gap-4">
-                  <span aria-hidden className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-soft"><span className="size-2 rounded-full bg-brand" /></span>
-                  <div>
-                    <p className="heading-sm text-[1.1875rem]">{a}</p>
-                    <p className="mt-0.5 text-[0.9375rem] text-ink-2">{b}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link href="/sell" className="btn btn-primary btn-lg mt-9">Get a valuation <IconArrow size={18} /></Link>
-          </div>
-        </div>
-      </section>
 
       {siteConfig.finance.enabled && (
         <section aria-labelledby="fin-h" className="wrap mt-16 md:mt-28">
@@ -175,15 +138,6 @@ export default async function Home() {
             <h2 id="fin-h" className="heading-sm text-[1.75rem]">What would it cost a month?</h2>
             <p className="mt-1 text-ink-2">Move the sliders. An estimate, not a quote.</p>
             <div className="mt-6"><FinanceTeaser typical={typicalPrice(forSale)} /></div>
-          </div>
-        </section>
-      )}
-
-      {sold.length > 0 && (
-        <section aria-labelledby="sold-h" className="panel-bleed mt-16 bg-surface py-16 md:mt-28 md:py-24">
-          <div className="wrap">
-            <SectionHead id="sold-h" title="Recently sold" note="Sold cars stay up, so you can see what we sell and what it went for." href="/sold" linkLabel="All sold cars" />
-            <div className="mt-10 md:mt-14"><SoldRow cars={sold} /></div>
           </div>
         </section>
       )}
@@ -205,7 +159,7 @@ export default async function Home() {
 
       <section aria-labelledby="cta-h" className="mt-16 py-16 md:mt-28 md:py-24">
         <div className="wrap">
-          <SectionHead id="cta-h" center title="Come and see one in person" note="Tell us which car and when you'd like to come. Call, WhatsApp or send a message." />
+          <SectionHead id="cta-h" center title="Come and see one in person" note="Tell us which car and when you'd like to come. Call, email or send a message." />
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <Link href="/contact" className="btn btn-primary btn-lg">Book a test drive</Link>
             {n > 0 && <Link href="/cars" className="btn btn-secondary btn-lg">{seeAll}</Link>}

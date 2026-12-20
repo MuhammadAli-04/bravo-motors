@@ -81,7 +81,7 @@ export function SearchCard() {
         </form>
       ) : (
         <div id="panel-sell" role="tabpanel" aria-labelledby="tab-sell" className="px-1.5 pb-1.5 pt-3 md:px-2 md:pb-2">
-          <LeadForm kind="sell" submitLabel="Get a valuation" done="Thanks. We'll call or WhatsApp you with a figure, usually the same day." className="[&>button]:hidden">
+          <LeadForm kind="sell" submitLabel="Get a valuation" done="Thanks. We'll call you with a figure, usually the same day." className="[&>button]:hidden">
             <div className="grid grid-cols-2 gap-x-2.5 gap-y-2 md:grid-cols-3 md:gap-3 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
               <label className="col-span-2 flex min-w-0 flex-col gap-1 md:col-span-1">
                 <span className={lab}>Registration</span>

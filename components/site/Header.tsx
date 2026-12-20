@@ -13,7 +13,6 @@ const NAV = [
   { href: "/cars", label: "Used cars" },
   { href: "/sell", label: "Sell your car" },
   { href: "/finance", label: "Finance" },
-  { href: "/sold", label: "Recently sold" },
   { href: "/visit", label: "Visit us" },
 ].filter((n) => siteConfig.finance.enabled || n.href !== "/finance");
 
@@ -76,12 +75,12 @@ export function Header({ phone }: { phone: string }) {
             </kbd>
           </button>
           <button type="button" onClick={openPalette} className="btn btn-icon md:hidden" aria-label="Search cars"><IconSearch /></button>
-          <Link href="/saved" className="btn btn-icon relative" aria-label={`Saved cars${hydrated && saved.ids.length ? `, ${saved.ids.length}` : ""}`}>
+          {siteConfig.flags.savedAndCompare && <Link href="/saved" className="btn btn-icon relative" aria-label={`Saved cars${hydrated && saved.ids.length ? `, ${saved.ids.length}` : ""}`}>
             <IconHeart />
             {hydrated && saved.ids.length > 0 && (
               <span className="num absolute end-1 top-1 grid min-w-[1.125rem] place-items-center rounded-full bg-danger px-1 text-[0.625rem] font-bold leading-[1.125rem] text-white">{saved.ids.length}</span>
             )}
-          </Link>
+          </Link>}
           <a href={telLink(phone)} className="num hidden h-11 items-center rounded-full bg-surface px-4 text-[0.9375rem] font-medium text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink xl:inline-flex">
             {phoneLabel}
           </a>
@@ -102,7 +101,7 @@ export function Header({ phone }: { phone: string }) {
                 </Link>
               </li>
             ))}
-            <li><Link href="/saved" className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">Saved cars <IconArrow size={20} className="text-muted" /></Link></li>
+            {siteConfig.flags.savedAndCompare && <li><Link href="/saved" className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">Saved cars <IconArrow size={20} className="text-muted" /></Link></li>}
             <li><Link href="/contact" className="heading-sm flex min-h-16 items-center justify-between border-b border-line text-[1.5rem]">Contact <IconArrow size={20} className="text-muted" /></Link></li>
           </ul>
           <a href={telLink(phone)} className="btn btn-primary btn-lg mt-6 w-full"><IconPhone size={18} /> Call {phoneLabel}</a>

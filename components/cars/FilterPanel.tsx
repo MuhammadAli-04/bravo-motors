@@ -106,12 +106,6 @@ export function FilterPanel({ f, set, cars, facets }: { f: Filters; set: Set; ca
           onBlur={(e) => e.currentTarget.value !== f.q && set({ ...f, q: e.currentTarget.value })} />
       </div>
 
-      <label className="flex min-h-12 cursor-pointer items-center justify-between border-y border-line py-2 text-[0.9375rem] font-semibold">
-        VAT qualifying only
-        <input type="checkbox" role="switch" className="peer sr-only" checked={f.vat} onChange={() => set({ ...f, vat: !f.vat })} />
-        <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-surface-2 transition-colors after:absolute after:start-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow-[0_1px_2px_rgb(11_11_12/0.3)] after:transition-transform peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand rtl:peer-checked:after:-translate-x-5" />
-      </label>
-
       <Group title="Make and model" count={f.make.length + f.model.length}>
         <div className="max-h-72 overflow-y-auto pe-1">
           {facets.makes.map((m) => (

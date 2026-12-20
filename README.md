@@ -28,17 +28,18 @@ A screen recording of both moments is in `exports/09-signature-motion.mp4`.
 
 | Page | What it does |
 |---|---|
-| `/` | Hero with search card (Buy / Sell, live match count), Just arrived row, trust row, shop by body type (real photos), price drops, finance calculator and valuation form, recently sold, reviews, visit us |
-| `/cars` | Quick collections, filters (sidebar on desktop, bottom sheet on phones), filters kept in the URL, sort, grid / list, swipeable card photos, compare tray, "Help me choose" quiz, "Continue your last search", empty state with Notify me |
-| `/cars/[slug]` | Photo mosaic and full-screen viewer, sticky price panel, in-page tabs (Overview, Spec, Features, History & checks, Condition, Finance), condition report with pinned marks, test-drive slot picker, part exchange, similar cars, sold behaviour |
-| `/sell`, `/finance`, `/sold`, `/saved`, `/compare` | Valuation, full calculator, sold cars, saved list with share link, side-by-side comparison |
+| `/` | Hero with search card (Buy / Sell, live match count), Just arrived row, trust row, shop by body type (real photos), price drops, reasons to buy, reviews, visit us (both addresses) |
+| `/cars` | Quick collections, filters (sidebar on desktop, bottom sheet on phones), filters kept in the URL, sort, grid / list, swipeable card photos, "Help me choose" quiz, "Continue your last search", empty state with Notify me |
+| `/cars/[slug]` | Photo mosaic and full-screen viewer, sticky price panel with Call and Email, in-page tabs (Overview, Spec, Features, Condition, Finance), condition report with pinned marks, test-drive slot picker, part exchange, similar cars, sold behaviour |
+| `/sell` | Valuation form |
+| `/finance`, `/saved`, `/compare` | Hidden for now. Switch them back on in `site.config.ts` with `finance.enabled` and `flags.savedAndCompare` |
 | `/admin` | Stock list with an Available / Reserved / Sold control on every car, Featured and Reduce 5% toggles, Undo toast, add/edit form, leads, insights, activity, CSV import/export |
 
 ## How the owner marks cars
 
 On a phone, open **/admin**. Every car row has:
 
-- **Available / Reserved / Sold**: one tap. Sold cars get a black SOLD band and a greyscale photo, stay in the listing for 30 days, then move to Recently sold. Reserve and Test drive switch off on their page.
+- **Available / Reserved / Sold**: one tap. Sold cars get a black SOLD band and a greyscale photo, and stay in the listing for 30 days. Their own page stays up after that.
 - **Featured**: the featured car is the hero photo on the home page and the first car in "Just arrived".
 - **Reduce 5%**: applies a discount (old price struck through, "Save £X"). Tap again to remove it.
 
@@ -49,7 +50,7 @@ On a phone, open **/admin**. Every car row has:
 1. **Brand colour**: `--color-brand`, `--color-brand-hover` and `--color-brand-soft` at the top of `app/globals.css`.
 2. **Fonts**: replace `app/fonts/schibsted-grotesk-var.woff2` (headings) and `app/fonts/geist-var.woff2` (UI). Share images use `lib/og-fonts/`.
 3. **Logo**: `Wordmark` in `components/ui/brand.tsx`.
-4. **Name, phone, address, hours, currency, units**: `site.config.ts` (or Admin, Settings for the dealer details).
+4. **Name, phone, address, hours, currency, units**: `site.config.ts` (or Admin, Settings for the dealer details). The second address is `extraLocations` in the same file.
 
 ## Photos
 

@@ -1,5 +1,6 @@
 export const revalidate = 60;
-import { getListing, repo } from "@/lib/data";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { getListing, siteSettings } from "@/lib/data";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { MobileBar } from "@/components/site/MobileBar";
@@ -11,9 +12,10 @@ import { Reveal } from "@/components/site/Reveal";
 import { carTitle } from "@/lib/format";
 import { displayPrice } from "@/lib/status";
 import { LABELS } from "@/lib/types";
+import { siteConfig } from "@/site.config";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [{ cars, archived }, settings] = await Promise.all([getListing(), repo.getSettings()]);
+  const [{ cars, archived }, settings] = await Promise.all([getListing(), siteSettings()]);
   const all = [...cars, ...archived.filter((a) => !cars.some((c) => c.id === a.id))];
   // Search lists only cars that can be bought: Available, Reserved and Coming soon. Never Sold.
   const palette: PaletteCar[] = cars.filter((c) => c.status !== "sold").map((c) => ({
@@ -30,11 +32,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <main id="main" className="flex-1">{children}</main>
         <Footer settings={settings} creditedPhotos={all.some((c) => c.images.some((i) => i.credit))} />
       </div>
-      <MobileBar phone={settings.dealer.phone} whatsapp={settings.dealer.whatsapp} />
-      <CompareDrawer />
+      <MobileBar phone={settings.dealer.phone} />
+      {siteConfig.flags.savedAndCompare && <CompareDrawer />}
       <CommandPalette cars={palette} />
       <EnquiryDialog />
       <Reveal />
+      {/* Real visitor page speed, shown in Vercel under Speed Insights. Public pages only, so admin visits stay out of it. */}
+      <SpeedInsights />
     </SiteData>
   );
 }
