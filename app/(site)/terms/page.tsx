@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { repo } from "@/lib/data";
-import { formatMoney } from "@/lib/format";
+import { formatMoney, formatPhone } from "@/lib/format";
 import { PageHead, pageWrap } from "@/components/site/Page";
 import { siteConfig } from "@/site.config";
 
@@ -34,7 +34,7 @@ export default async function Terms() {
       id: "about", title: "About us",
       body: <>
         <p>{L.companyName} is a company registered in England and Wales with company number {L.companyNumber}. Our registered office is {L.registeredOffice}.{L.vatNumber && <> Our VAT number is {L.vatNumber}.</>}</p>
-        <p>You can reach us on {dealer.phone.replace("+44 ", "0")}, by email at {dealer.email}, or at our premises: {dealer.addressLines.join(", ")}.</p>
+        <p>You can reach us on {formatPhone(dealer.phone)}, by email at {dealer.email}, or at our premises: {dealer.addressLines.join(", ")}.</p>
         <p>These terms apply when you buy a car from us, sell or part exchange a car to us, or use this website. Please read them before you buy. If you are buying as a business, see <a href="#business" className="link">Business customers</a>.</p>
       </>,
     },
@@ -67,7 +67,7 @@ export default async function Terms() {
       body: <>
         <p>We accept bank transfer and debit card. [confirm whether you accept credit cards, and any fee] We don&apos;t accept cash payments over [£ amount].</p>
         <p>The car becomes yours once we have received payment in full and the money has cleared. Until then it remains ours, and we can&apos;t hand over the keys.</p>
-        <p>We will never ask you to change the bank details you pay into by email or message. If you receive a request like that, call us on {dealer.phone.replace("+44 ", "0")} before paying.</p>
+        <p>We will never ask you to change the bank details you pay into by email or message. If you receive a request like that, call us on {formatPhone(dealer.phone)} before paying.</p>
       </>,
     },
     {
@@ -127,7 +127,7 @@ export default async function Terms() {
     {
       id: "complaints", title: "Complaints",
       body: <>
-        <p>If something isn&apos;t right, please tell us first so we can put it right: call {dealer.phone.replace("+44 ", "0")}, email {dealer.email}, or <Link href="/contact" className="link">send a message</Link>. We aim to reply within [number] working days.</p>
+        <p>If something isn&apos;t right, please tell us first so we can put it right: call {formatPhone(dealer.phone)}, email {dealer.email}, or <Link href="/contact" className="link">send a message</Link>. We aim to reply within [number] working days.</p>
         <p>If we can&apos;t agree, you can refer your complaint to an alternative dispute resolution provider. [name your ADR provider, for example The Motor Ombudsman if you are accredited]{finance ? " Complaints about finance can be referred to the Financial Ombudsman Service." : ""} You can also take your claim to court.</p>
       </>,
     },

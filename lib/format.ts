@@ -71,5 +71,10 @@ export const absoluteUrl = (path = "/") => new URL(path, siteConfig.url).toStrin
 export function whatsappLink(number: string, text: string) {
   return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
+/** The number as shown on the site: "+44 20 8508 8376" becomes "0208 508 8376". Links keep the stored form (telLink). */
+export function formatPhone(phone: string) {
+  const digits = phone.replace(/^\s*(\+|00)44\s*(\(0\))?/, "0").replace(/\D/g, "");
+  return /^02\d{9}$/.test(digits) ? `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}` : phone.replace("+44 ", "0");
+}
 export const telLink = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const mailLink = (email: string, subject: string, body: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`;

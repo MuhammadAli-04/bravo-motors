@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/ui/brand";
 import type { Settings } from "@/lib/types";
-import { telLink } from "@/lib/format";
+import { formatPhone, telLink } from "@/lib/format";
 import { hoursRows } from "@/lib/hours";
 import { directionsLink, locations } from "@/lib/locations";
 import { siteConfig } from "@/site.config";
@@ -25,7 +25,7 @@ export function Footer({ settings, creditedPhotos = false }: { settings: Setting
             <Wordmark inverse />
             <p className="mt-4 text-[1rem] leading-relaxed text-white/70">{siteConfig.description}</p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={telLink(d.phone)} className="btn btn-sm num bg-white/10 text-white hover:bg-white/20"><IconPhone size={16} /> {d.phone.replace("+44 ", "0")}</a>
+              <a href={telLink(d.phone)} className="btn btn-sm num bg-white/10 text-white hover:bg-white/20"><IconPhone size={16} /> {formatPhone(d.phone)}</a>
               {d.email && <a href={`mailto:${d.email}`} className="btn btn-sm bg-white/10 text-white hover:bg-white/20"><IconMail size={16} /> {d.email}</a>}
             </div>
             <div className="mt-10">

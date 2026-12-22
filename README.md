@@ -30,7 +30,7 @@ A screen recording of both moments is in `exports/09-signature-motion.mp4`.
 |---|---|
 | `/` | Hero with search card (Buy / Sell, live match count), Just arrived row, trust row, shop by body type (real photos), price drops, reasons to buy, reviews, visit us (both addresses) |
 | `/cars` | Quick collections, filters (sidebar on desktop, bottom sheet on phones), filters kept in the URL, sort, grid / list, swipeable card photos, "Help me choose" quiz, "Continue your last search", empty state with Notify me |
-| `/cars/[slug]` | Photo mosaic and full-screen viewer, sticky price panel with Call and Email, in-page tabs (Overview, Spec, Features, Condition, Finance), condition report with pinned marks, test-drive slot picker, part exchange, similar cars, sold behaviour |
+| `/cars/[slug]` | Photo mosaic and full-screen viewer, sticky price panel with Enquire, Call and Email, in-page tabs (Overview, Spec, Features, Condition, Finance), condition report with pinned marks, test-drive slot picker, part exchange, similar cars, sold behaviour |
 | `/sell` | Valuation form |
 | `/finance`, `/saved`, `/compare` | Hidden for now. Switch them back on in `site.config.ts` with `finance.enabled` and `flags.savedAndCompare` |
 | `/admin` | Stock list with an Available / Reserved / Sold control on every car, Featured and Reduce 5% toggles, Undo toast, add/edit form, leads, insights, activity, CSV import/export |

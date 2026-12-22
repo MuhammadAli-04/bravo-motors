@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { calcFinance } from "@/lib/finance";
-import { formatDate, formatMoney, telLink } from "@/lib/format";
+import { formatDate, formatMoney, formatPhone, telLink } from "@/lib/format";
 import { siteConfig } from "@/site.config";
 import type { CarImage, PricePoint } from "@/lib/types";
 import { Slider, TermPicker, useTween } from "@/components/home/Interactive";
@@ -12,7 +12,7 @@ import { IconCheck, IconChevron, IconCompare, IconHeart, IconInfo, IconMail, Ico
 import { Field, LeadForm } from "@/components/site/LeadForm";
 import { RegInput } from "@/components/home/SearchCard";
 
-/* ── Action buttons in the sticky price panel: Call and Email only ── */
+/* ── Action buttons in the sticky price panel: Enquire, Call and Email ── */
 export function PanelActions({ car, phone, email, sold }: { car: EnquiryCar; phone: string; email: string | null; sold: boolean }) {
   useEffect(() => {
     const k = `bravo:viewed:${car.id}`;
@@ -30,7 +30,8 @@ export function PanelActions({ car, phone, email, sold }: { car: EnquiryCar; pho
         </>
       ) : (
         <div className="grid gap-2">
-          <a className="btn btn-primary btn-lg w-full" href={telLink(phone)}><IconPhone size={18} /> Call <span className="num">{phone.replace("+44 ", "0")}</span></a>
+          <button type="button" className="btn btn-primary btn-lg w-full" onClick={() => openEnquiry(car)}>Enquire about this car</button>
+          <a className="btn btn-secondary btn-lg w-full" href={telLink(phone)}><IconPhone size={18} /> Call <span className="num">{formatPhone(phone)}</span></a>
           {email && <a className="btn btn-secondary btn-lg w-full" href={email}><IconMail size={18} /> Email about this car</a>}
         </div>
       )}
