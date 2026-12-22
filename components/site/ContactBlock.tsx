@@ -1,4 +1,4 @@
-import { telLink } from "@/lib/format";
+import { formatPhone, telLink } from "@/lib/format";
 import type { Settings } from "@/lib/types";
 import { IconMail, IconPhone } from "@/components/ui/icons";
 import { Field, LeadForm } from "./LeadForm";
@@ -8,7 +8,7 @@ type Dealer = Settings["dealer"];
 /** Phone and email, each a link that starts the conversation. */
 export function ContactMethods({ dealer }: { dealer: Dealer }) {
   const rows = [
-    { icon: IconPhone, label: "Call", value: dealer.phone.replace("+44 ", "0"), href: telLink(dealer.phone) },
+    { icon: IconPhone, label: "Call", value: formatPhone(dealer.phone), href: telLink(dealer.phone) },
     ...(dealer.email ? [{ icon: IconMail, label: "Email", value: dealer.email, href: `mailto:${dealer.email}` }] : []),
   ];
   return (

@@ -6,7 +6,7 @@ import { Wordmark } from "@/components/ui/brand";
 import { IconCommand, IconHeart, IconMenu, IconClose, IconSearch, IconPhone, IconArrow } from "@/components/ui/icons";
 import { siteConfig } from "@/site.config";
 import { useHydrated, useSaved } from "@/lib/client/store";
-import { telLink } from "@/lib/format";
+import { formatPhone, telLink } from "@/lib/format";
 import { openPalette } from "./events";
 
 const NAV = [
@@ -38,7 +38,7 @@ export function Header({ phone }: { phone: string }) {
   useEffect(() => setMenu(false), [path]);
   useEffect(() => { document.body.style.overflow = menu ? "hidden" : ""; }, [menu]);
 
-  const phoneLabel = phone.replace("+44 ", "0");
+  const phoneLabel = formatPhone(phone);
 
   return (
     <header className="pointer-events-none sticky top-0 z-40 px-2 pt-2 md:px-4 md:pt-3 xl:px-8 [&>*]:pointer-events-auto">

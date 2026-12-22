@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { hoursRows, openState } from "@/lib/hours";
-import { telLink } from "@/lib/format";
+import { formatPhone, telLink } from "@/lib/format";
 import { directionsLink, locations, type Location } from "@/lib/locations";
 import type { Settings } from "@/lib/types";
 import { IconArrow, IconMap, IconPhone } from "@/components/ui/icons";
@@ -40,7 +40,7 @@ export function Visit({ dealer }: { dealer: Settings["dealer"] }) {
         <a href={telLink(dealer.phone)} className="mt-5 flex min-h-14 items-center gap-3 rounded-[18px] bg-surface px-5 text-ink transition-colors hover:bg-surface-2">
           <IconPhone size={19} className="shrink-0" />
           <span className="text-[0.9375rem] text-ink-2">Call us</span>
-          <span className="num ms-auto whitespace-nowrap text-[1.0625rem] font-semibold">{dealer.phone.replace("+44 ", "0")}</span>
+          <span className="num ms-auto whitespace-nowrap text-[1.0625rem] font-semibold">{formatPhone(dealer.phone)}</span>
         </a>
 
         <p className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[1rem]" aria-live="polite">
